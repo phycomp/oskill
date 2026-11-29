@@ -78,36 +78,52 @@ tools.openmausbot.send_channel_message({
 
 Done when: message returns `success: true` with a `messageId`.
 
-## 6. Assign a task to a bot
+## 6. Assign a task to a bot — MANDATORY 4-STEP SOP
 
-Create a task first, then send the instruction:
+**CRITICAL: `create_task` alone does NOT start the bot.** It only creates an
+empty task thread; the bot stays `idle` forever until a message is sent into
+that thread. Assigning = all four steps below, in order. Never stop at step 1.
 
+### Step 1 — Create the task
 ```js
 const task = await tools.openmausbot.create_task({
   target_type: "bot",
   target_id: "<botId>",
   title: "Task title"
 })
+const taskId = task.task.taskId
+```
 
+### Step 2 — Send the instruction (REQUIRED trigger)
+```js
 await tools.openmausbot.send_bot_message({
   bot_id: "<botId>",
-  task_id: task.task.taskId,
-  text: "Detailed instruction in Traditional Chinese."
+  task_id: taskId,
+  text: "Detailed instruction in Traditional Chinese.",
+  send_id: "<unique-16-to-80-char-id>"   // idempotent; safe to retry
 })
 ```
+Done when: `success: true` AND the bot's `activity` becomes `working` /
+`busy: true` (verify with `list_bots`). If it is still `idle`, the trigger
+did not land — do not proceed to "retrieve results".
 
-Done when: both calls return `success: true`.
-
-## 7. Wait for completion (optional)
-
+### Step 3 — Wait for completion
 ```js
-tools.openmausbot.wait_for_conversation({
+await tools.openmausbot.wait_for_conversation({
   target_type: "bot",
   target_id: "<botId>",
-  task_id: "<taskId>",
-  timeout_seconds: 120
+  task_id: taskId,
+  timeout_seconds: 120,
+  scope: "job"
 })
 ```
+Done when: result `state` is `completed` and node `outcome` is `done`.
+
+### Step 4 — Retrieve the result
+Read the final bot text from the wait result `messages` (role `bot`, kind
+`text`) or call `get_bot_messages({ bot_id, task_id })`. If the task wrote a
+file, its path is in the reply — read it and summarize to the user in
+Traditional Chinese. `search_messages({ query })` finds past task output.
 
 ## Notes
 
@@ -119,6 +135,8 @@ tools.openmausbot.wait_for_conversation({
 
 ## Common mistakes
 
+- **Calling only `create_task` and skipping `send_bot_message`** → bot stays `idle` forever, no result to retrieve. This is the #1 failure: "I assigned a task but can't get the result." Always complete all 4 steps.
+- Treating "wait / retrieve result" as optional → the user asked to "take back the result"; waiting + reading the reply or output file is part of assignment, not an extra.
 - Forgetting to pass `task_id` to `send_bot_message` (it defaults to the selected task, which may not be the new one).
 - Using `default_responder: { kind: "everyone" }` in a large team (causes noisy replies).
 - Creating duplicate bots without checking `list_bots` first.
