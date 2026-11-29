@@ -56,8 +56,8 @@ fetch 後兩邊都沒有 behind，卻永遠不會同步。agent 讀到舊的完�
 | `~/oskill-work/skills` skills | 43 |
 | 兩邊重複 | 18，其中 7 個內容不同 |
 | 目標 union | 143 個 skill（118 ∪ 43） |
-| `~/.opencode/skills` | 1 項（`local-blender-3d`） |
-| `~/.claude/skills` | 7 項（paperclip 家族、`para-memory-files` 等） |
+| `~/.opencode/skills` | 1 項（`local-blender-3d`），且是**斷鏈**：`../.agents/skills/...` 指向不存在的 `~/.opencode/.agents/skills/...` |
+| `~/.claude/skills` | 7 項，全是 symlink → `~/.paperclip/instances/default/skills/.../__versions__/...`；`~/.paperclip` 不是 git repo，是版本化 skill store |
 | 三個 skill 目錄 | 都是一般目錄，都不是 symlink |
 | `toolkit-viz` | 只在 `~/oskill-work/skills`；三個 skill 目錄都沒有 → 整合後必須在 `~/.agents/skills` 新增 symlink |
 
