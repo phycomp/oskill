@@ -1,0 +1,64 @@
+{
+  "note": "Design matrix only. No API key available; numbers intentionally left empty rather than fabricated.",
+  "conditions": [
+    {
+      "name": "A",
+      "cross_branch": true,
+      "k_max": 1,
+      "changed_knob": "both at constrained budget"
+    },
+    {
+      "name": "B",
+      "cross_branch": true,
+      "k_max": null,
+      "changed_knob": "K_max only (cross ON)"
+    },
+    {
+      "name": "C",
+      "cross_branch": false,
+      "k_max": 1,
+      "changed_knob": "both constrained (= paper Single-Level)"
+    },
+    {
+      "name": "D",
+      "cross_branch": false,
+      "k_max": null,
+      "changed_knob": "cross-branch only (K_max normal)"
+    }
+  ],
+  "contrasts": {
+    "cross_at_low_budget": {
+      "from": "C",
+      "to": "D",
+      "isolates": "cross-branch sharing"
+    },
+    "cross_at_full_budget": {
+      "from": "A",
+      "to": "B",
+      "isolates": "cross-branch sharing"
+    },
+    "budget_when_cross_on": {
+      "from": "A",
+      "to": "B",
+      "isolates": "K_max budget"
+    },
+    "budget_when_cross_off": {
+      "from": "C",
+      "to": "D",
+      "isolates": "K_max budget"
+    },
+    "paper_vs_full": {
+      "from": "C",
+      "to": "B",
+      "isolates": "both knobs (confounded — do not attribute)"
+    }
+  },
+  "metrics": {
+    "U": "pass rate on fixed stratified validation set (deterministic checker)",
+    "delta_U": "child_U - parent_U on the same validation set",
+    "judge_role": "diagnostic tags only — never enters U or ΔU"
+  },
+  "seeds": "to be set when a model endpoint is available",
+  "error_bars": "mean ± std across seeds; not computed without endpoint",
+  "results": {}
+}

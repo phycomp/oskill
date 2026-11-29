@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>AHME 公式演示</title>
+<style>
+ body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#111}
+ table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:14px}
+ th,td{border:1px solid #ddd;padding:.45rem;text-align:left;vertical-align:top}
+ th{background:#f3f4f6} code{background:#f3f4f6;padding:.1rem .3rem;border-radius:3px}
+ .note{background:#fffbeb;border-left:4px solid #f59e0b;padding:.8rem 1rem}
+</style></head><body>
+<h1>AHME / O-HME 數學公式演示工具 · 三情境</h1>
+<p>純標準庫、deterministic mock。公式 (1)–(16) 與 (17)–(23) 逐條實作於
+<code>experiments/ahmc_demo.py</code>。</p>
+<div class="note"><strong>誠實標註</strong>：三個情境的層語義、依賴樹、案例配置都是
+<strong>我們為測試台建構的，不是論文事實，也不是真實專家系統</strong>。本頁沒有任何真實模型數字。
+O-HME 在此只是「archive 共享統計 + 層級新穎度 bonus」的最小具體化，
+<strong>不是完整的 (17)–(23) harness</strong>：沒有從 archive 父代狀態繼續編輯，
+也沒有做 (21) 分層評估與 (23) 的自動偵測器。
+指標「首個成功累積 hop」若三種政策相同，如實呈現，不作有利解讀。</div>
+<h2>1. 六層角色在三情境的對應</h2>
+<table><tr><th>層</th><th>自然語言 → 影片（迭代至規格） 的含義</th></tr><tr><td>s</td><td>影片成品</td></tr><tr><td>ψ</td><td>規格斷言</td></tr><tr><td>σ</td><td>失敗渲染回收</td></tr><tr><td>α</td><td>迭代幅度</td></tr><tr><td>π</td><td>子系統路由</td></tr><tr><td>ε</td><td>規格收斂判據</td></tr></table>
+<h2>2. 情境配置（公式 (15) 的 V_D，依賴樹為測試台建構）</h2>
+<table><tr><th>情境</th><th>key</th><th>案例配置</th><th>依賴樹</th></tr><tr><td>自然語言 → 影片（迭代至規格）</td><td>video</td><td>{"s": 3, "ψ": 4, "σ": 3, "α": 2, "π": 4, "ε": 2}</td><td>{"π": ["ψ", "σ", "α"], "σ": ["s"], "ψ": ["s"], "α": [], "ε": [], "s": []}</td></tr><tr><td>3D 建模（強度／材質／空間收斂）</td><td>3d</td><td>{"s": 3, "ψ": 3, "σ": 2, "α": 4, "π": 4, "ε": 2}</td><td>{"π": ["ψ", "σ", "α"], "ψ": ["s"], "α": ["s"], "σ": [], "ε": [], "s": []}</td></tr><tr><td>個人 profile → 自主完成日常 task</td><td>daily</td><td>{"s": 2, "ψ": 3, "σ": 4, "α": 3, "π": 4, "ε": 2}</td><td>{"π": ["ψ", "σ", "α"], "ψ": ["s"], "σ": ["s"], "α": ["s"], "ε": [], "s": []}</td></tr></table>
+<h2>3. 參數</h2><pre>{
+  "beta": 1.2,
+  "lam": 0.05,
+  "w0": 0.25,
+  "eps": 1e-06,
+  "eps_U": 0.02,
+  "gamma": 1.0,
+  "budget": 12,
+  "cost_limit": 100.0,
+  "p_diag": 0.8,
+  "h0": 3.0,
+  "h_min": 1,
+  "h_max": 6,
+  "target_delta": 0.05,
+  "warmup": 6,
+  "prior_bonus": 1.0,
+  "archive_generations": 3,
+  "novelty_bonus": 0.5,
+  "eta4": 0.5,
+  "temperature": 1.0,
+  "seeds": 40
+}</pre>
+<h2>4. 彙總（40 seeds × 3 generations，mean±std）</h2>
+<table><tr><th>情境</th><th>政策</th><th>首個成功累積 hop</th><th>後續 generation hop</th>
+<th>final U</th><th>K_target (15)</th><th>痕迹多樣性 (22)</th><th>停止原因</th></tr>
+<tr><td>自然語言 → 影片（迭代至規格）</td><td>O-HME（archive 共享）</td><td>7.05±1.52</td><td>6.97±2.27</td><td>0.996</td><td>7.03</td><td>0.177</td><td>{'U 觸頂': 116, '預算耗盡': 4}</td></tr><tr><td>自然語言 → 影片（迭代至規格）</td><td>AHME（branch-local）</td><td>7.05±1.52</td><td>6.84±1.98</td><td>1.000</td><td>6.91</td><td>0.144</td><td>{'U 觸頂': 120}</td></tr><tr><td>自然語言 → 影片（迭代至規格）</td><td>π₀（固定 s）</td><td>36.00±0.00</td><td>12.00±0.00</td><td>0.167</td><td>13.00</td><td>0.000</td><td>{'預算耗盡': 120}</td></tr><tr><td>3D 建模（強度／材質／空間收斂）</td><td>O-HME（archive 共享）</td><td>7.80±1.73</td><td>7.79±2.63</td><td>0.996</td><td>7.83</td><td>0.216</td><td>{'U 觸頂': 116, '預算耗盡': 4}</td></tr><tr><td>3D 建模（強度／材質／空間收斂）</td><td>AHME（branch-local）</td><td>7.80±1.73</td><td>7.60±2.45</td><td>1.000</td><td>7.67</td><td>0.181</td><td>{'U 觸頂': 120}</td></tr><tr><td>3D 建模（強度／材質／空間收斂）</td><td>π₀（固定 s）</td><td>36.00±0.00</td><td>12.00±0.00</td><td>0.167</td><td>13.00</td><td>0.000</td><td>{'預算耗盡': 120}</td></tr><tr><td>個人 profile → 自主完成日常 task</td><td>O-HME（archive 共享）</td><td>7.05±1.52</td><td>6.94±2.21</td><td>0.997</td><td>7.00</td><td>0.172</td><td>{'U 觸頂': 117, '預算耗盡': 3}</td></tr><tr><td>個人 profile → 自主完成日常 task</td><td>AHME（branch-local）</td><td>7.05±1.52</td><td>6.84±1.98</td><td>1.000</td><td>6.91</td><td>0.144</td><td>{'U 觸頂': 120}</td></tr><tr><td>個人 profile → 自主完成日常 task</td><td>π₀（固定 s）</td><td>36.00±0.00</td><td>12.00±0.00</td><td>0.111</td><td>13.00</td><td>0.000</td><td>{'預算耗盡': 120}</td></tr></table>
+<h2>5. U 隨 hop 變化（自然語言 → 影片（迭代至規格），第 1 個 generation／單一 seed）</h2><svg viewBox="0 0 640 260" role="img" aria-label="U vs hop">
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="46" y1="230.0" x2="624" y2="230.0" stroke="#e5e7eb"/>
+<text x="6" y="234.0" font-size="11" fill="#555">0.00</text>
+<line x1="46" y1="176.5" x2="624" y2="176.5" stroke="#e5e7eb"/>
+<text x="6" y="180.5" font-size="11" fill="#555">0.25</text>
+<line x1="46" y1="123.0" x2="624" y2="123.0" stroke="#e5e7eb"/>
+<text x="6" y="127.0" font-size="11" fill="#555">0.50</text>
+<line x1="46" y1="69.5" x2="624" y2="69.5" stroke="#e5e7eb"/>
+<text x="6" y="73.5" font-size="11" fill="#555">0.75</text>
+<line x1="46" y1="16.0" x2="624" y2="16.0" stroke="#e5e7eb"/>
+<text x="6" y="20.0" font-size="11" fill="#555">1.00</text>
+<polyline points="46.0,230.0 94.2,206.2 142.3,39.8 190.5,39.8 238.7,39.8 286.8,39.8 335.0,39.8 383.2,39.8 431.3,16.0" fill="none" stroke="#059669" stroke-width="2.5"/>
+<text x="490" y="18" font-size="12" fill="#059669">■ O-HME</text>
+<polyline points="46.0,230.0 94.2,206.2 142.3,39.8 190.5,39.8 238.7,39.8 286.8,39.8 335.0,39.8 383.2,39.8 431.3,16.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="490" y="18" font-size="12" fill="#2563eb">■ AHME</text>
+<polyline points="46.0,230.0 94.2,194.3 142.3,194.3 190.5,194.3 238.7,194.3 286.8,194.3 335.0,194.3 383.2,194.3 431.3,194.3 479.5,194.3 527.7,194.3 575.8,194.3 624.0,194.3" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="490" y="18" font-size="12" fill="#dc2626">■ π₀(固定 s)</text>
+<text x="320" y="254" font-size="11" fill="#555" text-anchor="middle">hop 數</text>
+</svg>
+<h2>6. (19)(20) 共享 μ̂_ℓ（自然語言 → 影片（迭代至規格），O-HME）</h2><svg viewBox="0 0 640 210" role="img" aria-label="arm mu">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="30.4" font-size="12" fill="#333">s</text>
+<rect x="46" y="12.0" width="196.7" height="14.2" fill="#2563eb"/>
+<text x="248.7" y="30.4" font-size="11" fill="#555">0.160</text>
+<text x="8" y="58.8" font-size="12" fill="#333">ψ</text>
+<rect x="46" y="40.3" width="196.7" height="14.2" fill="#2563eb"/>
+<text x="248.7" y="58.8" font-size="11" fill="#555">0.160</text>
+<text x="8" y="87.1" font-size="12" fill="#333">σ</text>
+<rect x="46" y="68.7" width="138.9" height="14.2" fill="#2563eb"/>
+<text x="190.9" y="87.1" font-size="11" fill="#555">0.113</text>
+<text x="8" y="115.4" font-size="12" fill="#333">α</text>
+<rect x="46" y="97.0" width="191.8" height="14.2" fill="#2563eb"/>
+<text x="243.8" y="115.4" font-size="11" fill="#555">0.156</text>
+<text x="8" y="143.8" font-size="12" fill="#333">π</text>
+<rect x="46" y="125.3" width="374.9" height="14.2" fill="#2563eb"/>
+<text x="426.9" y="143.8" font-size="11" fill="#555">0.305</text>
+<text x="8" y="172.1" font-size="12" fill="#333">ε</text>
+<rect x="46" y="153.7" width="504.0" height="14.2" fill="#2563eb"/>
+<text x="556.0" y="172.1" font-size="11" fill="#555">0.410</text>
+</svg>
+<h2>公式索引</h2>
+<p>(1) 層級編輯 · (2) U · (3) ΔU · (4) headroom · (5) ρ · (6) J · (7) 診斷先驗 ·
+(8)(9) UCB 統計 · (10) 路由器 · (11) V_t · (12) 停止 · (13) h_t ·
+(14) F(b) 前沿 · (15) K_D(δ) · (16) ρ^distill ·
+(17) Jaccard 新穎度 · (18) softmax 父代分數 · (19)(20) archive 共享統計 ·
+(21) 分層評估 · (22) 痕跡多樣性 · (23) 安全守門</p>
+<p>知識圖譜：<a href="graphify-out/graph.html">graphify-out/graph.html</a> ·
+稽核報告：<a href="graphify-out/GRAPH_REPORT.md">GRAPH_REPORT.md</a></p>
+</body></html>

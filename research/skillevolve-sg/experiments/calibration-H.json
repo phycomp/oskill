@@ -1,0 +1,24 @@
+{
+  "note": "Toy mock, not benchmark. Paper gives only qualitative reason for H=2; no numeric derivation exists.",
+  "results": [
+    {
+      "h": 2,
+      "slow_fires": 4,
+      "nodes": 17,
+      "archived_nodes": 1,
+      "negative_nodes_kept": 16,
+      "max_U": 0.5,
+      "final_U": 0.0
+    },
+    {
+      "h": 4,
+      "slow_fires": 2,
+      "nodes": 13,
+      "archived_nodes": 1,
+      "negative_nodes_kept": 12,
+      "max_U": 0.5,
+      "final_U": 0.0
+    }
+  ],
+  "conclusion": "H=2 fires the slow loop more often; on this mock that keeps m closer to the drifting s but with noisier P̂. H=4 halves the fires. Recalibrate on your own task."
+}

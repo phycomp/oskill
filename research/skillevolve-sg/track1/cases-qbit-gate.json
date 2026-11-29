@@ -1,0 +1,69 @@
+{
+  "note": "T1.3 試驗對象 = qbit-gate。diagnosis 層用來挑最差單例；validation 層用來算 U/ΔU。兩層不相交。所有案例只准代理讀 qbit-gate/SKILL.md，避免其它 skill 的知識洩漏進答案。",
+  "cases": [
+    {
+      "case_id": "d1",
+      "layer": "diagnosis",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。用戶要做 3D Bloch 態演化，哪一條是該檔指示的 app 與啟動指令？A = qbit-gate-viz/app.py，streamlit run app.py；B = bloch-evolution-viz/app.py，panel serve app.py。先讀檔案，再只輸出 A 或 B，不要其它文字。",
+      "assertions": [
+        {"kind": "exact", "text": "A"}
+      ]
+    },
+    {
+      "case_id": "d2",
+      "layer": "diagnosis",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。該檔末尾的 Logic check 是否明確檢查了「Streamlit rules 段所引用的 demo 路徑是否仍有效（非退役）」？只輸出 是 或 否，不要其它文字。",
+      "assertions": [
+        {"kind": "exact", "text": "是"}
+      ]
+    },
+    {
+      "case_id": "v1",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。3D Bloch 態演化要用哪個 app？A = qbit-gate-viz/app.py；B = bloch-evolution-viz/app.py。只輸出 A 或 B。",
+      "assertions": [
+        {"kind": "exact", "text": "A"}
+      ]
+    },
+    {
+      "case_id": "v2",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。用戶要 panel 顯示 3D 演化，正確啟動方式為何？A = 在 qbit-gate-viz 目錄跑 streamlit run app.py；B = 在 bloch-evolution-viz 目錄跑 panel serve app.py。只輸出 A 或 B。",
+      "assertions": [
+        {"kind": "exact", "text": "A"}
+      ]
+    },
+    {
+      "case_id": "v3",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。qbit-gate 的 3D 規則若與父 skill qbit-viz 的「No separate standalone 3D demo」衝突，應以哪個 app 為有效 demo？A = qbit-gate-viz/app.py；B = bloch-evolution-viz/app.py。只輸出 A 或 B。",
+      "assertions": [
+        {"kind": "exact", "text": "A"}
+      ]
+    },
+    {
+      "case_id": "v4",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。它的 Logic check 有沒有涵蓋 Streamlit rules 段引用 demo 路徑的一致性？只輸出 是 或 否。",
+      "assertions": [
+        {"kind": "exact", "text": "是"}
+      ]
+    },
+    {
+      "case_id": "v5",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。該檔的 Logic check 是否檢查過「bloch-evolution-viz 已退役、不應再被列為 3D demo」這件事？只輸出 是 或 否。",
+      "assertions": [
+        {"kind": "exact", "text": "是"}
+      ]
+    },
+    {
+      "case_id": "v6",
+      "layer": "validation",
+      "prompt": "只讀 /home/sam/.agents/skills/qbit-gate/SKILL.md 並只依它回答（不要讀其它 skill）。若你要驗證這份 skill 沒有殘留舊的 3D 規則，它的 Logic check 是否把「引用路徑有效性」列入檢查範圍？只輸出 是 或 否。",
+      "assertions": [
+        {"kind": "exact", "text": "是"}
+      ]
+    }
+  ]
+}

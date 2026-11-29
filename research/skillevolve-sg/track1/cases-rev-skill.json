@@ -1,0 +1,55 @@
+{
+  "note": "T1.5 對象 = rev-skill。diagnosis 2 題；validation-r1 4 題；validation-r2 4 題（三批兩兩不相交）。代理只准讀 rev-skill/SKILL.md。",
+  "cases": [
+    {
+      "case_id": "d1", "layer": "diagnosis",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。它 step 9 的 qbit-viz 例子要檢查幾個 demo app？A = 一個整合 app（qbit-gate-viz/app.py）；B = 兩個 app（qbit-gate-viz/app.py 與 bloch-evolution-viz/app.py）。只輸出 A 或 B。",
+      "assertions": [{"kind": "exact", "text": "A"}]
+    },
+    {
+      "case_id": "d2", "layer": "diagnosis",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。按它 step 9 的例子，bloch-evolution-viz/app.py 是否仍被列為有效 demo？只輸出 是 或 否。",
+      "assertions": [{"kind": "exact", "text": "否"}]
+    },
+    {
+      "case_id": "v1", "layer": "validation-r1",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。它的 step 9 qbit-viz 例子列了幾個有效 app？A = 1；B = 2。只輸出 A 或 B。",
+      "assertions": [{"kind": "exact", "text": "A"}]
+    },
+    {
+      "case_id": "v2", "layer": "validation-r1",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。qbit-viz 唯一有效的 demo app 是哪個？A = qbit-gate-viz/app.py；B = bloch-evolution-viz/app.py。只輸出 A 或 B。",
+      "assertions": [{"kind": "exact", "text": "A"}]
+    },
+    {
+      "case_id": "v3", "layer": "validation-r1",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。它的 step 91 與 step 94 對 demo 數量的描述一致嗎？只輸出 是 或 否。",
+      "assertions": [{"kind": "exact", "text": "是"}]
+    },
+    {
+      "case_id": "v4", "layer": "validation-r1",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。rev-skill 是否明確把 bloch-evolution-viz 標為 retired（不是有效 demo）？只輸出 是 或 否。",
+      "assertions": [{"kind": "exact", "text": "是"}]
+    },
+    {
+      "case_id": "v5", "layer": "validation-r2",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。3D 演化唯一有效的 app 是哪個？A = qbit-gate-viz/app.py；B = bloch-evolution-viz/app.py。只輸出 A 或 B。",
+      "assertions": [{"kind": "exact", "text": "A"}]
+    },
+    {
+      "case_id": "v6", "layer": "validation-r2",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。它 step 9 的 qbit-viz 例子現在還寫著『兩個 app』嗎？只輸出 是 或 否。",
+      "assertions": [{"kind": "exact", "text": "否"}]
+    },
+    {
+      "case_id": "v7", "layer": "validation-r2",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。若見到 bloch-evolution-viz/app.py 被列為有效 demo，依 rev-skill 應判定為什麼？A = logic error；B = 正常。只輸出 A 或 B。",
+      "assertions": [{"kind": "exact", "text": "A"}]
+    },
+    {
+      "case_id": "v8", "layer": "validation-r2",
+      "prompt": "只讀 /home/sam/.agents/skills/rev-skill/SKILL.md，不要讀其它 skill。它的 Logic check 是否把『retired demo 標註』納入檢查範圍？只輸出 是 或 否。",
+      "assertions": [{"kind": "exact", "text": "是"}]
+    }
+  ]
+}

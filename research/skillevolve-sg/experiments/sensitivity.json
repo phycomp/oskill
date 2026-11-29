@@ -1,0 +1,131 @@
+{
+  "note": "Sensitivity on deterministic mock, NOT benchmark gain. The paper gives no numeric derivation for H=2 or η=(1.0,0.5,0.25). Use as design input only; recalibrate on real tasks.",
+  "metric_contract": {
+    "U": "pass rate on fixed stratified validation set (deterministic checker)",
+    "delta_U": "child_U - parent_U on the same validation set",
+    "judge_role": "diagnostic tags only — never enters U or ΔU"
+  },
+  "h_sweep": [
+    {
+      "nodes": 25,
+      "archived": 1,
+      "negative_kept": 24,
+      "lineage_edges": 24,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.028061,
+      "h": 1,
+      "slow_fires": 16
+    },
+    {
+      "nodes": 17,
+      "archived": 1,
+      "negative_kept": 16,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.007177,
+      "h": 2,
+      "slow_fires": 8
+    },
+    {
+      "nodes": 13,
+      "archived": 1,
+      "negative_kept": 12,
+      "lineage_edges": 12,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.00602,
+      "h": 4,
+      "slow_fires": 4
+    },
+    {
+      "nodes": 11,
+      "archived": 1,
+      "negative_kept": 10,
+      "lineage_edges": 10,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.005411,
+      "h": 8,
+      "slow_fires": 2
+    }
+  ],
+  "eta_sweep": [
+    {
+      "nodes": 17,
+      "archived": 1,
+      "negative_kept": 16,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.007968,
+      "eta_setting": "paper_default",
+      "eta": [
+        1.0,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "nodes": 17,
+      "archived": 1,
+      "negative_kept": 16,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.009826,
+      "eta_setting": "pure_utility",
+      "eta": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "nodes": 17,
+      "archived": 8,
+      "negative_kept": 9,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.008779,
+      "eta_setting": "pure_productivity",
+      "eta": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "nodes": 17,
+      "archived": 4,
+      "negative_kept": 13,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.009402,
+      "eta_setting": "pure_cooling",
+      "eta": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "nodes": 17,
+      "archived": 2,
+      "negative_kept": 15,
+      "lineage_edges": 16,
+      "inspiration_edges": 8,
+      "max_U": 0.5,
+      "wall_seconds_mock": 0.01244,
+      "eta_setting": "productivity_heavy",
+      "eta": [
+        0.2,
+        1.0,
+        0.5
+      ]
+    }
+  ]
+}

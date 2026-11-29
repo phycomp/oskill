@@ -1,0 +1,3200 @@
+{
+  "disclaimer": "deterministic synthetic oracle; NOT a benchmark; no real model; hyperparameters are this study's extension, not paper-derived; 40 seeds reported as mean±std, no significance claim",
+  "config": {
+    "beta": 1.2,
+    "lam": 0.05,
+    "w0": 0.25,
+    "eps": 1e-06,
+    "eps_u": 0.02,
+    "gamma": 1.0,
+    "budget": 12,
+    "cost_limit": 100.0,
+    "p_diag": 0.8,
+    "warmup": 6,
+    "seeds": 40
+  },
+  "formula_map": "(5) rho, (6) J, (7) prior, (10) UCB, (11) V, (12) stop, (15) K_D",
+  "aggregate": {
+    "ahme": {
+      "final_U": {
+        "mean": 0.59375,
+        "std": 0.049608
+      },
+      "K_target": {
+        "mean": 12.0,
+        "std": 0.0
+      },
+      "hops": {
+        "mean": 12.0,
+        "std": 0.0
+      },
+      "J": {
+        "mean": 0.198844,
+        "std": 0.12923
+      },
+      "cost": {
+        "mean": 21.425,
+        "std": 0.703118
+      },
+      "stop_reasons": {
+        "budget": 40
+      }
+    },
+    "fixed_s": {
+      "final_U": {
+        "mean": 0.52625,
+        "std": 0.081385
+      },
+      "K_target": {
+        "mean": 11.825,
+        "std": 1.092875
+      },
+      "hops": {
+        "mean": 12.0,
+        "std": 0.0
+      },
+      "J": {
+        "mean": 0.077359,
+        "std": 0.290929
+      },
+      "cost": {
+        "mean": 12.0,
+        "std": 0.0
+      },
+      "stop_reasons": {
+        "budget": 40
+      }
+    }
+  },
+  "verdict": {
+    "K_target_saved_by_ahme": -0.175,
+    "ahme_saved_hops": false,
+    "honest_note": "If saving is non-positive, report the negative result; do not tune until it looks good."
+  },
+  "runs": {
+    "ahme": [
+      {
+        "mode": "ahme",
+        "seed": 0,
+        "bottlenecks": [
+          "α",
+          "α",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 1,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 1,
+        "bottlenecks": [
+          "ψ",
+          "π",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 2,
+        "bottlenecks": [
+          "s",
+          "s",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 23.0,
+        "layer_counts": {
+          "s": 1,
+          "ψ": 3,
+          "σ": 1,
+          "α": 3,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 3,
+        "bottlenecks": [
+          "ψ",
+          "π",
+          "π"
+        ],
+        "final_U": 0.725,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.540755,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.725,
+          0.725
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 4,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 1,
+          "σ": 3,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 5,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.725,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.540755,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.725,
+          0.725,
+          0.725
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 6,
+        "bottlenecks": [
+          "π",
+          "s",
+          "α"
+        ],
+        "final_U": 0.725,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.540755,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.65,
+          0.725,
+          0.725,
+          0.725,
+          0.725,
+          0.725
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 7,
+        "bottlenecks": [
+          "σ",
+          "ψ",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 1,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 8,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 9,
+        "bottlenecks": [
+          "α",
+          "π",
+          "σ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 1,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 10,
+        "bottlenecks": [
+          "π",
+          "s",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 11,
+        "bottlenecks": [
+          "α",
+          "π",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 3,
+          "α": 1,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 12,
+        "bottlenecks": [
+          "α",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 3,
+          "σ": 2,
+          "α": 1,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 13,
+        "bottlenecks": [
+          "σ",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 1,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 14,
+        "bottlenecks": [
+          "s",
+          "π",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 23.0,
+        "layer_counts": {
+          "s": 1,
+          "ψ": 3,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 15,
+        "bottlenecks": [
+          "ψ",
+          "s",
+          "π"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 16,
+        "bottlenecks": [
+          "σ",
+          "α",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 1,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 17,
+        "bottlenecks": [
+          "π",
+          "α",
+          "σ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 18,
+        "bottlenecks": [
+          "ψ",
+          "s",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 19,
+        "bottlenecks": [
+          "ε",
+          "s",
+          "π"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 20,
+        "bottlenecks": [
+          "ε",
+          "ε",
+          "ψ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 3,
+          "σ": 1,
+          "α": 3,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 21,
+        "bottlenecks": [
+          "ψ",
+          "α",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 22,
+        "bottlenecks": [
+          "ψ",
+          "ψ",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 23,
+        "bottlenecks": [
+          "σ",
+          "s",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 1,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 24,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "π"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 3,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 25,
+        "bottlenecks": [
+          "α",
+          "s",
+          "ψ"
+        ],
+        "final_U": 0.725,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.540755,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.65,
+          0.725,
+          0.725,
+          0.725,
+          0.725,
+          0.725
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 26,
+        "bottlenecks": [
+          "ε",
+          "ψ",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 27,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 28,
+        "bottlenecks": [
+          "s",
+          "ε",
+          "ψ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 23.0,
+        "layer_counts": {
+          "s": 1,
+          "ψ": 3,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 29,
+        "bottlenecks": [
+          "π",
+          "s",
+          "σ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 3,
+          "σ": 2,
+          "α": 1,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 30,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "π"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 31,
+        "bottlenecks": [
+          "s",
+          "α",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 23.0,
+        "layer_counts": {
+          "s": 1,
+          "ψ": 3,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 32,
+        "bottlenecks": [
+          "s",
+          "ψ",
+          "ψ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 23.0,
+        "layer_counts": {
+          "s": 1,
+          "ψ": 3,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 33,
+        "bottlenecks": [
+          "π",
+          "ψ",
+          "ε"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 34,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "π"
+        ],
+        "final_U": 0.725,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.540755,
+        "stop_reason": "budget",
+        "cost": 22.0,
+        "layer_counts": {
+          "s": 2,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.725,
+          0.725,
+          0.725
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 35,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "ψ"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 1,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 36,
+        "bottlenecks": [
+          "σ",
+          "s",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 1,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 37,
+        "bottlenecks": [
+          "ε",
+          "π",
+          "s"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 38,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 2,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 1
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      },
+      {
+        "mode": "ahme",
+        "seed": 39,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "α"
+        ],
+        "final_U": 0.575,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.15,
+        "stop_reason": "budget",
+        "cost": 21.0,
+        "layer_counts": {
+          "s": 3,
+          "ψ": 1,
+          "σ": 2,
+          "α": 2,
+          "π": 2,
+          "ε": 2
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575,
+          0.575
+        ]
+      }
+    ],
+    "fixed_s": [
+      {
+        "mode": "fixed_s",
+        "seed": 0,
+        "bottlenecks": [
+          "α",
+          "α",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 1,
+        "bottlenecks": [
+          "ψ",
+          "π",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 2,
+        "bottlenecks": [
+          "s",
+          "s",
+          "s"
+        ],
+        "final_U": 0.95,
+        "K_target": 5,
+        "hops": 12,
+        "J": 1.788475,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.65,
+          0.725,
+          0.8,
+          0.875,
+          0.95,
+          0.95,
+          0.95,
+          0.95,
+          0.95,
+          0.95,
+          0.95
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 3,
+        "bottlenecks": [
+          "ψ",
+          "π",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 4,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 5,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 6,
+        "bottlenecks": [
+          "π",
+          "s",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 7,
+        "bottlenecks": [
+          "σ",
+          "ψ",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 8,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 9,
+        "bottlenecks": [
+          "α",
+          "π",
+          "σ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 10,
+        "bottlenecks": [
+          "π",
+          "s",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 11,
+        "bottlenecks": [
+          "α",
+          "π",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 12,
+        "bottlenecks": [
+          "α",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 13,
+        "bottlenecks": [
+          "σ",
+          "σ",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 14,
+        "bottlenecks": [
+          "s",
+          "π",
+          "ε"
+        ],
+        "final_U": 0.65,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.32647,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 15,
+        "bottlenecks": [
+          "ψ",
+          "s",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 16,
+        "bottlenecks": [
+          "σ",
+          "α",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 17,
+        "bottlenecks": [
+          "π",
+          "α",
+          "σ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 18,
+        "bottlenecks": [
+          "ψ",
+          "s",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 19,
+        "bottlenecks": [
+          "ε",
+          "s",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 20,
+        "bottlenecks": [
+          "ε",
+          "ε",
+          "ψ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 21,
+        "bottlenecks": [
+          "ψ",
+          "α",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 22,
+        "bottlenecks": [
+          "ψ",
+          "ψ",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 23,
+        "bottlenecks": [
+          "σ",
+          "s",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 24,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 25,
+        "bottlenecks": [
+          "α",
+          "s",
+          "ψ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 26,
+        "bottlenecks": [
+          "ε",
+          "ψ",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 27,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 28,
+        "bottlenecks": [
+          "s",
+          "ε",
+          "ψ"
+        ],
+        "final_U": 0.65,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.32647,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 29,
+        "bottlenecks": [
+          "π",
+          "s",
+          "σ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 30,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 31,
+        "bottlenecks": [
+          "s",
+          "α",
+          "s"
+        ],
+        "final_U": 0.65,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.32647,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 32,
+        "bottlenecks": [
+          "s",
+          "ψ",
+          "ψ"
+        ],
+        "final_U": 0.65,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.32647,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.575,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 33,
+        "bottlenecks": [
+          "π",
+          "ψ",
+          "ε"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 34,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "π"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 35,
+        "bottlenecks": [
+          "π",
+          "σ",
+          "ψ"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 36,
+        "bottlenecks": [
+          "σ",
+          "s",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 37,
+        "bottlenecks": [
+          "ε",
+          "π",
+          "s"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 38,
+        "bottlenecks": [
+          "ε",
+          "α",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "mode": "fixed_s",
+        "seed": 39,
+        "bottlenecks": [
+          "ψ",
+          "σ",
+          "α"
+        ],
+        "final_U": 0.5,
+        "K_target": 12,
+        "hops": 12,
+        "J": 0.0,
+        "stop_reason": "budget",
+        "cost": 12.0,
+        "layer_counts": {
+          "s": 12,
+          "ψ": 0,
+          "σ": 0,
+          "α": 0,
+          "π": 0,
+          "ε": 0
+        },
+        "dag_nodes": 13,
+        "dag_edges": 12,
+        "trajectory": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  }
+}

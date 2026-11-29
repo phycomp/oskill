@@ -1,0 +1,18 @@
+{
+  "note": "Self-built 12-case deterministic set for the LOCAL model experiment. NOT a public benchmark and NOT comparable to the paper's QA benchmarks. Answers are exact-match after normalization.",
+  "strata": ["arithmetic", "sequence", "rule"],
+  "cases": [
+    {"case_id": "a01", "layer": "arithmetic", "question": "3 + 5 = ?", "answer": "8"},
+    {"case_id": "a02", "layer": "arithmetic", "question": "10 - 4 = ?", "answer": "6"},
+    {"case_id": "a03", "layer": "arithmetic", "question": "6 * 7 = ?", "answer": "42"},
+    {"case_id": "a04", "layer": "arithmetic", "question": "81 / 9 = ?", "answer": "9"},
+    {"case_id": "s01", "layer": "sequence", "question": "1, 1, 2, 3, 5, ? 下一個數字是什麼？", "answer": "8"},
+    {"case_id": "s02", "layer": "sequence", "question": "2, 4, 6, 8, ? 下一個數字是什麼？", "answer": "10"},
+    {"case_id": "s03", "layer": "sequence", "question": "3, 6, 12, 24, ? 下一個數字是什麼？", "answer": "48"},
+    {"case_id": "s04", "layer": "sequence", "question": "100, 50, 25, ? 下一個數字是什麼？", "answer": "12.5"},
+    {"case_id": "r01", "layer": "rule", "question": "若所有 A 都是 B，且 x 是 A，那麼 x 是 B 嗎？只回答 是 或 否。", "answer": "是"},
+    {"case_id": "r02", "layer": "rule", "question": "若今天星期一，明天不是星期二，這句話對嗎？只回答 是 或 否。", "answer": "否"},
+    {"case_id": "r03", "layer": "rule", "question": "英文單字 apple 有幾個字母？只回答數字。", "answer": "5"},
+    {"case_id": "r04", "layer": "rule", "question": "一個三角形有幾個邊？只回答數字。", "answer": "3"}
+  ]
+}

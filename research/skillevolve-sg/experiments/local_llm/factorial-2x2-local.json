@@ -1,0 +1,276 @@
+{
+  "status": "REAL_MODEL_LOCAL_OLLAMA",
+  "warning": "Self-built 12-case set, local qwen2.5:3b on CPU. NOT a public benchmark, NOT comparable to the paper's Gemma-4 31B results. k_max here is a retrieval quota, not the paper's child budget cap.",
+  "model": "qwen2.5:3b",
+  "seeds": 2,
+  "steps": 2,
+  "metric_contract": {
+    "U": "exact-match pass rate on fixed stratified validation set",
+    "delta_U": "child_U - parent_U on the same set",
+    "judge_role": "none — deterministic checker only"
+  },
+  "conditions": {
+    "A": {
+      "n_seeds": 2,
+      "final_U_mean": 1.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.083334,
+      "delta_U_std": 0.117851
+    },
+    "B": {
+      "n_seeds": 2,
+      "final_U_mean": 1.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    },
+    "C": {
+      "n_seeds": 2,
+      "final_U_mean": 1.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    },
+    "D": {
+      "n_seeds": 2,
+      "final_U_mean": 1.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    }
+  },
+  "runs": [
+    {
+      "condition": "A",
+      "cross_branch": true,
+      "k_max": 1,
+      "seed": 1,
+      "parent_U": 0.833333,
+      "final_U": 1.0,
+      "delta_U": 0.166667,
+      "rejected_kept": 1,
+      "wall_seconds": 93.258,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型回答問題，直接给出正确答案并简洁明了。",
+          "child_U": 1.0,
+          "delta_U": 0.166667
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型回答問題，直接给出正确答案，简洁明了，如3+5=8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "A",
+      "cross_branch": true,
+      "k_max": 1,
+      "seed": 2,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 64.148,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型回答問題，直接给出正确答案并简洁明了。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答問題，直接给出正确答案8，简洁明了。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "B",
+      "cross_branch": true,
+      "k_max": 3,
+      "seed": 1,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 69.965,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "B",
+      "cross_branch": true,
+      "k_max": 3,
+      "seed": 2,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 74.355,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "C",
+      "cross_branch": false,
+      "k_max": 1,
+      "seed": 1,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 162.596,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "C",
+      "cross_branch": false,
+      "k_max": 1,
+      "seed": 2,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 72.54,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "D",
+      "cross_branch": false,
+      "k_max": 3,
+      "seed": 1,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 53.312,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "D",
+      "cross_branch": false,
+      "k_max": 3,
+      "seed": 2,
+      "parent_U": 1.0,
+      "final_U": 1.0,
+      "delta_U": 0.0,
+      "rejected_kept": 2,
+      "wall_seconds": 79.532,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "模型直接回答問題，如3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        },
+        {
+          "step": 1,
+          "worst_case": "a01",
+          "borrowed": 1,
+          "child_skill": "模型回答：3 + 5 = 8。",
+          "child_U": 1.0,
+          "delta_U": 0.0
+        }
+      ]
+    }
+  ]
+}

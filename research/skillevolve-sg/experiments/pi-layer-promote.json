@@ -1,0 +1,17 @@
+{
+  "note": "Real promotion of π-layer edit; parent=node6 slow-fire, metric=routing-quality (2nd-order).",
+  "generated": "2026-11-29T19:51:15.066082+00:00",
+  "metric": "track1/cases-audit-gate-routing-quality.json (decision + reasoning completeness)",
+  "parent_u": 0.833333,
+  "child_u": 1.0,
+  "delta_u": 0.166667,
+  "dag": {
+    "parent": 6,
+    "child": 7,
+    "child_U": 1.0,
+    "child_delta_U": 0.166667,
+    "in_archive": true,
+    "promoted": true
+  },
+  "honest_note": "First hard set reached U=1.0 (no headroom, ρ→0). Promotion is measured on a stricter second-order metric that checks the exact licensing condition is named, not just the decision. Checker synonym gaps were fixed without lowering n=3."
+}

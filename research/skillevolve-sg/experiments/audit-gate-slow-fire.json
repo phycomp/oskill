@@ -1,0 +1,70 @@
+{
+  "note": "REAL slow-loop fire on audit/inspect lineage; mock router params, real U/ΔU and DAG.",
+  "generated": "2026-11-29T19:45:03.846269+00:00",
+  "u_red": 0.0,
+  "u_green": 1.0,
+  "delta_u": 1.0,
+  "rho": 0.9999990000010001,
+  "p_hat": 0.2,
+  "trace": {
+    "tags": [
+      "baseline",
+      "score-only",
+      "false-negative",
+      "false-positive",
+      "rationalization",
+      "output-contract",
+      "vague-syntax",
+      "INSUFFICIENT",
+      "update",
+      "self-noise",
+      "scanner-hygiene",
+      "REFACTOR"
+    ],
+    "diagnoses": [
+      "pi",
+      "pi",
+      "pi",
+      "pi",
+      "pi"
+    ],
+    "outcomes": [
+      0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rendered": "[synthetic meta-failure trace]\ntags: baseline, score-only, false-negative, false-positive, rationalization, output-contract, vague-syntax, INSUFFICIENT, update, self-noise, scanner-hygiene, REFACTOR\ndiagnoses: pi, pi, pi, pi, pi\noutcomes(ΔU): +0.000, -1.000, +1.000, +0.000, +0.000\nP̂: +0.200\n"
+  },
+  "diagnosis": {
+    "component": "pi",
+    "mapped_layer": "π",
+    "used_fallback": false,
+    "interface_gap": "slow_loop emits ASCII pi; adaptive_hop expects π — mapped explicitly; unify in a future refactor"
+  },
+  "ucb": {
+    "chosen_layer": "π",
+    "scores": {
+      "s": 0.0,
+      "ψ": 0.0,
+      "σ": 0.0,
+      "α": 0.0,
+      "π": 0.9999990000010001,
+      "ε": 0.0
+    },
+    "V": 0.9999990000010001
+  },
+  "stop": {
+    "reason": "ceiling",
+    "adaptive_horizon": 2,
+    "objective_J": 0.9999990000010001
+  },
+  "dag": {
+    "parent": 5,
+    "new_node": 6,
+    "delta_U": 0.0,
+    "in_archive": false
+  },
+  "honest_note": "ΔU=0 because the chosen layer has not been edited into a new skill yet; per spec a neutral hop stays in G as a clue, never promotes on its own."
+}

@@ -1,0 +1,212 @@
+{
+  "status": "DRY_RUN_MOCK — not real model data",
+  "warning": "Self-built 12-case set, local qwen2.5:3b on CPU. NOT a public benchmark, NOT comparable to the paper's Gemma-4 31B results. k_max here is a retrieval quota, not the paper's child budget cap.",
+  "model": "mock",
+  "seeds": 2,
+  "steps": 1,
+  "metric_contract": {
+    "U": "exact-match pass rate on fixed stratified validation set",
+    "delta_U": "child_U - parent_U on the same set",
+    "judge_role": "none — deterministic checker only"
+  },
+  "conditions": {
+    "A": {
+      "n_seeds": 2,
+      "final_U_mean": 0.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    },
+    "B": {
+      "n_seeds": 2,
+      "final_U_mean": 0.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    },
+    "C": {
+      "n_seeds": 2,
+      "final_U_mean": 0.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    },
+    "D": {
+      "n_seeds": 2,
+      "final_U_mean": 0.0,
+      "final_U_std": 0.0,
+      "delta_U_mean": 0.0,
+      "delta_U_std": 0.0
+    }
+  },
+  "runs": [
+    {
+      "condition": "A",
+      "cross_branch": true,
+      "k_max": 1,
+      "seed": 1,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "A",
+      "cross_branch": true,
+      "k_max": 1,
+      "seed": 2,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "B",
+      "cross_branch": true,
+      "k_max": 3,
+      "seed": 1,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "B",
+      "cross_branch": true,
+      "k_max": 3,
+      "seed": 2,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "C",
+      "cross_branch": false,
+      "k_max": 1,
+      "seed": 1,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "C",
+      "cross_branch": false,
+      "k_max": 1,
+      "seed": 2,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "D",
+      "cross_branch": false,
+      "k_max": 3,
+      "seed": 1,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    },
+    {
+      "condition": "D",
+      "cross_branch": false,
+      "k_max": 3,
+      "seed": 2,
+      "parent_U": 0.0,
+      "final_U": 0.0,
+      "delta_U": 0.0,
+      "rejected_kept": 1,
+      "wall_seconds": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "worst_case": "a01",
+          "borrowed": 0,
+          "child_skill": "回答時只輸出最終答案，不要解釋。",
+          "child_U": 0.0,
+          "delta_U": 0.0
+        }
+      ]
+    }
+  ]
+}
