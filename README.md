@@ -39,6 +39,9 @@ sub-skill to a layer (content → publishing → video → push → analytics).
 | `inspect-skill` | Review and refactor a set of skills into a modular parent-child hierarchy |
 | `repo-pull` | Clone or update a Git repository locally, with optional install script execution |
 | `assign-maus` | Deploy and assign work through OpenMausBot MCP: role-based bots, channels, kickoff messages, task assignment |
+| `assign-mcp` | Assign work through OpenMausBot MCP: bot/channel discovery, task creation, kickoff, progress tracking, interruption |
+| `assign-colab` | Connect to Google Colab, deploy an LLM runtime, expose it via tunnel, and assign inference tasks from another host |
+| `deploy-rakazo` | Deploy Rakazo on Railway with the one-click template, or take over/reconnect/retrieve results from an existing deployment |
 | `publish-to-github` | Publish a local folder or skill to GitHub end-to-end |
 | `quant-algo-auto` | Quantitative investing, algorithmic trading, and automation skill |
 | `audit-skill` | Security-first workflow for developing or installing agent skills |
