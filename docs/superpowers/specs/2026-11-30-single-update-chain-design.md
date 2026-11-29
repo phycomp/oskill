@@ -55,7 +55,7 @@ fetch 後兩邊都沒有 behind，卻永遠不會同步。agent 讀到舊的完�
 | `~/.agents/skills` skills | 118 |
 | `~/oskill-work/skills` skills | 43 |
 | 兩邊重複 | 18，其中 7 個內容不同 |
-| 目標 union | 143 個 skill（118 ∪ 43） |
+| 目標 union | 149 個 skill（118 ∪ 43 = 143，再加上 6 個 claude-only：`complain`、`paperclip-board`、`paperclip-converting-plans-to-tasks`、`paperclip-create-agent`、`para-memory-files`、`suggestion-box`；使用者 2026-11-30 裁決） |
 | `~/.opencode/skills` | 1 項（`local-blender-3d`），且是**斷鏈**：`../.agents/skills/...` 指向不存在的 `~/.opencode/.agents/skills/...` |
 | `~/.claude/skills` | 7 項，全是 symlink → `~/.paperclip/instances/default/skills/.../__versions__/...`；`~/.paperclip` 不是 git repo，是版本化 skill store |
 | 三個 skill 目錄 | 都是一般目錄，都不是 symlink |
@@ -66,9 +66,15 @@ fetch 後兩邊都沒有 behind，卻永遠不會同步。agent 讀到舊的完�
 11 個 oskill 沒有（`chain-skill`、`file-distill`、`file-distillation`、`push-hf`、`push-kaggle`、
 `qbit-gate`、`qbit-viz`、`quant-risk-bt`、`search-repo`、`skill-timer`、`yt-vid`）。
 另有 100 個 agents-only skill 完全沒有 git history。
-`~/.opencode/skills`（1 項）與 `~/.claude/skills`（7 項）的 8 項**全部已包含在 agents 的 118 個裡**，
-因此 union 仍為 143，不需新增 skill 到 oskill。
-其中 7 項與 agents 版 SHA256 全同，只有 `paperclip` 不同
+`~/.opencode/skills` 的 1 項（`local-blender-3d`）在 agents 的 118 個裡。
+`~/.claude/skills` 的 7 項中只有 `paperclip` 在 agents/oskill 有對應；
+其餘 6 項（`complain`、`paperclip-board`、`paperclip-converting-plans-to-tasks`、
+`paperclip-create-agent`、`para-memory-files`、`suggestion-box`）在 agents 118、oskill 43
+與 Task 1 baseline（118 行）中**都不存在**，原先只存在於 `~/.claude/skills/<n>` →
+`~/.paperclip/instances/.../__versions__/...`（非 git 的版本化 store）。
+依使用者 2026-11-30 裁決，這 6 個已以 `cp -aL` 解參考複製進 oskill（byte-identical），
+origin 保留在 archive `claude-skills-original/` 與 `~/.paperclip` store；union 由 143 改為 149。
+`paperclip` 的 claude 版與 agents 版不同
 （agents `94c32785d6`、claude `275c7506ff`）：以 agents 版為基底複製進 oskill，
 claude 版另存 archive 為 `paperclip.claude-backup.md`，不覆蓋、不舍棄。
 （此為避免靜默丟失版本的設計判斷。）
@@ -113,12 +119,26 @@ claude 版另存 archive 為 `paperclip.claude-backup.md`，不覆蓋、不舍�
 - 11 個 oskill 沒有的 repo：複製現行內容進 `~/oskill-work/skills/<name>`（history 留在 archive）。
 - 100 個 agents-only 無 git 的 skill：直接複製現行內容進 oskill。
 - `paperclip` 以 agents 版為基底（oskill 原來沒有），claude 版進 archive（見盤點事實）。
-- 最終 `~/oskill-work/skills` 應有 143 個含 `SKILL.md` 的目錄。
+
+6 個 claude-only skill 的來源與裁決（使用者 2026-11-30 裁決，原先誤記為「已包含在 agents 118」）：
+
+| skill | 來源 | agents 118 | oskill 43／Task 1 baseline | 裁決 |
+|---|---|---|---|---|
+| `complain` | `~/.claude/skills/complain` → `~/.paperclip/instances/.../__versions__/...` | 無 | 無 | `cp -aL` 複製進 oskill，origin 留 archive／store |
+| `paperclip-board` | 同上（claude → paperclip store） | 無 | 無 | 同上 |
+| `paperclip-converting-plans-to-tasks` | 同上 | 無 | 無 | 同上 |
+| `paperclip-create-agent` | 同上 | 無 | 無 | 同上 |
+| `para-memory-files` | 同上 | 無 | 無 | 同上 |
+| `suggestion-box` | 同上 | 無 | 無 | 同上 |
+
+不在 oskill 建立 symlink、不改動 `~/.paperclip` store 本體；6 個 `SKILL.md` 與來源 byte-identical。
+- 最終 `~/oskill-work/skills` 應有 149 個含 `SKILL.md` 的目錄（143 + 6 個 claude-only）。
 
 ### 3. symlink 化
 
-- 對 143 個 skill：把 `~/.agents/skills/<name>`、`~/.opencode/skills/<name>`、
-  `~/.claude/skills/<name>` 中存在的項目改為 symlink → `~/oskill-work/skills/<name>`。
+- 對 union 的 149 個 skill：把 `~/.agents/skills/<name>`、`~/.opencode/skills/<name>`、
+  `~/.claude/skills/<name>` 中存在的項目改為 symlink → `~/oskill-work/skills/<name>`
+  （6 個 claude-only 已先補進 oskill；此步驟只改三個目錄中已存在的 126 項，不新增 opencode/claude 原本沒有的 skill）。
 - 若目標路徑已有非 symlink 的檔案，先移到 archive 再建立 symlink（不可直接覆蓋）。
 - 只新增一個必要的 symlink：`~/.agents/skills/toolkit-viz` →
   `~/oskill-work/skills/toolkit-viz`（讓 skill 搜尋能找到 SSOT）。

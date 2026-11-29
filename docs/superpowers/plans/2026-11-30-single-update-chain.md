@@ -16,8 +16,9 @@
 - **hard rule 3**：skill 的 update／re-review 必須先跑 `audit-skill` 並取得 APPROVE／CAUTION；不得安裝任何新套件。
 - **hard rule 6**：Streamlit SSOT 是 `~/oskill-work/skills/toolkit-viz/SKILL.md` §Streamlit 規則，必須是唯一副本且可被 skill 搜尋找到。
 - 不改動非 skill repo（env-profile、模型商城、room-kit、reinforcement-learning 等）。
-- 目標 union = **143** 個 skill（agents 118 ∪ oskill 43）；8 個 opencode/claude 項已包含在 agents 118 中。
+- 目標 union = **149** 個 skill（agents 118 ∪ oskill 43 = 143，再加上 6 個 claude-only）；opencode 的 1 項在 agents 118 中，claude 的 7 項中只有 `paperclip` 在 agents/oskill 有對應，其餘 6 個（`complain`、`paperclip-board`、`paperclip-converting-plans-to-tasks`、`paperclip-create-agent`、`para-memory-files`、`suggestion-box`）在 agents 118／oskill 43／Task 1 baseline 都沒有，已複製進 oskill（origin 保留在 archive `claude-skills-original/` 與 `~/.paperclip` store；使用者 2026-11-30 裁決）。
 - symlink 預期數：`~/.agents/skills` = **119**（118 + toolkit-viz）、`~/.opencode/skills` = **1**、`~/.claude/skills` = **7**。
+- 補進上述 6 個 claude-only skill 不改變 symlink 預期數（agents 119、opencode 1、claude 7，總 127）：Task 4 只把已存在的項目改為 symlink，不在 opencode/claude 新增原本沒有的 skill。
 - `audit-skill` 今日新增的 **+40 行**（output contract／π 路由矩陣）必須完整保留。
 - 19 個舊 repo 連 `.git` 完整備份後才可移除；回滾路徑見 spec 第 7 節。
 - 所有 commit 都在 `~/oskill-work` 單一 repo；commit 訊息用 Conventional Commits。
