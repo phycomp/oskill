@@ -2,6 +2,10 @@
 
 A collection of self-developed agent skills.
 
+## 單一更新鏈
+
+本機 skill 更新只有 `~/oskill-work` 一個上游。19 個舊 skill repo（含 `.git`）與三個 skill 目錄原檔已完整備份到 `~/skill-repos-archive/2026-11-30/`（含 tar 離機備份）。`~/.agents/skills`、`~/.opencode/skills`、`~/.claude/skills` 的 skill 項目皆為指向 `~/oskill-work/skills/<name>` 的 symlink；`~/.agents/skills/toolkit-viz` 是為了讓 Streamlit SSOT 可被 skill 搜尋找到而新增的必要入口。往後規則更新只在 oskill 進行，一次生效、處處一致。回滾步驟見 spec 第 7 節與備份 tar。
+
 ## Skills
 
 ### Social media suite
