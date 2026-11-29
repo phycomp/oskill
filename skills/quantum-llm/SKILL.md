@@ -21,6 +21,7 @@ allowed-tools: Read, Write, Bash
 | 自然語言 → 哈密頓量／物理運算算符 → SymPy 推導與實際驗算 | 本 skill 只做路由 | hook `physics-sympy`（模型 id／SymPy 細節由它 owns） |
 | 純量子知識（QKD／PQC／qubit 架構），無 LLM 驅動 | 否 | `quantum-router` |
 | 純 LLM 基礎設施（部署／RAG／agent／模型選型） | 否 | `llm-router` → 對應 child |
+| LLM 驅動量子/EM 計算，但 backend 是 Colab vLLM（遠端 OpenAI-compatible） | 是 | hook `em-llm` 並用 `--backend vllm`（規則由 em-llm owns；本 skill 只轉述 goal「用 Colab vLLM backend」） |
 
 ## 2. 嚴格邏輯（Strict logic）— 暴力等比映射閘門
 
@@ -36,7 +37,7 @@ allowed-tools: Read, Write, Bash
 ```
 
 - 除第 2A 節的本地引擎驗證 hook 外，本 skill **不**重述量子／EM 計算的端點、模型 id、CLI 指令、solver 名稱——那些在 `em-llm/SKILL.md`；7B 模型選型與 SymPy 提示詞契約在 `physics-sympy/SKILL.md`。
-- backend 切換只轉述 goal（「用 OpenCode 本機 API」），具體實現在 child。
+- backend 切換只轉述 goal（「用 OpenCode 本機 API」或「用 Colab vLLM backend」），具體實現在 child（`em-llm/SKILL.md` 的 LLM backend 規則；vLLM 部署 notebook 見 `~/模型商城/colab/vllm_quantum_em_llm.ipynb`）。
 - 本 skill 的本地 source 是 `~/軟體/代理人/colibri/`（實際展開 `/home/sam/軟體/代理人/colibri/`），不要用文件或範例中的舊路徑。
 
 ## 2A. 本地引擎驗證 hook（2026-11-27）

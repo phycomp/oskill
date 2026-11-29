@@ -31,6 +31,7 @@ $PY -m em_llm.cli scenarios
 $PY -m em_llm.cli run "derive cpw effective permittivity for er=11.7" -o ./out --scenario formula
 $PY -m em_llm.cli run "derive cpw effective permittivity for er=11.7" -o ./out --scenario formula --backend opencode   # OpenCode 本機 API
 $PY -m em_llm.cli run "simulate a coplanar waveguide resonator at 2 GHz" -o ./out --scenario cpw
+$PY -m em_llm.cli run "derive cpw effective permittivity for er=11.7" -o ./out --scenario formula --backend vllm   # Colab vLLM（需先 source colab-llm.env）
 $PY -m em_llm.cli rag --roots /home/sam/em-simulation-llm --query "Meep CPW resonator"
 $PY -m em_llm.cli kepler "time-invariant Maxwell field"
 $PY examples/run_mesh_em.py
@@ -69,21 +70,25 @@ $PY -m pytest -q tests/
 
 `em-llm` 為 `llm-router → quantum-llm` 鏈的 child，**擁有 EM 計算的 backend 規則**，parent 不重述本節細節。
 
-| 項目 | Ollama（預設） | OpenCode 本機 API |
-|---|---|---|
-| 啟用 | `--backend ollama`（預設） | `--backend opencode` |
-| Client 類別 | `em_llm.llm_client.OllamaClient` | `em_llm.llm_client.OpenCodeClient` |
-| 位址 | `http://localhost:11434` | `http://127.0.0.1:49374` |
-| 端點 | `/api/generate`、`/api/chat`、`/api/tags` | `POST /api/experimental/generate/text` |
-| 模型 | `qwen3:8b`（依 VRAM 選型） | `opencode-go/deepseek-v4.1-flash`（唯一可用；`opencode/...` 與 `*-free` 皆 429） |
-| 認證 | 無 | HTTP Basic `opencode:<password>`，密碼執行期動態讀 `~/.config/opencode/service.json` |
+| 項目 | Ollama（預設） | OpenCode 本機 API | vLLM（Colab / 遠端） |
+|---|---|---|---|
+| 啟用 | `--backend ollama`（預設） | `--backend opencode` | `--backend vllm` |
+| Client 類別 | `em_llm.llm_client.OllamaClient` | `em_llm.llm_client.OpenCodeClient` | `em_llm.llm_client.VLLMClient`（OpenAI-compatible） |
+| 位址 | `http://localhost:11434` | `http://127.0.0.1:49374` | `$COLAB_LLM_BASE_URL`（從 `colab-llm.env` 讀取，可為 ngrok tunnel URL） |
+| 端點 | `/api/generate`、`/api/chat`、`/api/tags` | `POST /api/experimental/generate/text` | `GET /v1/models`、`POST /v1/chat/completions` |
+| 模型 | `qwen3:8b`（依 VRAM 選型） | `opencode-go/deepseek-v4.1-flash`（唯一可用；`opencode/...` 與 `*-free` 皆 429） | `$COLAB_LLM_MODEL`（T4 建議 `qwen3-8b-awq`；Colab notebook 見 `~/模型商城/colab/vllm_quantum_em_llm.ipynb`） |
+| 認證 | 無 | HTTP Basic `opencode:<password>`，密碼執行期動態讀 `~/.config/opencode/service.json` | 可選 `$COLAB_LLM_API_KEY`（ngrok / auth proxy）；無則不帶 Authorization |
 
 - **request body（OpenCode）**：`{"prompt":"...","model":{"providerID":"opencode-go","id":"deepseek-v4.1-flash"}}`；回應 `{"data":{"text":"..."}}`。
-- **憑證紀律**：Basic auth 密碼只在執行期讀取，绝不寫入程式碼、產出、報告或日誌；`llm_usage.log` 等紀錄只記 providerID／model／base_url，不記 password。
+- **request body（vLLM，OpenAI-compatible）**：`POST /v1/chat/completions` with `{"model":"$COLAB_LLM_MODEL","messages":[{"role":"user","content":"..."}],"temperature":0.2,"max_tokens":512}`；回應取 `choices[0].message.content`。health check：`GET /v1/models`（確認 `data[0].id` 等於 `$COLAB_LLM_MODEL`）。
+- **vLLM 連線設定**：`colab-llm.env`（chmod 600，不入 repo）含 `COLAB_LLM_BASE_URL`、`COLAB_LLM_PROVIDER=vllm`、`COLAB_LLM_MODEL=qwen3-8b-awq`、`COLAB_LLM_TIMEOUT=120`，選配 `COLAB_LLM_API_KEY`。`VLLMClient` 在執行期讀此檔，不硬編 URL/模型到程式碼。
+- **Colab 部署來源**：`~/模型商城/colab/vllm_quantum_em_llm.ipynb`（T4 + vLLM + ngrok tunnel）。免費 ngrok URL 每次重啟會變 — 重跑 notebook tunnel cell 並更新 `colab-llm.env`。
+- **憑證紀律**：Basic auth 密碼與 `COLAB_LLM_API_KEY` 只在執行期讀取，绝不寫入程式碼、產出、報告或日誌；`llm_usage.log` 等紀錄只記 providerID／model／base_url，不記 password 或 api key。
 - **後端切換不改數值**：只換 LLM backend，自撰分析腳本／SymPy／FD/FEM 數值核心不變（v1↔v2 逐項比對見 `/home/sam/em-llm/out/standard_section_IL_RL_v2/報告.md` 第 12 節：summary.json 差異 0、四份 CSV 逐位元組相同、C1–C9 全 PASS）。
 
 ## Notes / constraints
-- 需要至少一個可用後端：Ollama（含已安裝模型，如 8GB 的 `qwen3:8b`）或 OpenCode 本機 API service。Client 分別為 `http://localhost:11434` 與 `http://127.0.0.1:49374`。
+- 需要至少一個可用後端：Ollama（`http://localhost:11434`）、OpenCode 本機 API（`http://127.0.0.1:49374`）或遠端 vLLM（`$COLAB_LLM_BASE_URL`，如 Colab + ngrok）。Client 分別為 `OllamaClient`、`OpenCodeClient`、`VLLMClient`。
+- vLLM 後端需先在 Colab 跑 `vllm_quantum_em_llm.ipynb` 取得 tunnel URL，並於本機 `source colab-llm.env`；Colab idle 回收後需重跑 notebook 並更新 URL。
 - **Meep (real FDTD)**: install via conda-forge `pymeep` or system build; without it, Meep scripts are generated but `verify` fails with `ModuleNotFoundError: meep`.
 - Embedding RAG: hash fallback works offline; HF/PEFT paths need local weights (e.g. `/mnt/d/models/unsloth-embeddinggemma-300m`, `/mnt/d/models/electrical-embeddinggemma-ir_lora`) and `transformers`/`torch` (`peft` for LoRA).
 - Generated scripts/physics results should be inspected before use.
