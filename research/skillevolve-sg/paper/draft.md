@@ -34,14 +34,16 @@
 | 條件 | cross-branch | `K_max` | 意義 |
 |---|---|---|---|
 | A | 開 | 1 | 預算受限但保留分享 |
-| B | 開 | 正常 | 只動預算（cross 開） |
-| C | 關 | 1 | 論文的 Single-Level（兩旋鈕都動） |
-| D | 關 | 正常 | 只動 cross-branch |
+| B | 開 | 正常 | 相對 A 只動預算（cross 開） |
+| C | 關 | 1 | 論文的 Single-Level（兩旋鈕都動；本設計基準格） |
+| D | 關 | 正常 | 相對 C 只動預算（cross 關） |
 
-對照：
-- C vs D → 低預算下隔離 cross-branch
-- A vs B → 全預算下隔離 cross-branch
+對照（每個對照只動一個旋鈕）：
+- `K_max` 效應：A → B（cross 開）、C → D（cross 關）
+- cross-branch 效應：A vs C（`K_max`=1）、B vs D（`K_max`=正常）
 - C vs B → 論文原對照，**混合兩旋鈕，不可據以歸因**
+
+> **Errata（2026-11-30）**：舊版把 A→B、C→D 標成「隔離 cross-branch」，實為只改 `K_max`；已更正。`results` 原本因無端點而留空，更正不影響任何數字。
 
 設計檔：`experiments/design-2x2.json`（`results` 空，因無端點）。
 
