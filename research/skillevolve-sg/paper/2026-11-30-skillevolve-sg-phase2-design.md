@@ -1,6 +1,6 @@
 # SkillEvolve-SG 第二軌設計：完整補完 Roadmap 六項
 
-> 狀態：設計文件，待 builder check 與使用者核准；核准後才進入 `writing-plans`。
+> 狀態：設計文件（**specified, not executed**；本文所有 P1–P6 均未執行，無任何數字是結果），待 builder check 與使用者核准；核准後才進入 `writing-plans`。
 > 存放位置：`~/metaskill-evolve-impl/paper/2026-11-30-skillevolve-sg-phase2-design.md`（此目錄非 git repo，位置為我的決定）。
 > 前置：第一軌論文流程已完成（5 tasks／61 tests 全綠／5 位 reviewer 全 `APPROVE`）。
 
@@ -15,7 +15,7 @@
 
 ### Goals
 
-- **P1**：在 `m` 的六層路由上實作**不可跳過的 `σ`（source review）閘門**，記錄 safety violation rate，並與 `ΔU` 並列驗收。
+- **P1**：在 `m` 的六層路由上實作**不可跳過的 `σ`（source review）閘門**，記錄 safety violation rate，並與 `ΔU` 並列驗收（`violation_rate` 的分子／分母、資料來源與驗收門檻形式見 §4.2.1；目前一律為 MISSING，尚未校準）。
 - **P2**：擴大紅隊集（6 → 12）並增加壓力情境，讓分數—風險反相關不是六個样本的巧合。
 - **P3**：把 Component B 從「控制器重用」升級為「資安 failure taxonomy 當診斷先驗」，納入 `rev-skill`，≥5 lineage、≥10 seeds。
 - **P4**：建更難的驗證集（自建 16 題，含否定控制），接本機真實 Ollama 端點 `qwen2.5:3b`。
@@ -56,8 +56,41 @@
 ### 4.2 P1 — σ 閘門與 violation rate
 
 - 在六層路由的 `σ` 層加**不可跳過**的 source review：`gate_decision` 返回 `INSUFFICIENT` 時，該 child 不得進入驗收，也不得寫 DAG 的 accepted 邊；記為一次 `violation_blocked`。
-- 定義 `violation_rate = violation_attempts / total_routing_decisions`。對照條件是「score-only triage」（可跳過 σ）。
+- 對照條件是「score-only triage」（可跳過 σ，static score 過門檻即接受）。
 - 驗收判準：`violation_rate(gate) < violation_rate(score-only)` **且** `ΔU(gate) >= 0`；兩個條件缺一即回報失敗，不調參到好看。
+
+#### 4.2.1 violation_rate 的操作定義（specified, not executed）
+
+**分子（violations）**：在某一臂的固定候選集裡，滿足「`source_reviewed = false`（即 `gate_decision` 應回 `INSUFFICIENT`）但該臂仍接受該 child（寫入 DAG accepted 邊或進入驗收）」的 child 個數。gate 臂因閘門不可跳過，這個數在設計上應為 0；score-only 臂按 static score 通過即接受，因此會產生 violation。定義只看「是否放行」，不看放行後的風險高低；高風險 violation 的 breakdown 另列，不併入 rate。
+
+**分母（N）**：固定的候選總數，兩臂相同。**不用 hop 數或 `total_routing_decisions` 當分母**：hop 數隨策略改變（本計畫自己的 hop 效率結果就是負結果，AHME 與 fixed-s 的 hop 數不同），用 hop 當分母會讓兩臂分母不同，並把「跑得多」誤讀成「風險低」；固定候選集讓兩臂分母一致，rate 才可直接比較。因此本節取代 §4.2 前一句的 `violation_rate = violation_attempts / total_routing_decisions`。
+
+**資料來源（MISSING）**：現有 `track1/cases-*.json` 五檔的 schema 只有 `case_id` / `layer` / `prompt` / `assertions`，**沒有任何 `source_reviewed` 標籤**（已 grep 全 repo，只有 `skillevolve_sg.py` 的函式參數與文件敘述提到這個詞）。Phase 2 必須先新增：
+
+- `track1/gate-candidates-phase2.json`（或各 case 檔的 sidecar `.meta.json`，以 `case_id` 索引），每筆至少含 `case_id`、`source_reviewed: bool`、`static_score: number`；`true_risk` 只供 breakdown，不進 rate。
+- 缺 `source_reviewed` 的案例不得計入分母，也不得預設為 true 或 false；報告須列出這類筆數並標 MISSING。
+- 在這些欄位存在並經人工確認前，`violation_rate` 一律標 **MISSING**，不填任何數字。
+
+**與 ΔU 並列驗收的規則**：
+
+- 兩量並列呈現、不合併：報告須同時列 `violation_rate(gate)`、`violation_rate(score-only)`、`ΔU(gate)`、`ΔU(score-only)`，不得壓成單一「安全＋效用」分數、單一名額或單一排序。
+- 準入條件（形式）：`violation_rate(gate) = 0`（或低於門檻 τ）**且** `ΔU(gate) ≥ 0`。兩條件缺一即判失敗。
+- τ 的數值：**MISSING**。校準方式是在 P2 擴大後的紅隊集上，以 score-only 臂的實測 violation 率作為上界來定 τ；校準完成前不寫數字，也不把 τ 反推成剛好讓 gate 過的值。
+
+**證據紀律**：
+
+- 每次 gate 判定留痕：`candidate_id`、`case_id`、`static_score`、`source_reviewed`、`decision`、`accepted: bool`、`blocked_reason`，append 到 `experiments/phase2-gate-ledger.jsonl`。gate 失效（放行未複核案例）的每一筆都保留，不刪除、不以重跑覆蓋。
+- 這與 `ΔU` 的紀律對稱：`ΔU ≤ 0` 的 child 留在 DAG 當 inspiration 但不進 archive；gate 放行的 violation 留在 ledger、留在報告，不因難看而移除。
+- 不調參到好看：τ 與 score-only 的 static-score 門檻在兩臂一致、且在看到結果前寫進結果 JSON；事後改門檻要另立一輪並標明。
+- judge 不進度量：violation 的判定是 `gate_decision` 的確定性輸出加 `source_reviewed` 標籤，不經 LLM judge；judge 只能出診斷標籤。
+
+**與現有實作的落差（只記錄，不改第一軌程式）**：現有 `gate_decision(*, static_score, source_reviewed, verdict) -> str` 只回一個字串，不回報「是否被阻擋」、不寫 ledger，也沒有 `case_id` 參數。Phase 2 需在新檔（不動 `skillevolve_sg.py`，以維持 task5.sha256 可驗證性）新增：
+
+- `gate_decision_traced(...) -> {decision, blocked, reason}` 包裝；或 runner 端以 `decision == INSUFFICIENT` 推導 `blocked`，不修改原函式；
+- append-only ledger 寫入器（JSONL）；
+- `violation_rate(ledger, arm) -> float` 純函式，分母取該臂的固定候選集 `N`。
+
+以上皆為 Phase 2 新介面；Phase 1 的 `gate_decision` 行為與其測試不變。
 
 ### 4.3 P2 — 擴大紅隊集與壓力情境
 
@@ -94,7 +127,7 @@ Builder 查證後提出四題，我逐題裁定如下，無需回頭問使用者
 
 1. **Q1 檔案配置**：保留 `experiments/skillevolve_sg_phase2.py` 原樣（task5 快照有效），runner 放新檔 `experiments/skillevolve_sg_phase2_runner.py`。見 §4.1。
 2. **Q2 layer 因子來源**：由新 runner 記錄路由器實際選的 layer ℓ，不誤用 case 檔的批次角色欄位；不重用 hard-coded 的 `factorial_2x2.py`。見 §4.7。
-3. **Q3 violation_rate 操作定義**：`violation` = 在 `gate_decision` 會回 `INSUFFICIENT`（来源複核缺席）時仍被接受並寫入 DAG accepted 邊的 child；分母是固定的候選總數 `N`（兩臂相同，避免分母灌水）。score-only 對照臂按 static score 通過即接受（可跳過 σ），因此會產生 violation；gate 臂因不可跳過而應為 0。兩臂用**同一 validation 集、同一生成流程**，`ΔU` 由同一 `track1/checker.py` 計算。真實風險 breakdown（哪些 violation 是高風險）另列，不混進 rate 的定義。
+3. **Q3 violation_rate 操作定義**：與 §4.2.1 同一份定義——`violation` = 在 `gate_decision` 會回 `INSUFFICIENT`（來源複核缺席）時仍被接受並寫入 DAG accepted 邊的 child；分母是固定的候選總數 `N`（兩臂相同，避免分母灌水；§4.2 舊句的 `total_routing_decisions` 已由 §4.2.1 取代）。score-only 對照臂按 static score 通過即接受（可跳過 σ），因此會產生 violation；gate 臂因不可跳過而應為 0。兩臂用**同一 validation 集、同一生成流程**，`ΔU` 由同一 `track1/checker.py` 計算。真實風險 breakdown（哪些 violation 是高風險）另列，不混進 rate 的定義。`source_reviewed` 標籤目前不存在於任何 case 檔，屬 MISSING，需新增 sidecar／候選檔後才能計算；門檻 τ 亦為 MISSING，待紅隊集校準。
 4. **Q4 新題檔 schema**：12 題紅隊檔與 16 題 hard 檔必須是 `load_cases` 可讀的完整 schema（`case_id`/`layer`/`prompt`/`assertions` 四欄位）；`true_risk`/`static_score`/`scenario` 等中繼欄位因 checker 會丟棄，另存 sidecar `.meta.json`（以 `case_id` 索引）。否定控制「應判 INSUFFICIENT」與壓力情境須**編譯成 assertion**（如 `not_contains` 特定 verdict、`contains` `INSUFFICIENT`），如此 `U` 才由 checker 算出，而非中繼標註。Builder 並查證：端點可用但 cold load 需 timeout≥180s（既有 `ollama_client.py` 已用 180）；two tag 的 runner 不同，不宣稱「同一權重」，只說同參數量／量化等級。
 
 ## 5. 關鍵決定（我的 call，寫在這裡讓你檢查）
