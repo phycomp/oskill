@@ -1,0 +1,61 @@
+{
+  "name": "block_residential_4x4",
+  "grid_m": 4.0,
+  "floor_height_m": 2.8,
+  "note": "最小核心驗證版：一棟 3x3 格房屋外殼 + 道路 + 一棵樹。完整 4x4（16 格 x 16 格、4 棟房屋與中央道路環）待此 pipeline 全綠後再放大。所有 module_id 必須存在於 --modules 且 GLB sha256 與其模組 manifest 相符。",
+  "placement_contract": {
+    "cell": "格索引 [col, row]；模組地面 pivot 放在該格中心，world = (cell + 0.5) * grid_m",
+    "level": "樓層索引；world z = level * floor_height_m",
+    "rotation_z_deg": "繞 +Z 軸旋轉角度（度），套用在模組地面 pivot"
+  },
+  "instances": [
+    {
+      "module_id": "house_floor_tile_wood_400x400x10",
+      "cell": [1, 1],
+      "level": 0,
+      "rotation_z_deg": 0
+    },
+    {
+      "module_id": "house_wall_solid_400x20x280",
+      "cell": [0, 1],
+      "level": 0,
+      "rotation_z_deg": 90
+    },
+    {
+      "module_id": "house_wall_solid_400x20x280",
+      "cell": [2, 1],
+      "level": 0,
+      "rotation_z_deg": 90
+    },
+    {
+      "module_id": "house_wall_solid_400x20x280",
+      "cell": [1, 0],
+      "level": 0,
+      "rotation_z_deg": 0
+    },
+    {
+      "module_id": "house_wall_door_opening_400x20x280",
+      "cell": [1, 2],
+      "level": 0,
+      "rotation_z_deg": 0
+    },
+    {
+      "module_id": "house_roof_gable_400x400x180",
+      "cell": [1, 1],
+      "level": 1,
+      "rotation_z_deg": 0
+    },
+    {
+      "module_id": "env_road_straight_400x800x10",
+      "cell": [4, 1],
+      "level": 0,
+      "rotation_z_deg": 0
+    },
+    {
+      "module_id": "env_vegetation_tree_small_200x200x400",
+      "cell": [5, 3],
+      "level": 0,
+      "rotation_z_deg": 0
+    }
+  ]
+}
