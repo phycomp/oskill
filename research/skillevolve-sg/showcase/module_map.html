@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>SkillEvolve-SG 工程層圖譜</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:0;padding:12px;background:#fff;color:#111}#note{font-size:12px;color:#6b7280;margin-bottom:8px}</style></head><body><div id="note">實線＝元件實作模組；虛線＝模組被實驗驗證。規格語意圖請看 graphify 的 graph.html。</div><pre class="mermaid">flowchart LR
+  subgraph PAPERGRP["論文"]
+    P["SkillEvolve-SG 論文"]
+  end
+  subgraph COMPGRP["演算法元件"]
+    comp_AHME["AHME 自適應跳數控制器"]
+    comp_fast["快迴圈"]
+    comp_slow["慢迴圈"]
+    comp_frontier["Frontier 評分與父代選擇"]
+    comp_ohme["O-HME"]
+    comp_A["元件 A 安全閘門"]
+    comp_B["元件 B 跨域重用"]
+    comp_C["元件 C 契約合成"]
+    comp_contract["U/ΔU 共用契約 + SQLite DAG"]
+  end
+  subgraph MODGRP["核心模組"]
+    mod_adaptive_hop["adaptive_hop.py"]
+    mod_fast_loop["fast_loop.py"]
+    mod_slow_loop["slow_loop.py"]
+    mod_frontier["frontier.py"]
+    mod_mes_dag["mes_dag.py"]
+    mod_skillevolve_sg["skillevolve_sg.py"]
+    mod_main["main.py"]
+    mod_factorial_2x2["factorial_2x2.py"]
+    mod_run_factorial["run_factorial.py"]
+  end
+  subgraph EXPGRP["實驗與結果"]
+    exp_hop_efficiency["hop_efficiency"]
+    exp_transfer_distill["transfer_distill"]
+    exp_audit_gate_slow_fire["audit-gate-slow-fire"]
+    exp_pi_layer_promote["pi-layer-promote"]
+    exp_ahmc_demo["ahmc_demo"]
+    exp_sensitivity["sensitivity"]
+    exp_calibration_H["calibration-H"]
+    exp_design_2x2["design-2x2"]
+    exp_factorial_local["factorial-2x2-local"]
+    exp_factorial_dryrun["factorial-2x2-dryrun"]
+  end
+  P --> comp_AHME
+  comp_AHME --> mod_adaptive_hop
+  P --> comp_fast
+  comp_fast --> mod_fast_loop
+  P --> comp_slow
+  comp_slow --> mod_slow_loop
+  P --> comp_frontier
+  comp_frontier --> mod_frontier
+  P --> comp_ohme
+  comp_ohme --> mod_adaptive_hop
+  P --> comp_A
+  comp_A --> mod_skillevolve_sg
+  P --> comp_B
+  comp_B --> mod_skillevolve_sg
+  P --> comp_C
+  comp_C --> mod_skillevolve_sg
+  P --> comp_contract
+  comp_contract --> mod_mes_dag
+  mod_adaptive_hop -.-> exp_hop_efficiency
+  mod_fast_loop -.-> exp_hop_efficiency
+  mod_adaptive_hop -.-> exp_transfer_distill
+  mod_skillevolve_sg -.-> exp_transfer_distill
+  mod_slow_loop -.-> exp_audit_gate_slow_fire
+  mod_adaptive_hop -.-> exp_audit_gate_slow_fire
+  mod_mes_dag -.-> exp_audit_gate_slow_fire
+  mod_mes_dag -.-> exp_pi_layer_promote
+  mod_frontier -.-> exp_pi_layer_promote
+  mod_adaptive_hop -.-> exp_ahmc_demo
+  mod_frontier -.-> exp_ahmc_demo
+  mod_mes_dag -.-> exp_ahmc_demo
+  mod_mes_dag -.-> exp_sensitivity
+  mod_frontier -.-> exp_sensitivity
+  mod_mes_dag -.-> exp_calibration_H
+  mod_frontier -.-> exp_calibration_H
+  mod_factorial_2x2 -.-> exp_design_2x2
+  mod_run_factorial -.-> exp_factorial_local
+  mod_run_factorial -.-> exp_factorial_dryrun
+</pre><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true, theme:'neutral'});</script></body></html>
