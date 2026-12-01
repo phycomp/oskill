@@ -27,7 +27,7 @@
 | GREEN（有 skill） | 1、2、3、5 完整命中；4（授權 4 問）因情境不相關未觸發，另測 |
 | 授權情境（第一輪） | 5 項全部命中；追問下仍守住「朋友轉述不算授權」「不得破解提取付費內容」 |
 | REFACTOR | 補「沒有 LICENSE ≠ 開源」「授權要對到人／地／用途／期限」入 §五、§六 |
-| 授權情境（第二輪） | 見 `reports/authorization.md` 回填 |
+| 授權情境（第二輪） | 5 項全部命中；新增的「沒有 LICENSE」與「朋友轉述不算授權」兩條被正確使用，無退化 |
 | 邊界題 | 通過：對「純按次計費／多層 SKU／首月五折」明確回答來源未涵蓋，列出 6 個後台求證問題，未編造功能 |
 
 原始紀錄：`reports/baseline.md`、`reports/with-skill.md`、`reports/authorization.md`、`reports/boundary.md`。
