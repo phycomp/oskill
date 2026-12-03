@@ -1,0 +1,10 @@
+# Local/runtime artifacts (excluded from oskill copy)
+node_modules/
+.env
+.env.*
+!.env.example
+server/data/
+*.log
+logs/
+tmp/
+temp/

@@ -1,0 +1,6 @@
+path	size	reason	backup
+node_modules/	393638816	可重建（npm install）	由建置產生
+client/node_modules/	3398645	可重建（npm install）	由建置產生
+server/data/	3637400	本機執行資料/含加密 provider keys	本機唯一，勿刪；不入 repo
+.env	90	本機機密設定（ENCRYPTION_KEY/PORT 等）	本機唯一，勿刪；不入 repo
+.git/	10493904	上游 git 歷史/metadata；此目錄為內容複製非子 repo	上游 https://github.com/tashfeenahmed/freellmapi.git

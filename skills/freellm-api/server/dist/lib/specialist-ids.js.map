@@ -1,0 +1,1 @@
+{"version":3,"file":"specialist-ids.js","sourceRoot":"","sources":["../../src/lib/specialist-ids.ts"],"names":[],"mappings":"AAAA,MAAM,CAAC,MAAM,kBAAkB,GAAG,CAAC,QAA4B,EAAE,KAAa,EAAE,EAAE,CAChF,CAAC,QAAQ,KAAK,YAAY,IAAI,QAAQ,KAAK,MAAM,CAAC,IAAI,KAAK,KAAK,yBAAyB,CAAC;AAE5F,MAAM,CAAC,MAAM,uBAAuB,GAAG;IACrC,6BAA6B,EAAE,aAAa;IAC5C,+BAA+B,EAAE,aAAa;CACtC,CAAC"}

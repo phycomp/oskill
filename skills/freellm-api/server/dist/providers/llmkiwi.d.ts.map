@@ -1,0 +1,1 @@
+{"version":3,"file":"llmkiwi.d.ts","sourceRoot":"","sources":["../../src/providers/llmkiwi.ts"],"names":[],"mappings":"AAAA,OAAO,EAAqB,KAAK,mBAAmB,EAAE,MAAM,WAAW,CAAC;AACxE,OAAO,EAAE,oBAAoB,EAAE,MAAM,oBAAoB,CAAC;AAE1D,eAAO,MAAM,gBAAgB,4BAA4B,CAAC;AAY1D,qBAAa,eAAgB,SAAQ,oBAAoB;;IAKvD,IAAa,kBAAkB,IAAI,OAAO,CAEzC;IAEc,WAAW,CAAC,MAAM,EAAE,MAAM,GAAG,OAAO,CAAC,mBAAmB,CAAC;CAWzE"}

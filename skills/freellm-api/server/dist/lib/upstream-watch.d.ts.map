@@ -1,0 +1,1 @@
+{"version":3,"file":"upstream-watch.d.ts","sourceRoot":"","sources":["../../src/lib/upstream-watch.ts"],"names":[],"mappings":"AAmBA,MAAM,WAAW,mBAAmB;IAClC,MAAM,CAAC,UAAU,EAAE,MAAM,GAAG,IAAI,CAAC;IACjC,QAAQ,IAAI,IAAI,CAAC;CAClB;AAID,wBAAgB,oBAAoB,CAAC,CAAC,EAAE,KAAK,EAAE,mBAAmB,GAAG,SAAS,EAAE,EAAE,EAAE,MAAM,CAAC,GAAG,CAAC,CAE9F;AAED,wBAAgB,oBAAoB,IAAI,mBAAmB,GAAG,SAAS,CAEtE"}

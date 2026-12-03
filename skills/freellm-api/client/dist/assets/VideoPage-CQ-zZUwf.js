@@ -1,0 +1,1 @@
+import{c as e}from"./i18n-Bm-BPUgp.js";import{t}from"./media-models-D32PKkjV.js";var n=e();function r(){return(0,n.jsx)(t,{modality:`video`})}export{r as default};
