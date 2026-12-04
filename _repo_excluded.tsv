@@ -6,3 +6,12 @@ skills/toolkit-viz/.agents/skills/developing-with-streamlit	0	斷鏈符號連結
 skills/toolkit-viz/.claude/skills/developing-with-streamlit	0	斷鏈符號連結：指向 /tmp/opencode/venv 外部，clone 後不可用	本機來源 .opencode/skills/toolkit-viz/.claude/skills/developing-with-streamlit（斷鏈，無內容）
 .pytest_cache/	0	雜物：pytest 快取	由 pytest 重建
 research/skillevolve-sg/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+research/skillevolve-sg/experiments/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+research/skillevolve-sg/showcase/src/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+research/skillevolve-sg/showcase/src/views/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+research/skillevolve-sg/tests/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+research/skillevolve-sg/track1/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+skills/local-blender-3d/scripts/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+skills/local-blender-3d/scripts/lib/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+skills/push-repo/scripts/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
+skills/push-repo/tests/__pycache__/	0	雜物：Python bytecode 快取	由工具重建
