@@ -37,6 +37,8 @@ description: >-
 | 公開還是私有？ | 一旦公開就收不回來，且有安全審查 |
 | ≥50 MB 的檔案要不要進去？ | 排除掉可能是使用者唯一的副本 |
 
+- 若使用者未指定 GitHub owner/username，預設為 `phycomp`（仍需確認 repo 名稱與可見性）。
+
 **不要**在這些答案不明時自行選一個「合理」的隱私等級或 remote。
 
 ### Phase 1 — 偵察（唯讀）
@@ -146,6 +148,37 @@ cp <DIR 上層>/<dirname>_preflight/excluded_draft.tsv <DIR>/_repo_excluded.tsv
 > push 後仍須跑 Phase 6 驗證，`fail=0` 才算完成（與手動 push 相同）。
 
 > **Logic check: 2026-11-26 (fix4)**：fix3 政策表僅列 `type:"code"`，但其實作只能呼叫 `tools.box.shell`（遠端 `/workspace`、無 `.git`、看不到本機 `/home/sam`），無法觸及本機 repo；真正碰得到本機 git 的只有 `type:shell`。故補承認 `type:shell` 為本機唯一可達載體，維持 fail-closed 與 gate 2–5 不變，示範限值為只讀檢查（不 push）。
+
+### commit-local：本機 commit 時機與 tree 乾淨紀律
+
+本技能處理「建立 repo 並推上去」，但 commit **之前**還有一個更常見的現場問題：工作樹很髒、不知道何時該 commit。tree 髒的成因通常不是 commit 太少，而是**不同主題、不同來源的變更混在同一棵 tree**（實測一次出現 6 檔 Errata＋14 檔 showcase＋1 檔無關 skill 修改，三個來源、兩個時段）。單靠「每輪都 commit」或「攢幾輪再一次 commit」都解不了——關鍵是**依邏輯單元 commit**：一個變更完成且驗證過就 commit，不管它花了幾輪。
+
+> 本節只管「何時在本機 commit、如何讓 tree 保持乾淨」，**不含 push**；push 仍走上方「Push 時機五項 gate」。與 `git-commit-and-push` 的分工：後者處理「把既有 working tree 拆成數筆 logical commit 並執行」，本節處理「commit 之前的時機判斷與日常 tree 衛生」。兩者不重複維護規則。
+
+**決策規則（直接套用）：**
+
+| 情況 | 做法 |
+| --- | --- |
+| 已驗證、主題完整 | **立刻 commit**，不要為了「湊齊」而拖 |
+| 未完成／WIP／是別人的半成品 | **不要 commit**；用 `~/temp` 備份保全。commit 會把未完成設計（例如標「specified, not executed」、`MISSING` 的草稿）固化進版控歷史 |
+| 跨輪但同一主題 | 可累積到主題完成再一次 commit（例如同一 Errata 改三個檔，等三者一致再提交） |
+| 不同主題混在同一棵 tree | 用明確路徑分批 stage（`git add path/to/file` 或 `git add -p`），**不要用 `git add -A`／`git add .`**；stage 後用 `git diff --cached --name-only` 核對白名單，混入非預期檔就 `git restore --staged` 退出 |
+
+**讓 tree 不髒的三個習慣（比 commit 頻率更重要）：**
+
+1. **及時處理 untracked**：要嘛進版控、要嘛加 `.gitignore`、要嘛移出 repo。不要讓整個 `showcase/` 從未進版控累到十幾個檔才被發現。
+2. **每天收工前清一次 tree**：已完成的分批 commit，未完成的留著並記在 proposals；不要為了「tree 乾淨」去固化假資料或半成品。
+3. **commit 訊息沿用約定式**：`fix(scope):`／`docs(scope):`／`feat(scope):`，與 repo 既有風格一致，日後好查、好 bisect、好 revert。
+
+> 敏感資訊仍須在 commit 前快篩（`git status --short | grep -E '\.env$|credential|\.pem|\.key'` 為空）；此紀律不因 commit-local 而放寬。
+
+### SSOT 與分發鏈
+
+- **SSOT**：`/home/sam/oskill/skills/push-repo/`（來源 repo：`phycomp/oskill.git`）。任何 push-repo 規則/腳本/測試變更，**先改 SSOT**。
+- **分發**：SSOT 變更後，同步到各 runtime 副本（至少 `~/.agents/skills/push-repo`；若存在亦含 `~/.opencode/skills/push-repo`、`~/.claude/skills/push-repo`，以及嵌入副本如 `systemd-unit-skills/push-repo`）。
+- **自動強制同步**：執行 `python3 /home/sam/oskill/skills/push-repo/scripts/sync_ssot.py`（強制同步 + 驗證）；僅檢查用 `--check`（有漂移 exit 1）。
+- **驗證**：分發後對每個副本執行 `diff -ru --exclude='.git' <SSOT> <runtime>`；結果必須為空（無漂移）才算完成。
+- **禁止**：不可只改 runtime 副本而不回寫 SSOT；不可讓副本獨立演化。
 
 ### Phase 5 — 提交與推送
 

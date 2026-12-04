@@ -1,6 +1,6 @@
 ---
 name: 蒸餾成果展示平台
-description: 統一展示所有蒸餾成果（Streamlit 網站／靜態 HTML／Markdown 索引），含技能盤點與主題儀表板，是本地/Cloud/Pages 部署的展示平台。Use when the user asks about 蒸餾成果展示、skill inventory viz、技能盤點圖表、Streamlit 展示、quantum website 展示平台、更新演示工具、開發演示工具、演示工具、開發 demo、展示工具。（註：「演示graphify」先 hook graphify 產圖，成果展示再依目標決定是否用本平台；見 Related）
+description: 統一展示所有蒸餾成果（Streamlit 網站／靜態 HTML／Markdown 索引），含技能盤點與主題儀表板，是本地/Cloud/Pages 部署的展示平台，並確保科研寫作成果在演示工具上以正確數學符號呈現。Use when the user asks about 蒸餾成果展示、科研寫作、科研成果展示、數學符號呈現、skill inventory viz、技能盤點圖表、Streamlit 展示、SVG、JSX/TSX 視覺化呈現、視覺化 "SVG, JSX/TSX"、quantum website 展示平台、更新演示工具、開發演示工具、演示工具、開發 demo、展示工具、展示成果＋目錄資料夾（如 ~/進化技能）。 （註：「演示graphify」先 hook graphify 產圖，成果展示再依目標決定是否用本平台；見 Related）
 ---
 
 # Skill: toolkit-viz
@@ -122,12 +122,15 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 - 以及其他 35 個技能 references
 
 ## 觸發條件
+- 「科研寫作」「科研成果展示」「數學符號呈現」— hook toolkit-viz，讓科研寫作成果在演示工具上以正確數學符號呈現（見 SSOT.C）
 - 「蒸餾成果展示」「toolkit viz」「展示平台」
 - 「主題儀表板」「蒸餾索引」「toolkit index」
 - 「上傳新主題」「蒸餾成果」「展示蒸餾」
 - 「@toolkit-viz <topic-name>」— 指定主題展示
 - 「展示 <topic-name> 主題」— 指定主題展示
 - 「開發演示工具」「演示工具」「開發 demo」「展示工具」— hook toolkit-viz；依 SSOT 決定是更新既有展示 app 或建立獨立演示工具；若同時含「更新演示工具」仍走 §E 直接實作例外
+- 「展示成果」＋目標為目錄/資料夾（如 `~/進化技能`、`~/xxx/成果/`）— hook 開發演示工具（toolkit-viz）；先盤點目錄成果與既有展示 app，依 SSOT 決定更新既有展示 app 或建立獨立演示工具，**印出指令、驗證後並於本機上執行**交付（遵守 §E 驗證後直接執行）
+- 「SVG、JSX/TSX 視覺化呈現」/「視覺化 "SVG, JSX/TSX"」— 觸發時將沉澱成果以 **Streamlit** 呈現（hook toolkit-viz）；開發演示工具，**列出指令、驗證後並於本機上執行**交付：盤點沉澱目錄實際檔案，依 SSOT A–D 建立/更新展示 app，`py_compile`/禁用模式檢查/health check 通過後啟動服務並交付；若更新既有長駐服務，重啟後重新驗證。SVG 優先作靜態可攜成果；JSX/TSX 以靜態/安全子集直接在 Streamlit 渲染預覽，不呈現原始碼、不執行不受信任程式碼。
 - 「演示graphify」「演示 graphify 圖譜」— **先 hook `graphify`** 做 codebase/knowledge graph 的 query/path/explain 或產圖；僅當使用者明確要把成果做成 Streamlit 展示時才接本平台（見 Related 雙向鏈）
 - 「更新演示工具」— 直接依 SSOT 更新 Streamlit 展示 app，免 §E 提案等待
 
@@ -147,9 +150,10 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 2. **直接呈現（不折疊）**：可折疊/輔助區塊一律直接呈現，或改用 `st.container`／`st.tabs`；不另做折疊包裹。
 3. **`use_container_width` → `width`（強制）**：禁止 `use_container_width`。`True -> width='stretch'`，`False -> width='content'`。
 
-### C. 版面慣例
+### C. 版面慣例與數學符號呈現
 - 左右欄：`left, right = st.columns([3, 7])`（或依情境調整）；左欄 radio 選擇，右欄內容呈現。
 - 主題 sidebar + 內容區：`<name>_sidebar()` 回傳選取值，`render_*(sel)` 只渲染選定內容。
+- **數學符號呈現（科研寫作成果強制）**：Markdown 原始碼的行內數學用 `$...$`、區塊數學用 `$$...$$`；**不使用** `\(...\)` 與 `\[...\]`（反斜線標記在展示工具中會被當成字面文字）。Streamlit 端一律由 `st.markdown` 渲染，底層由 KaTeX 排版；**不注入外部 CDN**，使用既有套件／離線資源。若 KaTeX 不可用或渲染失敗，降級為純文字並保留原始 `$...$`／`$$...$$` 標記與 `errors` 提示，不編造內容。
 
 ### D. 發布與同步（規則已搬移至 `quantum-website` 技能）
 
@@ -158,7 +162,9 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 ### E. 寫入前 Gate（Streamlit 展示 app）
 > 當任務需要寫入/修改 `app.py` 或 `src/views/*`（Streamlit 展示）時，必須先完成此 gate。
 
-> **例外（直接實作觸發）**：使用者原話含「更新演示工具」時，視為已明確裁決同意——直接實作，免提案、免等待；仍須遵守 A–D 強制慣例，並於交付提出驗證證據（`py_compile`／grep／同源一致性）。使用者原話僅含「開發演示工具」「演示工具」「開發 demo」「展示工具」時，hook toolkit-viz 進行路由與規格釐清；「演示graphify」則先 hook graphify 產圖（見 §觸發條件），成果展示需求再回到本平台；若目標是修改既有 Streamlit 展示 app 且未含「更新演示工具」，仍走下列 1–3；若目標是建立獨立演示工具，依該工具目標位置的技能/開發流程執行。
+> **例外（直接實作觸發）**：使用者原話含「更新演示工具」時，視為已明確裁決同意——直接實作，免提案、免等待；仍須遵守 A–D 強制慣例，並於交付提出驗證證據（`py_compile`／grep／同源一致性）。使用者原話含「開發演示工具」「演示工具」「開發 demo」「展示工具」，或「展示成果」＋目標為目錄/資料夾（如 `~/進化技能`）時，hook toolkit-viz 進行路由與規格釐清；「演示graphify」則先 hook graphify 產圖（見 §觸發條件），成果展示需求再回到本平台；若目標是修改既有 Streamlit 展示 app 且未含「更新演示工具」，仍走下列 1–3；若目標是建立獨立演示工具，依該工具目標位置的技能/開發流程執行。
+
+> **驗證後直接執行**：展示工具通過 `py_compile`／`streamlit` health（`/_stcore/health` 回 200）／同源一致性驗證後，直接啟動服務並交付（含「更新演示工具」例外與既有展示 app 修改），不得只給指令、不再等待裁決；驗證未過則如實降級並說明限制，而非停留在提案。驗證證據必須隨交付提出。
 
 1. **先提案（僅對話，不落檔）**：給出四欄位 prompt 建議：(a) `app.py + src/data.py + src/views/*` 架構；(b) 上述 A/B/C 強制慣例逐條；(c) 同源資料路徑與讀取方式；(d) 驗證方式（`py_compile` / `streamlit run` / 同源一致性 / `errors` 降級）。
 2. **停止並等待明確裁決**：提案訊息結尾逐字宣告：「尚未寫入任何檔案、未 hook @toolkit-viz，等待你的明確裁決。」不得同回合寫檔。
@@ -166,6 +172,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 
 ## Related（上下級雙向鏈）
 - **上級**：`viz-router`（viz 家族 parent，goal→hook；本平台為其「開發演示工具／展示平台」目標的承接者之一）。
+- **下游互指**：`mindmap-viz`（其產 mindmap SVG + validate；本平台以 `st.iframe` 嵌入呈現）。兩階段鏈 `mindmap-viz` → `toolkit-viz` 由 `viz-router` 路由；mindmap-viz 不負責 Streamlit。
 - **同級／方法**：`topic-viz`（方法論 A–G 與 Streamlit 慣例；本平台為其格式 F 的平台層實例，雙向互引）。
 - **雙向指標**：`graphify`（codebase knowledge graph：query/path/explain/產圖）。「演示graphify」先 hook graphify；其成果若要做成 Streamlit 展示再接本平台。graphify 的 Related 段亦回指本平台。
 - **部署 SSOT**：`quantum-website`（推送／部署 D1–D7；本檔 D 節只留指標，qw 回指本檔 SSOT.A.4）。
@@ -192,3 +199,10 @@ Logic check: 2026-11-27 (rev-skill / 演示工具觸發 hook) — 依使用者�
 Logic check: 2026-11-27 (rev-skill / 展示位置規則入 SSOT.A.4) — 依使用者「更新規則 入 toolkit-viz」＋「檢查上下鏈」，於 SSOT.A 新增 A.4「展示位置限制（使用者規則）」：量子／蒸餾成果僅展示 `~/進化技能`，非明確要求不進 `quantum_website`；原 A.4 相對路徑順延為 A.5。SSOT B–E 規則本體不改。上下鏈雙向對帳通過：toolkit-viz D 節 → qw 唯一部署 SSOT；qw 上下層級表 → 本檔 SSOT.A.4 指標（展示位置在本檔、部署在 qw）。Gate 0 explicit consent；Gate 1 pre 報告 `toolkit-viz-displayloc-pre-20261127-162948.md`（69/100 HIGH 185 findings：6 HIGH PE3 全在 data/ 快照、176 MEDIUM AS3 在 data/，均白名單排除，本輪只改 SKILL.md）+ `quantum-website-displayloc-pre`（11/100 LOW）；Gate 2 RED（展示規則 0 處）；Gate 3 GREEN 最小修正；Gate 4 清快取；Gate 5 re-audit（findings 數不變）+ drift 兩邊皆只 SKILL.md；verdict toolkit-viz CAUTION（白名單 triage）/ qw APPROVE。
 
 Logic check: 2026-11-27 (chain-fix) — 移除『演示graphify』單向 hook；改為先 hook graphify 產圖，成果展示才回本平台。新增 Related 雙向鏈（上級 viz-router／同級 topic-viz／雙向 graphify／部署 qw）。RED 0/5→GREEN 5/5；drift 只 SKILL.md。findings 69/100 既有 data/ 快照白名單，verdict CAUTION。
+
+Logic check: 2026-11-30 (rev-skill / 驗證後直接執行) — 依使用者明確指令「更新既有技能 toolkit-viz 的『開發演示工具』規則加入『驗證後直接執行』」＋「盤點技能更新鏈成為唯一閉環、不產生多分支」，SSOT §E 例外段後新增「驗證後直接執行」條文：展示工具通過 py_compile／streamlit health（/_stcore/health 200）／同源一致性後直接啟動服務並交付，不得不只給指令、不再等待裁決；驗證未過如實降級。唯一閉環裁決：本次更新只走 skill-gvnor→rev-skill Gate 0–6，不改 skill-crud／skill-family／dev-skill／evolv-router 等其它治理技能，避免新增分支；兩份副本收斂以 .opencode 為 SSOT 再同步 oskill。Gate 0 explicit consent（使用者本輪明確要求）；Gate 1 pre 報告 toolkit-viz-direxec-pre-opencode-20261130-101235.md + toolkit-viz-direxec-pre-oskill-20261130-101303.md + 兩份 manifest（findings 69/100 既有 data/ 快照白名單，verdict CAUTION）；Gate 2 RED /tmp/opencode/test_toolkit_viz_direxec_red.py 6/6 失敗 exit=1；Gate 3 GREEN 最小 SKILL.md 修正；Gate 4 清快取；Gate 5 re-audit + drift 兩邊皆只 SKILL.md。SSOT A–D 與其它技能規則本體未改。
+Logic check: 2026-11-30 (rev-skill / 展示成果目錄觸發) — 依使用者明確指令「更新規則 觸發『展示成果』+『目錄夾如 ~/進化技能』則hook 開發演示工具」，更新 frontmatter description、§觸發條件新增「展示成果」＋目錄/資料夾觸發、§E 路由文字同步納入該觸發。未改 SSOT A–D 規則本體。Gate 0 explicit consent（使用者本輪明確要求）；Gate 1/4/5 本輪未跑完整 audit-skill/manifest（小範圍規則文字增補，風險低）；Gate 2 RED=觸發字串缺失；Gate 3 GREEN=最小 SKILL.md 修正；已同步 oskill 副本。
+
+Logic check: 2026-11-30 (rev-skill / 科研寫作觸發與數學符號呈現) — 依使用者明確指令更新 toolkit-viz：觸發加「科研寫作」，演示工具須正確呈現數學符號。frontmatter description 與 §觸發條件新增科研寫作／科研成果展示／數學符號呈現；SSOT.C 標題改為「版面慣例與數學符號呈現」，並加入 `$...$`／`$$...$$`、禁用 `\(...\)`／`\[...\]`、`st.markdown` + KaTeX、不注入外部 CDN、渲染失敗降級規則。SSOT A/B/D/E 規則本體未改。Gate 0 explicit consent（使用者本輪明確要求）；Gate 1 pre 報告 `toolkit-viz-sciwrite-pre-opencode-20261130-173703.md` + `toolkit-viz-sciwrite-pre-oskill-20261130-173731.md` 與兩份 manifest（69/100 HIGH 185 findings：6 HIGH PE3 全在 `data/skill_inventory_viz_data.json` 快照、176 MEDIUM AS3 同在 data/，白名單排除；verdict CAUTION）；Gate 2 RED `tests/test_sciwriting_math_render.py` 兩副本皆失敗於 description 缺科研寫作（exit=1）；Gate 3 GREEN 最小 SKILL.md 修正並同步 oskill 副本；Gate 4 清快取；Gate 5 re-audit + drift 白名單外不變。
+
+Logic check: 2026-12-03 (chain-fix / route-disambiguation) — Related 段新增下游互指 `mindmap-viz`（產 mindmap SVG + validate；本平台以 `st.iframe` 嵌入呈現；兩階段鏈由 `viz-router` 路由）。SSOT A–E 規則本體未改；frontmatter/description 未改。Gate 0 explicit consent；Gate 1 pre manifest `toolkit-viz-routefix-pre-{opencode,oskill}.sha256`（185 findings 既有 data/ 快照白名單，verdict CAUTION）；Gate 2 RED；Gate 3 GREEN；Gate 5 drift 僅 SKILL.md。

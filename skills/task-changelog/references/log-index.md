@@ -5,6 +5,8 @@
 
 | 日期 | 標題 | 類型 | 檔案 |
 |------|------|------|------|
+| 2026-11-30 | 技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias） | refactor + docs | [logs/2026-11-30-thesis-evolve-rename.md](../logs/2026-11-30-thesis-evolve-rename.md) |
+| 2026-11-30 | 沉澱 thesis-writing：把三技能雙語論文寫作流程封裝為編排技能 | feature + docs | [logs/2026-11-30-thesis-writing-sedimentation.md](../logs/2026-11-30-thesis-writing-sedimentation.md) |
 | 2026-11-27 | toolkit-viz 新增演示graphify觸發與 skillrule-viz UI 載入修正 | fix + docs + test | [logs/2026-11-27-toolkit-viz-graphify-trigger-ui.md](../logs/2026-11-27-toolkit-viz-graphify-trigger-ui.md) |
 | 2026-11-27 | skillrule-viz 擴充 manifest/drift 解析與 Graphify 原生 HTML Streamlit 整合 | feature + docs | [logs/2026-11-27-skillrule-viz-manifest-drift-graphify-html.md](../logs/2026-11-27-skillrule-viz-manifest-drift-graphify-html.md) |
 | 2026-11-27 | skill-gvnor 壓力情境 TDD：baseline 3/3 違規 → with-skill 3/3 遵守 → REFACTOR 4 反制 → meta-test「技能已清楚」 | refactor + fix + docs | [logs/2026-11-27-skill-gvnor-pressure-test.md](../logs/2026-11-27-skill-gvnor-pressure-test.md) |
@@ -43,7 +45,7 @@
 
 ## 統計（可選更新）
 
-- 累計條目：25（2026-11-25 +10：toolkit-viz 規則整合、skill-crud 建立、science family 合併、quantum_website viz 移植、toolkit-viz A4 移除、push-streamlit 合併、skill_inventory 整合、並行變更整併、技能鏈稽核、chain-skill 歸屬句修正；前次 2026-11-24 校正為 15）
+- 累計條目：27（2026-11-25 +10：toolkit-viz 規則整合、skill-crud 建立、science family 合併、quantum_website viz 移植、toolkit-viz A4 移除、push-streamlit 合併、skill_inventory 整合、並行變更整併、技能鏈稽核、chain-skill 歸屬句修正；前次 2026-11-24 校正為 15）
 - 最早：2026-11-18
 - 最近：2026-11-26
 

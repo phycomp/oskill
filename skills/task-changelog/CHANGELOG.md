@@ -2,6 +2,16 @@
 
 task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [references/log-index.md](references/log-index.md)，條目本體見 [logs/](logs/)。
 
+## 2026-11-30
+
+- **技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias）** (`refactor + docs`)
+  依 `rev-skill` Rename 走完整 Gate 0–6：Gate 1 pre manifest 5 檔；Gate 2 RED exit 1；Gate 3 目錄／frontmatter／meta-evolve 三檔引用／allow-list 同步；Gate 5 post 19/100 LOW APPROVE、drift 僅 3 CHANGED + 1 NEW、新 manifest 6/6 OK。historical 日誌保留舊名為事實。→ [完整日誌](logs/2026-11-30-thesis-evolve-rename.md)
+
+## 2026-11-30
+
+- **沉澱 thesis-writing：把三技能雙語論文寫作流程封裝為編排技能** (`feature + docs`)
+  新建 `thesis-writing` v1.0.0：orchestrator 串接 `nature-writing`（骨架／zh-to-en）→ `natural-writing`（中英文順稿／protected-span）→ `academic-humanizer`（學術去味／守數字引用），以單一 claim-evidence map 作為雙語 SSOT。allow-list SSOT += `thesis-writing`；E0 0錯0警1提示；audit 12/100 LOW APPROVE、manifest 4/4 drift OK。→ [完整日誌](logs/2026-11-30-thesis-writing-sedimentation.md)
+
 ## 2026-11-27
 
 - **toolkit-viz 新增演示graphify觸發與 skillrule-viz UI 載入修正** (`fix + docs + test`)
