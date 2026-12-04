@@ -85,3 +85,16 @@ runtime reads them; both layouts work, the folder content is the same.
 | --- | --- |
 | `viz-router` | viz 家族 parent；由 viz-dboard 更名而來 |
 | `viz-dboard` | DEPRECATED stub；`replaced_by: skills/viz-router/SKILL.md` |
+
+
+## 可攜技能清單（其它 host 載入）
+
+本 repo 是 38 個自行開發技能的可攜來源。`self-developed.list` 是 allow-list 唯一 SSOT（純技能名稱，無路徑/版本/憑證值）；`SKILLS.md` 是含用途的清单索引；`bootstrap.sh` 在其它 host 建立 symlink。
+
+```bash
+git clone git@github.com:phycomp/oskill.git ~/oskill
+cd ~/oskill && bash bootstrap.sh          # 掛載 38 技能
+bash bootstrap.sh --check                  # 唯讀驗證，不寫入
+```
+
+技能本體在 `skills/<name>/SKILL.md`；既有 17 技能為 SSOT 保留，21 技能由 runtime 封裝補入（2026-12-04）。

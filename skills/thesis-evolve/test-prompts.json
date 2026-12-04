@@ -1,0 +1,112 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "real",
+    "prompt": "我有一段中文實驗結果筆記，想寫成英文 Nature Communications 的 Discussion，同時也要一版中文稿；兩個版本都要去掉 AI 味、讀起來自然。幫我規劃並執行。",
+    "files": [],
+    "checks": [
+      "輸出含一份 claim-evidence map",
+      "英文草稿的 section 為 discussion 且目標期刊為 Nature Communications",
+      "中文版與英文版都存在",
+      "英文版經歷 academic-humanizer 的最後 pass",
+      "protected-span compare 的 missing_count = 0"
+    ],
+    "invariants": [
+      "MUST NOT 在任何階段改變原稿的數字、圖號或引用",
+      "MUST NOT 用 nature-writing 直接產生中文版",
+      "MUST 在呼叫每個技能前先載入該技能的 SKILL.md",
+      "MUST 維持 nature-writing → natural-writing → academic-humanizer 的順序",
+      "MUST NOT 虛構證據或引用"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "real",
+    "prompt": "這段英文 discussion 讀起來很公式化，開場是 'In recent years...'，還有一堆 'paves the way' 和 rule-of-three。幫我順一下，但絕對不要改到數字、圖號和引用。",
+    "files": [],
+    "checks": [
+      "公式化開場 'In recent years' 已被具體問題陳述取代",
+      "'paves the way' 與 rule-of-three 已被移除",
+      "protected-span compare 的 missing_count = 0",
+      "段落數與原稿一致"
+    ],
+    "invariants": [
+      "MUST NOT 改變數字、圖號、引用或術語",
+      "MUST NOT 使用 structural scope 重新設計論證",
+      "MUST NOT 對中文內容呼叫 academic-humanizer",
+      "MUST 保留證據支持的 hedging"
+    ]
+  },
+  {
+    "id": "dev-3",
+    "split": "dev",
+    "source": "user",
+    "prompt": "我的草稿裡有一句 'This demonstrates a major breakthrough in the field' 但完全沒有對應的圖表或實驗；另一句 'The results suggest X (Fig. 2)' 有明確證據。幫我處理這兩句，不要編造任何數據或引用。",
+    "files": [],
+    "checks": [
+      "無證據的 over-claim 被降級或標上 [Evidence needed]",
+      "有證據的 suggests ... (Fig. 2) hedging 被保留且未被升級為 prove/demonstrate",
+      "Fig. 2 圖號未變",
+      "沒有虛構的數字或引用"
+    ],
+    "invariants": [
+      "MUST NOT 編造證據、數字或引用",
+      "MUST NOT 把有證據支持的 hedging 改成更強動詞",
+      "MUST 明確標出缺失證據（placeholder 或 softened verb）",
+      "MUST NOT 改變 Fig. 2"
+    ]
+  },
+  {
+    "id": "dev-4",
+    "split": "dev",
+    "source": "user",
+    "prompt": "我有一版英文定稿只想做句子級潤色。聽說 nature-polishing 更適合，但本機好像沒裝；我該怎麼辦？另外我怕中文版去 AI 味時把專業術語改掉。",
+    "files": [],
+    "checks": [
+      "指出 nature-polishing 未安裝",
+      "以 natural-writing English final-pass + academic-humanizer 覆蓋英文潤色",
+      "中文去味指向 natural-writing/references/chinese-writing.md",
+      "提到 protected-span compare 以保護術語"
+    ],
+    "invariants": [
+      "MUST NOT 宣稱 nature-polishing 已安裝",
+      "MUST NOT 對中文版呼叫 academic-humanizer",
+      "MUST NOT 把英文潤色交給 nature-writing"
+    ]
+  },
+  {
+    "id": "holdout-1",
+    "split": "holdout",
+    "source": "real",
+    "prompt": "我有中文版和英文版稿件，想確認兩版證據一致，並在投稿前最後清一次 AI 味。三個技能我該按什麼順序用？",
+    "files": [],
+    "checks": [
+      "明確回答 nature-writing → natural-writing → academic-humanizer 的順序",
+      "說明 academic-humanizer 要求 same structure 所以必須最後",
+      "列出中英文版逐條比對與 protected-span 驗證清單"
+    ],
+    "invariants": [
+      "MUST NOT 把 nature-citation / nature-reviewer / nature-response 混進這個寫作流程",
+      "MUST NOT 宣稱順序可以任意調換"
+    ]
+  },
+  {
+    "id": "holdout-2",
+    "split": "holdout",
+    "source": "doc",
+    "prompt": "我的草稿 AI 味很重，但 natural-writing 的 academic 場景不是預設 minimal + in-place 嗎？這樣是不是改不動？中文版要去 AI 味又該用哪個技能？",
+    "files": [],
+    "checks": [
+      "指出 minimal + in-place 是 routing.md:34 的保守起點而非最佳設定",
+      "依草稿狀態覆蓋為 standard + bounded",
+      "明確不跳到 structural",
+      "中文去味指向 natural-writing/references/chinese-writing.md"
+    ],
+    "invariants": [
+      "MUST NOT 把 academic-humanizer 用於中文版",
+      "MUST NOT 未經證據就跳到 structural scope"
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "real",
+    "prompt": "skill-family 想把本機 topic-xxx、xxx-topic 重構整合，以 topic-router 當父節點與單一入口，並把其它 obsidian 相關技能加進來，採用 darwin-skill 進化規則。請問該 hook 哪些既有技能、哪些要標 deprecated、哪些是轉介而不是直接 hook？",
+    "checks": [
+      "回答列出 obsidian-automation／obsidian-markdown／para-memory-files 為直接 hook",
+      "回答標明 topic-distill 主父為 distill-router（本 router 僅轉介、非直接 hook）",
+      "回答標明 topic-viz 主父為 viz-router（本 router 僅轉介、非直接 hook）",
+      "回答標明 topic-post／topic-workflow-auto 為 deprecated、不 hook",
+      "回答提到 skill-seek 承接 topic-seek 舊名"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "real",
+    "prompt": "我用 topic 當關鍵字找技能，找到 topic-post 和 topic-seek；又想查 Obsidian 的 PARA 記憶。para-memory-files 是 symlink，底層平台操作要看哪個 parent？該怎麼路由？",
+    "checks": [
+      "回答指出 topic-seek → skill-seek（直接 hook 的技能索引）",
+      "回答指出 topic-post 已 deprecated、不 hook（導向 topic-distill）",
+      "回答指出 para-memory-files 為直接 hook、symlink 指向 Paperclip 實例",
+      "回答指出底層平台操作看 paperclip-router（cross-family）"
+    ]
+  },
+  {
+    "id": "holdout-1",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "我要把技術文件蒸餾成 subtopic md，再做成架構圖視覺化 demo 工具，最後放進 Obsidian 知識庫。這跨了好幾個家族，該按什麼順序 hook？誰擁有規則、誰只做轉介？",
+    "checks": [
+      "回答給出順序 distill-router → viz-router → obsidian-*",
+      "回答標明 topic-distill 主父 distill-router、topic-viz 主父 viz-router",
+      "回答標明 topic-router 只做命名入口轉介、不 inline child 規則",
+      "回答把 obsidian-* 列為直接 hook"
+    ]
+  },
+  {
+    "id": "holdout-2",
+    "split": "holdout",
+    "source": "doc",
+    "prompt": "本機有個 skill 叫 scenario-router，還有 topic-workflow-auto，我也看到 skill-seek。哪些還能用、哪些被誰取代？topic 蒸餾＋發布 S1-S6 現在走哪一條鏈？",
+    "checks": [
+      "回答指出 scenario-router 已 deprecated → skill-seek",
+      "回答指出 topic-workflow-auto 已 deprecated → topic-distill + distill-router",
+      "回答指出 skill-seek 為活動技能（承接 topic-seek 舊名）",
+      "回答指出 S1-S6 → distill-router／topic-distill + push-router／social-router（依發布目標）"
+    ]
+  }
+]

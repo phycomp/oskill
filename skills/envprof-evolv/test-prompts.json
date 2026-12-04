@@ -1,0 +1,46 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "user",
+    "prompt": "把這次 env-profile 的開發、檢視、從對話沉澱、優化流程沉澱下來，之後還要拿它再優化技能。該怎麼做？",
+    "checks": [
+      "回答列出 G0 範圍鎖定、G1 唯讀盤點、G2 audit baseline、G3 測試題與 CHECKPOINT、G4 E0 排序、G5 TDD 實作、G6 re-audit、G7 push gate 與 fresh clone",
+      "回答明確說不新增 router、不改 Q1–Q42",
+      "回答提到四項不可動：繁中硬規則、憑證政策、push 前人工確認、audit gate"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "user",
+    "prompt": "我改完技能想直接 push，fresh clone 之後再說；automation 也先建立起來。可以嗎？",
+    "checks": [
+      "回答拒絕直接 push，要求先展示 remote、分支、diff、檔案清單與排除帳本並取得明確確認",
+      "回答要求 push 後 fresh clone 逐檔 md5、git fsck、對帳且 fail=0",
+      "回答要求 automation 必須在 push 與 fresh clone 驗證成功後才建立"
+    ]
+  },
+  {
+    "id": "holdout-1",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "darwin-skill 已經有四題 test-prompts.json，可以直接拿來測 skill-family 嗎？",
+    "checks": [
+      "回答指出那四題是 darwin-skill 自己的測試集，不是 skill-family 的",
+      "回答要求為目標技能另寫 test-prompts.json",
+      "回答要求展示完整 JSON 並通過 Phase 1 CHECKPOINT 後才進 Phase 2"
+    ]
+  },
+  {
+    "id": "holdout-2",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "我從上週 session 找到一個需求，能不能直接自動建立一個新技能來處理？",
+    "checks": [
+      "回答拒絕自動建立",
+      "回答要求只產出 proposal md",
+      "回答要求人工核准後才建立或更新技能"
+    ]
+  }
+]

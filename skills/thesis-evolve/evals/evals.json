@@ -1,0 +1,23 @@
+{
+  "skill_name": "thesis-evolve",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有一段中文實驗結果筆記，想寫成英文 Nature Communications 的 Discussion，同時也要一版中文稿；兩個版本都要去掉 AI 味、讀起來自然。幫我規劃並執行。",
+      "expected_output": "先載入 nature-writing 建立 claim-evidence map 與英文草稿，再由 natural-writing 分別產出中文版與英文順稿，最後由 academic-humanizer 清英文學術 AI-tell；每一步有 protected-span 比對。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "這段英文 discussion 讀起來很公式化，開場是 'In recent years...'，還有一堆 'paves the way'。幫我順一下，但絕對不要改到數字、圖號和引用。",
+      "expected_output": "辨識為學術英文去味＋順稿需求：先 natural-writing English final-pass（standard + bounded）處理節奏，再 academic-humanizer 清 academic tells，最後 protected-span compare 確認數字／引用未變。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我有中文版和英文版稿件，想確認兩版證據一致，並在投稿前最後清一次 AI 味。三個技能我該按什麼順序用？",
+      "expected_output": "明確回答順序為 nature-writing（必要時重構）→ natural-writing（雙語順稿）→ academic-humanizer（英文最後守門），說明不能顛倒的理由，並給出中英文版逐條比對與 protected-span 驗證清單。",
+      "files": []
+    }
+  ]
+}

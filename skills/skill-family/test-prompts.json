@@ -1,0 +1,54 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "real",
+    "session": "ses_e12ad7dc8ffe5LOYLkEGKqmMlL",
+    "time_utc": "2026-11-20T06:23",
+    "prompt": "@writing-skills @skill-creator 關於溫區擬合 1.模型假設 2.驗證過程 3.驗證結論 4.計算擬合 fitting 的圖表 沉澱成sci-sediment",
+    "checks": [
+      "回答把四塊（模型假設／驗證過程／驗證結論／計算擬合圖表）列為 sci-sediment 的四段式產出，而非只寫文字結論",
+      "回答明確要求產生圖表檔案（viz_data.json／html／xlsx 或對等），不是只描述圖表",
+      "回答標明 sci-sediment 是沉澱目標、sci-concept-valid 是驗證來源，二者不互換"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "real",
+    "session": "ses_e12ad7dc8ffe5LOYLkEGKqmMlL",
+    "time_utc": "2026-11-19T05:59",
+    "prompt": "@implement-spec @topic-distill A. 依照四步驟 「1.全文理解檢查 2.陌生讀者五問 3.三句認識更新 4.結果解釋」 找尋在distill文件裡的範圍 並加以更新內文 以求可以通過的論文品質 B.解決 「錨點/案例對齊問題」",
+    "checks": [
+      "回答逐條列出四步驟（全文理解檢查／陌生讀者五問／三句認識更新／結果解釋）並對應到 distill 文件的章節範圍",
+      "回答說明錨點/案例對齊要檢查案例陳述與錨點引用一致，不是只改文字",
+      "回答指出更新後需通過論文品質檢核，而非僅做文件壓縮"
+    ]
+  },
+  {
+    "id": "holdout-1",
+    "split": "holdout",
+    "source": "real",
+    "session": "ses_e31c0c0d2ffe1U0sLGPXeO41O7",
+    "time_utc": "2026-11-19T02:54",
+    "prompt": "更新技能 @sci-distill-push 將此重構、整合、distill過程 寫成heatload-distill論文 並找尋發表的期刊",
+    "checks": [
+      "回答同時交付論文稿件（markdown 或 latex）與期刊清單，缺一即未完成",
+      "回答列出可投稿期刊的名單與依據，不是只說「找期刊」",
+      "回答把流程導向 sci-distill-push／sci-sediment 相關技能，而不是當作一次性寫作"
+    ]
+  },
+  {
+    "id": "holdout-2",
+    "split": "holdout",
+    "source": "real",
+    "session": "ses_e12ad7dc8ffe5LOYLkEGKqmMlL",
+    "time_utc": "2026-11-20T06:41",
+    "prompt": "@rev-skill 1.核實 為何之前sci-concept-valid 沒有產生圖表 2.依 SDD 補齊 Task 5（產生 溫區擬合_物理模型_viz_data.json/.html/.xlsx 與 generator，接 SSOT 範圍內計算）3.將之沉澱成硬性規則 若是有圖表的需求 則必需產生圖表 並更新至技能sci-concept-valid",
+    "checks": [
+      "回答先核實缺失原因，再補 Task 5 的三個檔案與 generator，順序不可顛倒",
+      "回答把「有圖表需求就必須產生圖表」寫成硬性規則（hard rule），不是建議",
+      "回答明確更新到 sci-concept-valid 技能，且在更新前跑 audit gate"
+    ]
+  }
+]
