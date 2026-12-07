@@ -5,6 +5,7 @@
 
 | 日期 | 標題 | 類型 | 檔案 |
 |------|------|------|------|
+| 2026-12-07 | 沉澱 rmbkgrnd-windows：把 Windows 11 背景自啟清理寫成可還原技能 | feature + docs + chore | [logs/2026-12-07-rmbkgrnd-windows.md](../logs/2026-12-07-rmbkgrnd-windows.md) |
 | 2026-11-30 | 技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias） | refactor + docs | [logs/2026-11-30-thesis-evolve-rename.md](../logs/2026-11-30-thesis-evolve-rename.md) |
 | 2026-11-30 | 沉澱 thesis-writing：把三技能雙語論文寫作流程封裝為編排技能 | feature + docs | [logs/2026-11-30-thesis-writing-sedimentation.md](../logs/2026-11-30-thesis-writing-sedimentation.md) |
 | 2026-11-27 | toolkit-viz 新增演示graphify觸發與 skillrule-viz UI 載入修正 | fix + docs + test | [logs/2026-11-27-toolkit-viz-graphify-trigger-ui.md](../logs/2026-11-27-toolkit-viz-graphify-trigger-ui.md) |
@@ -45,9 +46,9 @@
 
 ## 統計（可選更新）
 
-- 累計條目：27（2026-11-25 +10：toolkit-viz 規則整合、skill-crud 建立、science family 合併、quantum_website viz 移植、toolkit-viz A4 移除、push-streamlit 合併、skill_inventory 整合、並行變更整併、技能鏈稽核、chain-skill 歸屬句修正；前次 2026-11-24 校正為 15）
+- 累計條目：28（2026-12-07 +1：rmbkgrnd-windows 沉澱；2026-11-25 +10：toolkit-viz 規則整合、skill-crud 建立、science family 合併、quantum_website viz 移植、toolkit-viz A4 移除、push-streamlit 合併、skill_inventory 整合、並行變更整併、技能鏈稽核、chain-skill 歸屬句修正；前次 2026-11-24 校正為 15）
 - 最早：2026-11-18
-- 最近：2026-11-26
+- 最近：2026-12-07
 
 ## 維護規則
 

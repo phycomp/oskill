@@ -2,6 +2,11 @@
 
 task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [references/log-index.md](references/log-index.md)，條目本體見 [logs/](logs/)。
 
+## 2026-12-07
+
+- **沉澱 rmbkgrnd-windows：把 Windows 11 背景自啟清理寫成可還原技能** (`feature + docs + chore`)
+  新建 `rmbkgrnd-windows` v1.1.0：唯讀盤點 → 分類（使用者程式／業務安控／系統驅動）→ 備份 → dry-run → 提權套用 → 逐筆讀回 → 交還原卡。三支腳本 `audit.ps1`／`trim.ps1`／`restore.ps1` 預設 dry-run，服務只降 `Manual`、排程只停用、Run 值移除前先 `reg export`。RED 兩組 baseline 出現改名停用、`StartupApproved` 判讀相反、debloat 越界、`.wslconfig` 自殺、對「永久」過度承諾；GREEN 同情境兩組遵守；REFACTOR 補政策前置檢查、流程 G、不殺使用中程序、UNC 提權 fallback。驗證：`trim.ps1 -Apply` 以測試值 seed→移除→讀回 GONE、`restore.ps1` dry-run 正常、`check-governance.sh` 0 失敗。→ [完整日誌](logs/2026-12-07-rmbkgrnd-windows.md)
+
 ## 2026-11-30
 
 - **技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias）** (`refactor + docs`)

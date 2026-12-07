@@ -66,6 +66,7 @@ Example inventory (self-developed skills):
 | `quantdinger-atlascloud` | QuantDinger + AtlasCloud 量化部署/接入 | deploy, LLM backend config, smoke test, paper-live | `quant-risk-bt` (strategy/risk boundary) |
 | `viz-dboard` | visualize skill hierarchies | inventory, build hierarchy, render SVG | `chain-skill` (optional, post-refactor) |
 | `social-router` | social content loop | produce → publish → feedback orchestration | platform skills (by goal) |
+| `rmbkgrnd-windows` | Windows 11 背景自啟清理／還原（開機一堆東西、記憶體快滿、永久不要啟動） | 唯讀盤點 → 分類 → 備份 → dry-run → 提權套用 → 讀回驗證 → 交還原卡 | none（自帶 `scripts/audit|trim|restore.ps1`；不 hook 其他 skill） |
 
 ### External (installed) skills
 

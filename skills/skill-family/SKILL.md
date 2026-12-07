@@ -8,7 +8,7 @@ description: >
   and supports continuous evolution via darwin-skill-style periodic review. Owns the
   self-developed skills index + repo sync rule. All replies/output documents use
   繁體中文（正體中文）.
-version: "1.3.2"
+version: "1.3.3"
 ---
 
 # Skill-Family — Closed-Loop Skill Family Router
@@ -53,6 +53,7 @@ version: "1.3.2"
 | `chain-skill` | Review/refactor skill collections into parent-child chains | none |
 | `dev-skill` | 技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步（2026-11-26） | `skill-family`（建 parent）；`chain-skill`（建鏈／六階段）；`skill-timer` allow-list（SSOT）；`task-changelog`（異動日誌）；本機 develop 不 hook `audit-skill` |
 | `refactor-skill` | Refactor a skill collection into modular parent-child chains | `chain-skill` |
+| `rmbkgrnd-windows` | Windows 11 背景自啟清理與還原（Run／啟動資料夾／登入觸發排程／自動服務；只降級不刪除，每筆讀回） | 無下層 hook；提權靠 `Start-Process -Verb RunAs`，腳本 `scripts/audit|trim|restore.ps1` |
 | `social-router` | Orchestrate social content loop (produce → publish → feedback) | platform skills (by goal) |
 | `sssn-seek` | OpenCode session 列舉／匯出 Markdown／跨 session 關鍵字檢索（DB 唯讀） | none (child; hooked by `sssn-router`) |
 | `sssn-watch` | OpenCode session DB watermark 輪詢／關鍵字監看／變更報告（排程情境） | none (child; hooked by `sssn-router`) |
@@ -83,6 +84,8 @@ version: "1.3.2"
 - Determining "self-developed" → `skill-timer` allow-list (do not duplicate here)
 
 ### Repo Sync Rule (absorbed from skill-router, single source of truth)
+
+> **Repo SSOT**：`~/oskill`（`github.com/phycomp/oskill`，`main`）。`~/oskill-work` 自 2026-12-07 起 deprecated，僅供歷史追溯；完整治理規則見 `~/oskill/SSOT.md`。下列流程若與該檔衝突，以該檔為準。
 
 - **When to sync (REQUIRED triggers):**
   | Trigger | Evidence |
@@ -246,6 +249,7 @@ When entering another family, explicit parent is noted：
 
 ## Version Log
 
+- 1.3.3 — 2026-12-07：Repo Sync Rule 指向 `~/oskill/SSOT.md`，宣告 `~/oskill` 為唯一上游、`~/oskill-work` deprecated；治理判定（allow-list）與可攜掛載清單的角色分工以該檔為準。
 - 1.3.2 — 2026-12-06：同步 quant 家族接入點：`quant-router` child 清單納入 `quantdinger-atlascloud`（QuantDinger 部署 + Atlas Cloud/OpenAI 相容 LLM 後端）；更新 quant routing/index/cross-family 轉介文字。allow-list SSOT (`self-developed.list`) 已同步。
 - 1.3.1 — 2026-11-27：新增 `evolv-router`（進化家族 parent／單一入口；把進化閉環規則 S0-S6、E0-E3、A19/A20、holdout、人審、rollback、單一假設、停止條件設計入 router；child 指向 `evolv-skill`，規則來源 hook `darwin-skill`，閉環治理 hook `chain-skill`）。同步 Index／Routing／Need-based predicate／hook 表／Function Set／Cross-family；僅更新 skill-family 索引路由，未改 allow-list SSOT（需另行確認）。
 - 1.3.0 — 2026-11-27：新增 `skill-gvnor`（技能治理家族 parent／單一入口，audit／inspect／revised／CRUD 四能力 goal→hook＋統一七欄位 evidence bundle；比較 `writing-plans`／`writing-skills`／`using-superpowers` 後建立，只路由不重複 child 規則）。同步 Index／Routing／Need-based predicate／Cross-family／allow-list SSOT；`skill-crud` R/U 改 hook `skill-gvnor` 消除全文 drift。別名指向未改，僅文件化。
