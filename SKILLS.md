@@ -36,7 +36,7 @@ cd ~/oskill && bash bootstrap.sh
 | 17 | `quantum-llm` | 1.1.0 | LLM 驅動量子／電磁計算的 parent skill：當使用者要把 LLM 用於量子模擬、電磁模擬、Meep/FDTD 腳本生成、阻抗／熱負載／傳輸線計算時，載入本 skill 並 hook `em-llm` 執行；自 |
 | 18 | `llm-router` | 1.0.1 | LLM 家族 parent / 單一入口：依目標把 request route 到既有 LLM 相關 child skill（本機 LLM backend、雲端免費 LLM API 資源、LLM 驅動電磁／量子計算、ag |
 | 19 | `em-llm` | 1.1.0 | Use when the user wants to run local LLM-driven electromagnetic simulation, computation, Meep/FDTD script gene |
-| 20 | `envprof-evolv` | 1.2.1 | 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push g |
+| 20 | `envprof-evolve` | 1.2.1 | 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push g |
 | 21 | `evolv-router` | 1.0.0 | 進化家族 parent / 單一入口：依目標把技能進化需求 route 到 evolv-skill（L1 執行）與 darwin-skill（E0-E3 / 9 維 rubric / keep-revert 棘輪規則來源 |
 | 22 | `refactor-skill` | (none) | Use when reviewing and refactoring a collection of skills into a non-redundant, modular hierarchy with parent- |
 | 23 | `repo-pull` | (none) | Use when cloning or updating a Git repository locally, especially environment-profile repos. Triggers on "git  |
