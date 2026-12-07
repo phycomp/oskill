@@ -46,6 +46,9 @@ want="$(grep -c . "$MOUNT")"
                       || bad "SKILLS.md 列數 $rows ≠ 掛載筆數 $want（重跑產生器）"
 
 echo "== 4. symlink 指向與完整性 =="
+if [ "$REPO_DIR" != "$HOME_DIR/oskill" ]; then
+  warn "本 repo 不是 ~/oskill（未安裝），略過 symlink 檢查；安裝請執行 bash bootstrap.sh"
+else
 wrong=0
 while read -r n; do
   [ -n "$n" ] || continue
@@ -68,6 +71,7 @@ broken="$(find "${DIRS[@]}" -maxdepth 1 -xtype l 2>/dev/null | wc -l)"
 
 stale="$(find "${DIRS[@]}" -maxdepth 1 -type l -exec sh -c 'for p; do case "$(readlink -f "$p")" in */oskill-work/*) echo "$p";; esac; done' _ {} + 2>/dev/null | wc -l)"
 [ "$stale" = 0 ] && ok "無殘留指向 ~/oskill-work 的 symlink" || bad "殘留指向 oskill-work：$stale 個"
+fi
 
 echo "== 5. 憑證不入庫 =="
 hits="$(cd "$REPO_DIR" && git ls-files | grep -Ei '(^|/)(\.env|\.env\..*|cookies\.json|client_secret.*|id_rsa|id_ed25519|.*\.pem)$' \
