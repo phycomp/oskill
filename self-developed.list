@@ -12,6 +12,7 @@ push-repo
 push-router
 quant-channel
 quant-router
+quantdinger-atlascloud
 quantum-router
 quantum-llm
 llm-router

@@ -88,7 +88,7 @@ version: "1.0.0"
 - 修改既有技能（非新建）走 `rev-skill` 紀律；需要 report／manifest 時才直接呼叫 canonical `audit_skill.py`。
 - 所有回覆／註解／文件使用繁體中文（正體中文）。
 - 憑證不落 repo／文件／日誌；未明確要求則不 commit／不 push。
-> 註：`envprof-evolv` 的 G2 **已收斂**（2026-11-30）為與本裁決一致：本機 develop 不 hook，外部 install／publish／re-review baseline 才跑 canonical `audit_skill.py`；舊「develop/update 仍須跑」表述已移除，無雙重來源。
+> 註：`envprof-evolve` 的 G2 **已收斂**（2026-11-30）為與本裁決一致：本機 develop 不 hook，外部 install／publish／re-review baseline 才跑 canonical `audit_skill.py`；舊「develop/update 仍須跑」表述已移除，無雙重來源。
 
 ### D6 — 異動日誌與交付前核對（hook `task-changelog`）
 - 依 `task-changelog` 寫一筆：`logs/YYYY-MM-DD-<slug>.md`，並同步 `references/log-index.md` 與 `CHANGELOG.md`。

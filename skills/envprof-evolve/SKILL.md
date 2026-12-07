@@ -1,12 +1,12 @@
 ---
-name: envprof-evolv
+name: envprof-evolve
 description: 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push gate、或從 session 沉澱提案；非 router，不新增決策，不改 Q1–Q42。
 version: "1.2.1"
 ---
 
-# envprof-evolv — 技能流程進化 SOP
+# envprof-evolve — 技能流程進化 SOP
 
-> **Entry: 由 `skill-family` hook。** 本技能是 `skill-family` 明確路由的 SOP child（`skill-family:SKILL.md` task→hook 與索引），不是 `evolv-router` 的 child；兩者觸發詞重疊時的邊界：`envprof-evolv` 管 env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化流程，`evolv-router` 管進化演算法目標（S0–S6／E0–E3）。依「唯一閉環方向契約」，單向 hook 為刻意設計，不新增分支。
+> **Entry: 由 `skill-family` hook。** 本技能是 `skill-family` 明確路由的 SOP child（`skill-family:SKILL.md` task→hook 與索引），不是 `evolv-router` 的 child；兩者觸發詞重疊時的邊界：`envprof-evolve` 管 env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化流程，`evolv-router` 管進化演算法目標（S0–S6／E0–E3）。依「唯一閉環方向契約」，單向 hook 為刻意設計，不新增分支。
 
 本技能是**流程沉澱**，不是新決策、不是 router。它固化已裁決的 Q1–Q42，供後續優化技能流程時直接遵循。
 
@@ -140,4 +140,4 @@ session 側寫分兩層，**不得混層**：
 
 ---
 
-Logic check: 2026-11-30 (envprof-evolv 治理缺口修補 + δ1–δ4 + rename) — 比照 `~/skill-reports/audit-skill-chain-governance-20261130.md` 建議 2–5 收斂：補 version、Entry 反向錨點（指向真正 parent `skill-family`，非 `evolv-router`）、與 evolv-router 邊界、G2 drift 與 `dev-skill:D5` 對帳、allow-list 註冊；再依 MetaSkill-Evolve proposal 2026-11-30 套用 δ1（人／工作語意層 + session 提煉紀律）、δ2（MetaSkill-Evolve 進化章節）、δ3（G6 session→proposal→人工核准→rev-skill + trace）、δ4（MANIFEST 宣告由 N/A 改為已建立 + 兩向 comm）；末依 rev-skill Rename Capability 由 `envprof-evol` 更名為 `envprof-evolv`（完全移除舊名、無 alias），同步 parent `skill-family`（3 處）、`dev-skill` L91、allow-list、meta-skill 自稱與 trace branch。version 1.1.0→1.2.0（δ）→1.2.1（rename）。未改 Q1–Q42、未新增 router、未碰 env-profile repo 既有 `M profile/portable.md`、未 push／建 automation。Gate 0 explicit consent（「核准 1, 2」＋「完全移除舊名／全部同步」）；Gate 1 pre audit 14/100 LOW SAFE（4–5 AE4 誤報已 triage）；Gate 2 RED 8/8 failed；Gate 3 GREEN；Gate 5 drift verify；rename Gate 1 rename-pre 基線 + re-audit。
+Logic check: 2026-11-30 (envprof-evolve 治理缺口修補 + δ1–δ4 + rename) — 比照 `~/skill-reports/audit-skill-chain-governance-20261130.md` 建議 2–5 收斂：補 version、Entry 反向錨點（指向真正 parent `skill-family`，非 `evolv-router`）、與 evolv-router 邊界、G2 drift 與 `dev-skill:D5` 對帳、allow-list 註冊；再依 MetaSkill-Evolve proposal 2026-11-30 套用 δ1（人／工作語意層 + session 提煉紀律）、δ2（MetaSkill-Evolve 進化章節）、δ3（G6 session→proposal→人工核准→rev-skill + trace）、δ4（MANIFEST 宣告由 N/A 改為已建立 + 兩向 comm）；末依 rev-skill Rename Capability 由 `envprof-evol` 更名為 `envprof-evolve`（完全移除舊名、無 alias），同步 parent `skill-family`（3 處）、`dev-skill` L91、allow-list、meta-skill 自稱與 trace branch。version 1.1.0→1.2.0（δ）→1.2.1（rename）。未改 Q1–Q42、未新增 router、未碰 env-profile repo 既有 `M profile/portable.md`、未 push／建 automation。Gate 0 explicit consent（「核准 1, 2」＋「完全移除舊名／全部同步」）；Gate 1 pre audit 14/100 LOW SAFE（4–5 AE4 誤報已 triage）；Gate 2 RED 8/8 failed；Gate 3 GREEN；Gate 5 drift verify；rename Gate 1 rename-pre 基線 + re-audit。

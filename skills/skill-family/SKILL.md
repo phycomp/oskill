@@ -8,7 +8,7 @@ description: >
   and supports continuous evolution via darwin-skill-style periodic review. Owns the
   self-developed skills index + repo sync rule. All replies/output documents use
   繁體中文（正體中文）.
-version: "1.3.1"
+version: "1.3.2"
 ---
 
 # Skill-Family — Closed-Loop Skill Family Router
@@ -21,7 +21,7 @@ version: "1.3.1"
 
 > **唯一來源宣告：** `~/.config/skill-timer/self-developed.list`（由 `skill-timer` 擁有）是「哪些 skill 算自行開發」的 single source of truth。此表僅供路由索引，不是判定依據。增刪 skill 時先改 allow-list，再同步此表。
 
-- **task→hook**：個人技能鏈任務（盤點／開發／檢視／沉澱／進化）依目標 hook `envprof-evolv` → `skill-family` → `chain-skill`／`rev-skill`／`darwin-skill`；不新增 router。
+- **task→hook**：個人技能鏈任務（盤點／開發／檢視／沉澱／進化）依目標 hook `envprof-evolve` → `skill-family` → `chain-skill`／`rev-skill`／`darwin-skill`；不新增 router。
 
 | Skill | Purpose | Hook |
 |---|---|---|
@@ -42,13 +42,13 @@ version: "1.3.1"
 | `vid-router` | Video family parent / single entry (goal→hook, darwin evolution) | `video-autopilot`, `video-agent-*`, `yt-vid`, `video-download/edit/use/translate/understand`, `remotion-*`, `video-toolkit` (by goal) |
 | `quant-algo-auto` | DEPRECATED → quant-risk-bt + quant-channel (+ yt-vid)（已封存） | none |
 | `quant-channel` | Quant/finance channel topic planning (quant-specialized) | `yt-vid` (general video), `quant-risk-bt` (strategy accuracy) |
-| `quant-router` | Quant/investment family parent / single entry (goal→hook, darwin evolution) | `quant-channel`, `quant-risk-bt`, `quant-viz`, `stock-analysis`, `stock-market`, `crypto-report`, `dcf-valuation`, `financial-modeling`, `investment-memo` (by goal) |
+| `quant-router` | Quant/investment family parent / single entry (goal→hook, darwin evolution) | `quant-channel`, `quant-risk-bt`, `quant-viz`, `quantdinger-atlascloud`, `stock-analysis`, `stock-market`, `crypto-report`, `dcf-valuation`, `financial-modeling`, `investment-memo` (by goal) |
 | `quantum-router` | Quantum family parent / single entry (goal→hook, darwin evolution) | `quantum-algo-qkd`, `quantum-pqc`, `ecc-crypto`, `qbit-arch`, `qbit-gate`, `qbit-viz`, `quixer-quantum-transformer`, `topological-insulator`, `generic-qcable` (by goal); `quantum-llm` (LLM-driven quantum/EM) |
 | `llm-router` | LLM family parent / single entry (goal→hook, darwin evolution；2026-11-26) | `quantum-llm` → `em-llm`（LLM-driven quantum/EM compute）; `ai-ml-app-engineering`, `llm-parser`, `agents`, `agents-sdk`, `qmd-skill` (by goal); `em-llm` (direct when goal = EM sim) |
 | `viz-router` | Visualize skill hierarchies as mindmap SVG + codebase graph | `mindmap-viz` (draw/validate step), `graphify` (codebase knowledge graph; 2026-11-27 註冊), `topic-viz` (refer→child), `toolkit-viz` (demo/display platform) |
 | `mindmap-viz` | Draw mindmap SVG + XML validate (child) | none (child; hooked by `viz-router`) |
 | `skill-family` | Closed-loop family router (parent; goal→hook, darwin evolution) | `viz-router`, `social-router`, `push-repo`, `topic-distill`, `sci-sediment` (by goal) |
-| `envprof-evolv` | env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化 SOP（非 router，不改 Q1–Q42） | `audit-skill`, `darwin-skill`, `skill-family` (G0–G7 既有流程；不新增 router) |
+| `envprof-evolve` | env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化 SOP（非 router，不改 Q1–Q42） | `audit-skill`, `darwin-skill`, `skill-family` (G0–G7 既有流程；不新增 router) |
 | `evolv-router` | 進化家族 parent / 單一入口（goal→hook，darwin evolution；S0-S6/E0-E3/A19/A20/holdout/rollback/人審） | `evolv-skill`（L1 執行）；`darwin-skill`（規則來源）；`chain-skill`（閉環治理）；`skill-gvnor`（修改技能檔案時治理） |
 | `chain-skill` | Review/refactor skill collections into parent-child chains | none |
 | `dev-skill` | 技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步（2026-11-26） | `skill-family`（建 parent）；`chain-skill`（建鏈／六階段）；`skill-timer` allow-list（SSOT）；`task-changelog`（異動日誌）；本機 develop 不 hook `audit-skill` |
@@ -74,7 +74,7 @@ version: "1.3.1"
 - Topic distill/visualization, Obsidian notes/PARA memory, knowledge base → `topic-router` (parent)；`topic-distill` 主父 `distill-router`、`topic-viz` 主父 `viz-router`（本 router 僅命名入口轉介）；obsidian-* 直接 hook。
 - Skill governance (建立／審查／稽核／修正／改名／退役／選用 agent skill, 或 router 正要自己用 shell 硬做技能任務) → `skill-gvnor` (parent, goal→hook 單一入口) → `audit-skill` / `inspec-skill` / `rev-skill` / `skill-crud` / `chain-skill` / `writing-skills` / `writing-plans` by goal；統一 evidence bundle，不重複 child 規則全文。
 - Reviewing/refactoring skills → `chain-skill`
-- 優化個人技能流程／延續 env-profile 重構／跑 audit·darwin·push gate／從 session 沉澱提案 → `envprof-evolv`（SOP，不新增 router）
+- 優化個人技能流程／延續 env-profile 重構／跑 audit·darwin·push gate／從 session 沉澱提案 → `envprof-evolve`（SOP，不新增 router）
 - 設計/執行進化演算法、產生進化能力、驗證進化能力、改進演算法、技能進化閉環 → `evolv-router` (parent) → `evolv-skill`（執行）/ `darwin-skill`（規則來源）/ `chain-skill`（閉環治理）by goal。
 - Refactoring a skill collection → `refactor-skill`
 - Social content loop (produce / publish / feedback) → `social-router`
@@ -121,7 +121,7 @@ skill-family 是 skill-family 閉環的 **parent**：負責「目標 → hook ch
 - User asks for topic distill/analysis, Obsidian notes/PARA memory, knowledge base → hook `topic-router` (parent) → 命名入口轉介 `topic-distill`（主父 `distill-router`）/ `topic-viz`（主父 `viz-router`）；obsidian-* / `skill-seek` 直接 hook。
 - User asks for crypto/research verification → hook `sci-sediment` (parent) → `sci-router`。
 - User asks to distill/sediment topics, files, books, a person's thinking → hook `distill-router` (parent) → 依 goal 導向 `*-distill` / sediment children。
-- User asks about quant trading, backtesting, stock/crypto analysis, DCF, financial modeling → hook `quant-router` (parent) → 依 goal 導向 quant/investment children。
+- User asks about quant trading, backtesting, QuantDinger/AtlasCloud deploy/setup, stock/crypto analysis, DCF, financial modeling → hook `quant-router` (parent) → 依 goal 導向 quant/investment children。
 - User asks about quantum computing, QKD, PQC, qubit, quantum ML, topological insulator → hook `quantum-router` (parent) → 依 goal 導向 quantum children。
 - User asks about local LLM backend（Ollama／OpenCode API）, LLM-driven computation, LLM tool-use/agent/RAG, or which LLM skill → hook `llm-router` (parent) → `quantum-llm` → `em-llm`（LLM-driven quantum/EM），其餘 by goal。
 - User asks to review/fix/rename an existing skill (audit gate → RED → GREEN → re-audit → drift) → hook `rev-skill`（discipline-enforcing；security gate → `audit-skill`）。
@@ -160,7 +160,7 @@ Each child skill owns its atomic capability and rules：
 - User asks to distill topic from docs → hook `topic-router` → 轉介 `distill-router` → `topic-distill`（主父）；索引用 `skill-seek`（topic-router 直接 hook）。
 - User asks to verify crypto/research → hook `sci-sediment`。
 - User asks to distill/sediment → hook `distill-router`（parent）→ `*-distill` children。
-- User asks quant/investment → hook `quant-router`（parent）→ quant children。
+- User asks quant/investment（含 QuantDinger/AtlasCloud 接入）→ hook `quant-router`（parent）→ quant children。
 - User asks quantum computing/QKD/PQC → hook `quantum-router`（parent）→ quantum children。
 - User asks to review/fix/rename an existing skill → hook `rev-skill`（Iron Law: audit → RED → GREEN → re-audit → drift）。
 - parent never duplicates child steps; children own their rules。
@@ -235,7 +235,7 @@ When entering another family, explicit parent is noted：
 | `sci-xxx` | `sci-router` v2.0.0 (parent; goal→hook only) → `sci-sediment` v2.0.0 (Branch A 結果/驗證、Branch B 市場/商業計畫); `sci-research-distill` deprecated → `sci-sediment` | sci-sediment v2.0.0 |
 | `paperclip-xxx` / `market-xxx` | `paperclip-router` (parent) → paperclip-*/marketing-* children | `video-market-analysis` 主父 `vid-router`，行銷視角跨家族參考 |
 | `vid-xxx` / `remotion-*` | `vid-router` (parent) → video/remotion/video-agent children | `video-agent-jianying-editor` deprecated→`video-agent-editor` |
-| `quant-xxx` | `quant-router` (parent) → quant/investment children | `quant-algo-auto` deprecated→risk-bt+channel+yt-vid |
+| `quant-xxx` | `quant-router` (parent) → quant/investment children | `quantdinger-atlascloud` (deploy/AtlasCloud LLM)；`quant-algo-auto` deprecated→risk-bt+channel+yt-vid |
 | `llm-xxx` / `em-llm` / `quantum-llm` | `llm-router` (parent; 2026-11-26) → `quantum-llm` → `em-llm`（LLM-driven quantum/EM compute）；純 EM sim 可直接 hook `em-llm` | 量子本體知識仍屬 `quantum-router`；backend 規則由 `em-llm` owns |
 | `txt-xxx` / `pptx-xxx` | `txt-router` (parent) → `txt-proc` / `pptx-manipulation`（主要 children）+ 10 特化 child（by goal） | `text2pptx-pipeline`／`txt-genoffice` deprecated→txt-proc，不 hook |
 | `sssn-xxx` / session 對話 | `sssn-router` (parent) → `sssn-seek` / `sssn-watch` (by goal) | 列舉/匯出/檢索/DB watermark 監看輪詢；唯讀，不重複 child 規則 |
@@ -246,6 +246,7 @@ When entering another family, explicit parent is noted：
 
 ## Version Log
 
+- 1.3.2 — 2026-12-06：同步 quant 家族接入點：`quant-router` child 清單納入 `quantdinger-atlascloud`（QuantDinger 部署 + Atlas Cloud/OpenAI 相容 LLM 後端）；更新 quant routing/index/cross-family 轉介文字。allow-list SSOT (`self-developed.list`) 已同步。
 - 1.3.1 — 2026-11-27：新增 `evolv-router`（進化家族 parent／單一入口；把進化閉環規則 S0-S6、E0-E3、A19/A20、holdout、人審、rollback、單一假設、停止條件設計入 router；child 指向 `evolv-skill`，規則來源 hook `darwin-skill`，閉環治理 hook `chain-skill`）。同步 Index／Routing／Need-based predicate／hook 表／Function Set／Cross-family；僅更新 skill-family 索引路由，未改 allow-list SSOT（需另行確認）。
 - 1.3.0 — 2026-11-27：新增 `skill-gvnor`（技能治理家族 parent／單一入口，audit／inspect／revised／CRUD 四能力 goal→hook＋統一七欄位 evidence bundle；比較 `writing-plans`／`writing-skills`／`using-superpowers` 後建立，只路由不重複 child 規則）。同步 Index／Routing／Need-based predicate／Cross-family／allow-list SSOT；`skill-crud` R/U 改 hook `skill-gvnor` 消除全文 drift。別名指向未改，僅文件化。
 - 1.2.0 — 2026-11-26：新增 `dev-skill`（技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步的 D0–D6 流程；固化上輪 `skill-family llm-router` + `chain-skill quantum-llm, em-llm` 已完成流程）。同步 Index／allow-list SSOT；本機 develop 不 hook `audit-skill` 裁決一致。

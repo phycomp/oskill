@@ -1,11 +1,11 @@
 ---
-name: envprof-evolv-meta-skill
-role: Meta-skill m=(ψ,σ,α,π,ε) — envprof-evolv 進化政策
+name: envprof-evolve-meta-skill
+role: Meta-skill m=(ψ,σ,α,π,ε) — envprof-evolve 進化政策
 framework: MetaSkill-Evolve §3.2（arXiv:2607.05297）；移植自 vid-evolv/meta-skill/
 status: bootstrap（branch state 初始化），未實跑進化，無增益實測
 ---
 
-# Meta-Skill m = (ψ, σ, α, π, ε) — envprof-evolv 進化政策
+# Meta-Skill m = (ψ, σ, α, π, ε) — envprof-evolve 進化政策
 
 > 來源：arXiv:2607.05297 §3.2（MetaSkill-Evolve），移植自 `vid-evolv/meta-skill/`。
 > 本目錄為**規格沉澱 + bootstrap**，五檔各自是 Markdown agent 程式（格式與 task skill 相同），由同五代理管線消費。
@@ -13,9 +13,9 @@ status: bootstrap（branch state 初始化），未實跑進化，無增益實�
 
 ## 與 vid-evolv 的差異（領域移植）
 
-| 項目 | vid-evolv（影片域） | envprof-evolv（SOP 治理域） |
+| 項目 | vid-evolv（影片域） | envprof-evolve（SOP 治理域） |
 |---|---|---|
-| task skill s | 短片產製 SOP | `envprof-evolv/SKILL.md`（G0–G7 + Q1–Q42） |
+| task skill s | 短片產製 SOP | `envprof-evolve/SKILL.md`（G0–G7 + Q1–Q42） |
 | 失敗案例 f | 低分影片 | 低治理合規分的 session 沉澱／治理案例 |
 | φ 標籤 | SYNC_DRIFT 等影片瑕疵 | `psi.md` 的 8 個治理缺口標籤 |
 | U rubric | 影片品質 100 分 | **治理合規 100 分**（見下） |
@@ -67,7 +67,7 @@ v* = argmax[η₁ U_v + η₂ P̂_v + η₃ N_v]，N_v = 1/(1+times_selected_v)�
 
 ## Guardrails（不可動）
 
-1. 不改 `envprof-evolv` 四項不可動（繁中硬規則／憑證政策／push 前人工確認／audit gate）。
+1. 不改 `envprof-evolve` 四項不可動（繁中硬規則／憑證政策／push 前人工確認／audit gate）。
 2. 不改 Q1–Q42、不新增 router；parent 仍為 `skill-family`（單向 hook）。
 3. session 推導變更只出 proposal；人工核准前不碰 `SKILL.md`。
 4. 不虛構分數與 gain：無 E2 盲評即標「未驗證」，不可用推演補分。

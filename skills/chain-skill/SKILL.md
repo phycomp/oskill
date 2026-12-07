@@ -63,6 +63,7 @@ Example inventory (self-developed skills):
 | `rev-skill` | review/audit a skill, check rule logic | security alias → `audit-skill`; rename; top-to-bottom Logic Consistency Check | `audit-skill` (security gate) |
 | `publish-to-github` | publish to GitHub | git init, create repo, push, release | `audit-skill` (before publish) |
 | `quant-algo-auto` | quant trading/channel ops | strategy, backtest, risk, content | none |
+| `quantdinger-atlascloud` | QuantDinger + AtlasCloud 量化部署/接入 | deploy, LLM backend config, smoke test, paper-live | `quant-risk-bt` (strategy/risk boundary) |
 | `viz-dboard` | visualize skill hierarchies | inventory, build hierarchy, render SVG | `chain-skill` (optional, post-refactor) |
 | `social-router` | social content loop | produce → publish → feedback orchestration | platform skills (by goal) |
 
