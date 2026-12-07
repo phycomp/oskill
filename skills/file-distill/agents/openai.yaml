@@ -1,4 +1,4 @@
 interface:
   display_name: "File Distillation"
-  short_description: "Distill Obsidian notes into the right CareerOS folder."
-  default_prompt: "Use $file-distill to distill this markdown document into my CareerOS knowledge base."
+  short_description: "Distill a local document into a reusable Markdown note saved at ~/."
+  default_prompt: "Use $file-distill to distill this markdown document into a reusable note and save it to ~/ by default."

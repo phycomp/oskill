@@ -1,7 +1,7 @@
 # 自行開發技能清單（可攜）
 
 > 本檔由本 repo 的**可攜掛載清單** `self-developed.list` 與各技能 `SKILL.md` frontmatter 產生。
-> 「哪些技能算自行開發」的治理判定以 `~/.config/skill-timer/self-developed.list` 為準（由 `skill-timer` 擁有），本清單是它的**超集**，確保每個受治理技能在其它 host 都能被掛載。
+> 清單母本是 `~/.config/skill-timer/self-developed.list`（由 `skill-timer` 擁有）；本 repo 同名同序，是同**一份**名單的跨主機鏡像。
 > 治理規則（存放、掛載、變更、push gate）見 [SSOT.md](./SSOT.md)。
 > 其它 host clone 本 repo 後，執行 `bash bootstrap.sh` 即可掛載所有技能。
 
@@ -78,4 +78,4 @@ cd ~/oskill && bash bootstrap.sh
 
 ---
 
-*治理判定以 `~/.config/skill-timer/self-developed.list` 為準；本 repo 清單為可攜掛載超集；技能本體在 `skills/<name>/SKILL.md`。*
+*母本：`~/.config/skill-timer/self-developed.list`；本 repo 為同名同序鏡像；技能本體在 `skills/<name>/SKILL.md`。*

@@ -6,7 +6,7 @@ description: >
   要一次建立一組相關技能（parent + child）並完成治理同步、或要把「建立技能＋建鏈＋索引同步」封裝成標準流程。
   本身不重述 skill-family／chain-skill／impl-skill 的領域規則，只做步驟編排與 hook。
   All replies/output documents use 繁體中文（正體中文）.
-version: "1.0.0"
+version: "1.0.1"
 ---
 
 # Dev-Skill — 技能開發編排 SOP
@@ -73,11 +73,13 @@ version: "1.0.0"
 - 更新 `chain-skill` 的技能表與 parent-child chains、Notes、Logic check／inventory。
 
 ### D4 — allow-list 與交叉索引同步
-逐項同步，避免單點遺漏：
+逐項同步，避免單點遺漏（角色分工見 `~/oskill/SSOT.md` §2）：
 
 | 目標 | 動作 |
 |---|---|
-| `~/.config/skill-timer/self-developed.list` | 註冊所有新技能（SSOT，先改這裡） |
+| `~/.config/skill-timer/self-developed.list` | 註冊所有新技能（治理判定 SSOT，先改這裡） |
+| `~/oskill/self-developed.list` | 與母本同名同序（單一清單的鏡像） |
+| `~/oskill/SKILLS.md` | 重跑 `skills/../scripts/gen_skills_table.py` 或等價程序，列數＝掛載筆數 |
 | `skill-family/SKILL.md` §0 index／§1 Routing／Cross-family／Version | 加新技能列與 hook 關係 |
 | `chain-skill/SKILL.md` 技能表／chains／inventory | 加 parent-child 鏈 |
 | 相關家族 router（如 `quantum-router`） | 加 child 列、跨家族鏈、frontmatter version |
@@ -129,4 +131,5 @@ Hook 必須有對應 goal；無對應 goal 的 hook 是違規（徒增成本、�
 
 ## 7. Version Log
 
+- **v1.0.1（2026-12-07）**：D4 同步清單補上鏡像清單（`~/oskill/self-developed.list`，與母本同名同序）與 `SKILLS.md` 重生成步驟；治理規則集中到 `~/oskill/SSOT.md`。
 - **v1.0.0（2026-11-26）**：初版。固化 2026-11-26「`skill-family llm-router` + `chain-skill quantum-llm, em-llm`」流程為 D0–D6 編排 SOP；確立與 `impl-skill`／`chain-skill`／`skill-family`／`skill-crud` 的邊界；寫入「本機 develop 不 hook `audit-skill`」治理裁決。

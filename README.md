@@ -89,12 +89,13 @@ runtime reads them; both layouts work, the folder content is the same.
 
 ## 可攜技能清單（其它 host 載入）
 
-本 repo 是 39 個自行開發技能的可攜來源。`self-developed.list` 是 allow-list 唯一 SSOT（純技能名稱，無路徑/版本/憑證值）；`SKILLS.md` 是含用途的清单索引；`bootstrap.sh` 在其它 host 建立 symlink。
+本 repo 是可攜掛載來源，目前掛載清單 56 項（`self-developed.list`，純技能名稱，無路徑／版本／憑證值）。**「哪些技能算自行開發」與「要掛哪些」是同一份名單**：母本在 `~/.config/skill-timer/self-developed.list`，本 repo 的同名檔案是同序鏡像；完整規則見 [SSOT.md](./SSOT.md)。`SKILLS.md` 是含用途的清單索引（列數＝掛載筆數）；`bootstrap.sh` 在其它 host 建立 symlink。
 
 ```bash
 git clone git@github.com:phycomp/oskill.git ~/oskill
-cd ~/oskill && bash bootstrap.sh          # 掛載 38 技能
+cd ~/oskill && bash bootstrap.sh          # 掛載全部清單項目
 bash bootstrap.sh --check                  # 唯讀驗證，不寫入
+bash scripts/check-governance.sh           # 清單／索引／symlink／憑證一次驗
 ```
 
 技能本體在 `skills/<name>/SKILL.md`；既有 17 技能為 SSOT 保留，21 技能由 runtime 封裝補入（2026-12-04）。
