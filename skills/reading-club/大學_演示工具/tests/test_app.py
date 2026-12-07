@@ -26,7 +26,7 @@ class DaXueAppTest(unittest.TestCase):
 
     def test_a01_source_has_nine_docs(self):
         self.assertEqual([], self.errors)
-        self.assertEqual(13, len(self.docs))
+        self.assertEqual(15, len(self.docs))
 
     def test_a02_app_loads_without_exception(self):
         at = AppTest.from_file(str(APP), default_timeout=30).run()
@@ -35,7 +35,7 @@ class DaXueAppTest(unittest.TestCase):
     def test_a03_sidebar_radio_has_nine_options(self):
         at = AppTest.from_file(str(APP), default_timeout=30).run()
         self.assertEqual(1, len(at.sidebar.radio))
-        self.assertEqual(13, len(at.sidebar.radio[0].options))
+        self.assertEqual(15, len(at.sidebar.radio[0].options))
 
     def test_a04_radio_starts_at_overview(self):
         at = AppTest.from_file(str(APP), default_timeout=30).run()
