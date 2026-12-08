@@ -86,6 +86,7 @@ cd ~/oskill && bash bootstrap.sh
 | 65 | `opencode-keybinds` | (none) | Use when editing, reviewing or debugging OpenCode TUI keyboard shortcuts in cli.json: a key combo does nothing |
 | 66 | `chn-ime` | 1.3.0 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
 | 67 | `chrome-install` | (none) | Use when installing, reinstalling, repairing or verifying Google Chrome on Linux, especially as a Flatpak: `fl |
+| 69 | `nvim-rc` | 1.0.0 | 在 Linux 維護 Neovim 設定（~/.config/nvim/init.vim）啟動健康： 棄用 API 警告（vim.tbl_flatten）、python3 provider 遺失（E319）、 py3fi |
 
 ---
 
