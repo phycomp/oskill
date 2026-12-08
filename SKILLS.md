@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（57）
+## 清單（58）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -76,6 +76,7 @@ cd ~/oskill && bash bootstrap.sh
 | 55 | `deploy-rakazo` | (none) | Use when deploying Rakazo (persistent AI teammates platform) on Railway with the one-click template, or when t |
 | 56 | `inspect-skill` | (none) | Deprecated alias for chain-skill. Use only when the user explicitly says "inspect-skill" (backward compatibili |
 | 57 | `boot-strap` | 1.0.0 | Use when 要在主機上掛載技能集合 repo(如 phycomp/oskill)或排查技能沒出現:clone／更新 repo、執行 bootstrap.sh 建立 symlink、用 --check 與 check |
+| 58 | `pacman-upgrade` | (none) | Use when an Arch Linux `pacman -Syu` upgrade cannot be prepared or completed on this machine: dependency break |
 
 ---
 
