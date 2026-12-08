@@ -2,6 +2,14 @@
 
 task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [references/log-index.md](references/log-index.md)，條目本體見 [logs/](logs/)。
 
+- **沉澱 chn-ime（原名 chn-input）：fcitx5 + 自定義 Rime 中文輸入法安裝與除錯 SOP** (`feature + docs`)
+  Rime addon 長期「靜默不載入」：`fcitx5-remote -s rime` 仍回 0、log 無 rime 字樣；根因是 `~/.config/fcitx5/profile` 群組不成立（Items 未含 rime／DefaultIM 未指向 rime）＋在 fcitx5 執行中改 profile 被退出存檔覆寫，fcitx5 遂重建為只剩 `keyboard-us`。改為「先 `pkill -x fcitx5` → 寫完整 profile → 再啟動」後 log 出現 253 行 rime 記錄並完成部署。沉澱成 `chn-ime` v1.0.0（原名 `chn-input`，同日更名、無 alias）（三層架構／T1–T11 對照表／唯讀 `verify-ime.sh`）；governance failures=0、audit 72/100 CAUTION（6 findings 全為文件化指令或誤報）、drift 4/4 OK。→ [完整日誌](logs/2026-12-09-chn-ime.md)
+
+- **chn-ime v1.2.0：匯入 gcin `.cin` 碼表（象鯨聲）＋ T14 翻頁鍵衝突** (`feature + docs`)
+  新增 `scripts/cin2rime.py`（`.cin` → Rime dict＋schema，自動推導 `max_code_length`／`alphabet`，不改使用者 `default.custom.yaml`）與 `references/cin-format.md`。端到端實測 `j`→丁、`,hh`→「、`z,`→，、`hhjj`→「」《》…、`z.s`→眩。關鍵坑 T14：Rime 預設把 `.`／`,` 綁成 Page_Down／Page_Up，碼表以之為碼時打 `z.` 會變成翻頁；轉換器改為依 alphabet 自動移除衝突的 `key_binder`。另修正兩條長年誤解：「`fcitx5-remote -r` 不會重編 schema，必須重啟 fcitx5」、「`fcitx5-remote -s` 只切 fcitx5 IM，不能選 Rime 方案（`schema_list` 第一項＝預設，切換用 Ctrl+`／F4）」。verify-ime.sh 新增第 7 段衝突偵測，第 6 段改為逐方案驗證 `table.bin`。audit 67/100 CAUTION、drift 6/6 OK。→ [完整日誌](logs/2026-12-09-chn-ime.md)
+- **chn-ime v1.1.0：改名 + 停用 gcin + 端到端驗證（`'中'`）** (`fix + docs`)
+  本機是 startx + `~/.xinitrc` 體系，`~/.xprofile` 不被讀取；改寫 `~/.xinitrc` env 並註解 `gcin &`，於 `~/.icewm/startup` 啟動 fcitx5（另有 D-Bus activation 備援）。GTK3 Entry 實打 `zh` → 空白 → Enter 得 `'中'`；新增 T12（`max_code_length` 超過即放行成英文）與 T13（`fcitx5-remote` 回 1 = 英文模式）。→ [完整日誌](logs/2026-12-09-chn-ime.md)
+
 ## 2026-12-08
 
 - **沉澱 touch-pad：觸控板 tap-to-click／natural scroll 設定流程** (`feature + docs`)

@@ -5,6 +5,7 @@
 
 | 日期 | 標題 | 類型 | 檔案 |
 |------|------|------|------|
+| 2026-12-09 | 沉澱 chn-ime（原名 chn-input）：fcitx5 + 自定義 Rime 中文輸入法安裝與除錯 SOP | feature + docs | [logs/2026-12-09-chn-ime.md](../logs/2026-12-09-chn-ime.md) |
 | 2026-12-08 | 沉澱 touch-pad：觸控板 tap-to-click／natural scroll 設定流程 | feature + docs | [logs/2026-12-08-touch-pad.md](../logs/2026-12-08-touch-pad.md) |
 | 2026-12-07 | 沉澱 rmbkgrnd-windows：把 Windows 11 背景自啟清理寫成可還原技能 | feature + docs + chore | [logs/2026-12-07-rmbkgrnd-windows.md](../logs/2026-12-07-rmbkgrnd-windows.md) |
 | 2026-11-30 | 技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias） | refactor + docs | [logs/2026-11-30-thesis-evolve-rename.md](../logs/2026-11-30-thesis-evolve-rename.md) |
