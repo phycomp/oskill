@@ -2,6 +2,11 @@
 
 task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [references/log-index.md](references/log-index.md)，條目本體見 [logs/](logs/)。
 
+## 2026-12-08
+
+- **沉澱 touch-pad：觸控板 tap-to-click／natural scroll 設定流程** (`feature + docs`)
+  新建 `touch-pad` v1.0.0：X11 + libinput 的基準診斷（session 型別／驅動／裝置）→ `xinput` 立即套用（Tapping、Natural Scrolling、Click Method）→ `/etc/X11/xorg.conf.d/30-touchpad.conf` 持久化 → 讀回驗證 → 疑難排解表（Wayland、synaptics、重開機失效、拖曳、Fn 鎖定、誤觸）。依 `dev-skill` D4 同步母本清單／可攜鏡像／`SKILLS.md`，`bootstrap.sh` 掛載三個安裝目錄；`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-touch-pad.md)
+
 ## 2026-12-07
 
 - **沉澱 rmbkgrnd-windows：把 Windows 11 背景自啟清理寫成可還原技能** (`feature + docs + chore`)

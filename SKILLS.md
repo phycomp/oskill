@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（59）
+## 清單（60）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -78,6 +78,7 @@ cd ~/oskill && bash bootstrap.sh
 | 57 | `boot-strap` | 1.0.0 | Use when 要在主機上掛載技能集合 repo(如 phycomp/oskill)或排查技能沒出現:clone／更新 repo、執行 bootstrap.sh 建立 symlink、用 --check 與 check |
 | 58 | `pacman-upgrade` | (none) | Use when an Arch Linux `pacman -Syu` upgrade cannot be prepared or completed on this machine: dependency break |
 | 59 | `bkup-archive` | (none) | Use when 要備份或還原家目錄到 Google Drive、安裝或調整每月備份排程、排查備份失敗（gws 認證或 keyring 錯誤、403 accessNotConfigured、雲端配額不足、postgres |
+| 60 | `touch-pad` | 1.0.0 | Use when configuring or troubleshooting a laptop touchpad on Linux: enabling tap-to-click (輕觸點擊), natural scro |
 
 ---
 
