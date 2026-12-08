@@ -1,6 +1,6 @@
 ---
 name: chn-ime
-version: 1.2.0
+version: 1.2.1
 description: >
   在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）：
   套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及
@@ -296,6 +296,7 @@ PY
 - **log 完全沒有 `rime` 字樣** → profile 沒列 rime，或寫入時 fcitx5 還在跑被覆寫 → §4 重寫。
 - **`profile` 每次啟動都被改回只剩 `keyboard-us`** → 結構不完整（缺 `GroupOrder`／`DefaultIM` 指錯），或 rime addon 載入失敗被剔除 → 先看 log 有無 `Loaded addon rime`。
 - **Rime 有載入但選單沒有方案** → 部署失敗 → `rm -f ~/.local/share/fcitx5/rime/build/default.yaml` 後**重啟 fcitx5**（`fcitx5-remote -r` 不會重編，見 T6），或按 Ctrl+` →「重新部署」。
+- **verify 全綠、`state=2`，但按鍵原樣透傳、無候選窗** → Rime session 楔住 → 重啟 fcitx5（見 T15）。
 
 ## 7. 日常使用
 

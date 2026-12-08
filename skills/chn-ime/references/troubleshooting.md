@@ -193,6 +193,25 @@ key_binder:
 
 改完要**重啟 fcitx5**（`fcitx5-remote -r` 不會重編 schema），見 T6。
 
+### T15 `state=2`、IM=rime，但按鍵原樣透傳、無候選窗
+
+**判因**：長期執行的 fcitx5 其 Rime session 楔住（engine 沉默失效）。特徵是**所有可觀測檢查點都正常**：`verify-ime.sh` 全綠、`fcitx5-remote` 回 `2`、`fcitx5-remote -n` 回 `rime`、log 無 `[error]`；但實際打字時按鍵直接透傳成英文字母、連 preedit 都沒有。`-c`/`-o` 切換救不回來，重新部署也無效。
+
+**實例**：04:15 啟動的 fcitx5 instance 在同日稍晚開始對所有前端（GTK dbus、XIM）透傳；新開的 GTK 視窗實測 `j`、`zh` 都原樣輸出。`pkill -x fcitx5` 重啟後立刻恢復（`j`→丁、`zh`→皿、`z.`→。．）。
+
+**修法**：重啟 fcitx5（要用桌面 session bus，不要用非桌面 shell 的 bus）：
+
+```bash
+BUS=$(tr '\0' '\n' < /proc/$(pgrep -x icewm | head -1)/environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+pkill -x fcitx5; sleep 2
+DBUS_SESSION_BUS_ADDRESS="$BUS" fcitx5 -d > ~/temp/fcitx5.log 2>&1 &
+sleep 10; fcitx5-remote -s rime; fcitx5-remote -o
+```
+
+已開啟的 app 若重啟後仍無候選窗，重開該 app 即可。不需要為了本條登出登入。
+
+> 注意：`verify-ime.sh` **無法**偵測本條（它只能驗證設定與行程狀態，楔住的 session 設定全都正確）。判別法就是「verify 全綠＋state=2＋實打透傳」三者同時成立。
+
 ## 2. log 怎麼看
 
 ```bash
