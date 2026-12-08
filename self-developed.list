@@ -65,4 +65,5 @@ assign-box
 opencode-keybinds
 chn-ime
 chrome-install
+flatpak-install
 nvim-rc

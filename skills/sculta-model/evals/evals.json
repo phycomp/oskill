@@ -1,0 +1,45 @@
+{
+  "skill_name": "sculta-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 Sculta（本機3D建模引擎）幫我做一個兩齒輪傳動組：齒輪模數 2.0，前齒輪 12 齒 8mm 高 bore 3，後齒輪 24 齒，啣 5 bore，中間有渦輪孔。建好後驗證水密、渲染、匯出 glb。",
+      "expected_output": "Should set units(\"mm\"). Should use gear primitive + def ring macro for the 6-bolt wheel bore. Should batch cut via _hole local and rot/move for center distance. Should run sculta eval --strict --scene and require WT=ok NM=0 B=0. Should export with --scene for both parts. Should clean _hole via local scoping.",
+      "assertions": [
+        "Sets units(\"mm\")",
+        "Uses gear(z1, module=m, h=h, bore=3, z0=0) for pinion",
+        "Uses gear(z2, module=m, h=h, bore=4, z0=0) for wheel with bore cut",
+        "Uses def ring(n, r, z=0) macro for bolt circle",
+        "Runs eval with --strict and expects WT=ok NM=0 B=0",
+        "Uses --scene for multi-part export",
+        "Keeps _hole as local (underscore prefix)"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "用 Sculta 做一個帶 5 個孔的 brushed steel 法蘭，然後產出 glb 與 SVG 截面圖。",
+      "expected_output": "Should use box + cut(cyl) with at=[...] batch for 4 corner bores + through bore. Should call section(flange, 0.0). Should run strict eval and require watertight pass. Should export glb + draw svg.",
+      "assertions": [
+        "Uses box + cut with batch at=[...] for bores",
+        "Calls section(flange, 0.0)",
+        "Requires WT=ok NM=0 B=0 before export",
+        "Exports .glb and .svg via --draw/--out"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我要用 Sculta 做一個 3D 列印用的拋光外殼（開頂），驗證後匯出 STL。",
+      "expected_output": "Should set units(\"mm\"). Should bevel before shell. Should use shell(t, open_top=true) for hollow. Should decide print vs render-only. Should export STL.",
+      "assertions": [
+        "Sets units(\"mm\")",
+        "Applies bevel before shell",
+        "Uses shell(t, open_top=true)",
+        "Exports .stl for printing",
+        "Checks WT=ok before print export"
+      ],
+      "files": []
+    }
+  ]
+}

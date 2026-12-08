@@ -73,3 +73,25 @@
 - **後來**：同組後續 MGM（arXiv:2608.07645）有 project page 與官方 GitHub、也有理論結果；相較之下本文沒有 code、沒有理論。這是環境證據，不是任何人明說的批評。
 - **可以類比到**：判斷「昂貴機制是否只對弱模型有用」；辨識 toy 驗證與 benchmark 結果的差別。
 - **出处**：https://github.com/loversky02/metaskill-evolve ；https://arxiv.org/abs/2608.07645 · 可信度：一手（讀到原始 README 與 arXiv）；結論本身為單一二手假說
+
+## 本機實作案例（2026-11-27 · 本機自建，非論文内容）
+
+> 以下不是論文或第三方的說法，是本機把框架套在兩個真實 skill 上的執行紀錄；來源是可回查的工作日誌。
+
+## C09 · 2026 · 真實 skill 迭代：qbit-gate 從 0/6 到 6/6
+
+- **处境**：`qbit-gate/SKILL.md` 的 Streamlit rules 段仍指向退役的 `bloch-evolution-viz/app.py`，同檔又稱「single app」；其 Logic check 還宣稱 "no stale rule remains"。這是 s 層的規則殘留，不是 m 層缺陷。
+- **框架做了什麼**：fresh-context 代理只看未修正的 SKILL.md 作答 8 題 RED 基線，全部踩到退役路徑；最小修正兩行後以 6 題分層 validation 重測（3 題路徑題＋3 題 Logic check 題）。
+- **框架怎麼解釋**：診斷取最差單例（`d1`，同分按 case_id），指向 s；ΔU>0 才保留。U 的定義固定為案例通過率，代理判斷只出診斷標籤。
+- **後來**：parent U=0.000 → child U=1.000（ΔU=+1.000），保留；validation 饱和且 REFACTOR 換問法無新漏洞 → 停止。限制：單一代理、6 題、無 multi-seed，不可宣稱通用最優。
+- **可以類比到**：文件引用的路徑失效但「自檢」聲稱乾淨時，先修引用、再把「路徑有效性」納入自檢範圍。
+- **出处**：`docs/worklogs/2026-11-27-qbit-gate-real-iteration.md` · 可信度：一手（本機執行紀錄）
+
+## C10 · 2026 · 半自動兩輪：rev-skill +0.750 後零增量即停
+
+- **处境**：`rev-skill/SKILL.md` 的 step 9 仍要求「兩個 demo」，而同檔 step 10 自己把這種過時條目定義為邏輯錯誤——族跡規則壓過了抽象規則。
+- **框架做了什麼**：依 `semi-auto-loop.md` 六步跑兩輪；停止條件 S1–S3 在執行前寫死。R1 診斷批次 2 題（U=0/2）→ 修 `:91` 與 `:150` → 新 validation-r1 4 題驗收。R2 不重跑診斷，改用全新不相交批次驗收。
+- **框架怎麼解釋**：診斷與驗收批次不相交；每輪 fresh-context；ΔU≤0 節點仍持久化供 σ 重用（R2 為 ΔU=0，保留但無增益）。
+- **後來**：R1 parent 0.250 → child 1.000（ΔU=+0.750）保留；R2 在新批次上 4/4、ΔU=0 → S2 觸發停止。限制：同一 skill、同一代理族群、小樣本、無誤差棒。
+- **可以類比到**：改了技能後用「全新的驗收題」再測一輪；沒有新證據就停，不在滿分案例上打轉。
+- **出处**：`docs/worklogs/2026-11-27-rev-skill-semi-auto.md`、`docs/worklogs/semi-auto-loop.md` · 可信度：一手（本機執行紀錄）

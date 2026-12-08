@@ -1,6 +1,6 @@
 ---
 name: 蒸餾成果展示平台
-description: 統一展示所有蒸餾成果（Streamlit 網站／靜態 HTML／Markdown 索引），含技能盤點與主題儀表板，是本地/Cloud/Pages 部署的展示平台，並確保科研寫作成果在演示工具上以正確數學符號呈現。Use when the user asks about 蒸餾成果展示、科研寫作、科研成果展示、數學符號呈現、skill inventory viz、技能盤點圖表、Streamlit 展示、SVG、JSX/TSX 視覺化呈現、視覺化 "SVG, JSX/TSX"、quantum website 展示平台、更新演示工具、開發演示工具、演示工具、開發 demo、展示工具、展示成果＋目錄資料夾（如 ~/進化技能）。 （註：「演示graphify」先 hook graphify 產圖，成果展示再依目標決定是否用本平台；見 Related）
+description: 統一展示所有蒸餾成果（Streamlit 網站／靜態 HTML／Markdown 索引），含技能盤點與主題儀表板，是本地/Cloud/Pages 部署的展示平台，並確保科研寫作成果在演示工具上以正確數學符號呈現。Use when the user asks about 蒸餾成果展示、科研寫作、科研成果展示、數學符號呈現、skill inventory viz、技能盤點圖表、Streamlit 展示、SVG、JSX/TSX 視覺化呈現、視覺化 "SVG, JSX/TSX"、quantum website 展示平台、更新演示工具、開發演示工具、演示工具、開發 demo、展示工具、展示成果＋目錄資料夾（如 ~/進化技能）、3D 模型演示、模型商城、sculta-model 演示。 （註：「演示graphify」先 hook graphify 產圖，成果展示再依目標決定是否用本平台；見 Related）
 ---
 
 # Skill: toolkit-viz
@@ -133,6 +133,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 - 「SVG、JSX/TSX 視覺化呈現」/「視覺化 "SVG, JSX/TSX"」— 觸發時將沉澱成果以 **Streamlit** 呈現（hook toolkit-viz）；開發演示工具，**列出指令、驗證後並於本機上執行**交付：盤點沉澱目錄實際檔案，依 SSOT A–D 建立/更新展示 app，`py_compile`/禁用模式檢查/health check 通過後啟動服務並交付；若更新既有長駐服務，重啟後重新驗證。SVG 優先作靜態可攜成果；JSX/TSX 以靜態/安全子集直接在 Streamlit 渲染預覽，不呈現原始碼、不執行不受信任程式碼。
 - 「演示graphify」「演示 graphify 圖譜」— **先 hook `graphify`** 做 codebase/knowledge graph 的 query/path/explain 或產圖；僅當使用者明確要把成果做成 Streamlit 展示時才接本平台（見 Related 雙向鏈）
 - 「更新演示工具」— 直接依 SSOT 更新 Streamlit 展示 app，免 §E 提案等待
+- 「模型商城」「3D 模型演示」「sculta-model 演示」— hook toolkit-viz；Sculta 模型的展示一律依 SSOT.F（`sculta-model` 只負責建模，演示規則不重複）。
 
 ## Streamlit 規則（SSOT）
 
@@ -170,12 +171,24 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 2. **停止並等待明確裁決**：提案訊息結尾逐字宣告：「尚未寫入任何檔案、未 hook @toolkit-viz，等待你的明確裁決。」不得同回合寫檔。
 3. **明確裁決同意後才實作**：使用者在看過提案後的新訊息中，明確針對本次提案給出肯定（同意/可以/照辦/開始寫/就照這個）才可寫入。沉默、先前授權、「你判斷就好」、「先不 hook」等均不算同意。
 
+### F. 3D 模型演示（Sculta 模型商城）
+
+> 3D 模型（Sculta／模型商城）的演示規則單一來源。`sculta-model` 需要演示時 hook 本平台；本節由該技能引用，不反向抄寫。
+
+1. **2D 一律 matplotlib**；**3D 物件一律 pyvista + panel**（無 matplotlib-3D 例外）。
+2. 3D 鏈路：`os.environ.setdefault("PYVISTA_OFF_SCREEN", "True")`（必須在 import pyvista 之前）→ `pn.extension("vtk")` → `pv.Plotter(off_screen=True)` → `pn.pane.VTK(plotter.ren_win)` → standalone HTML（`pn.io.save.save(pane, buf, embed=True, resources="cdn")`）→ `st.iframe(html, height=...)`；失敗時 `st.error` 明示並降級，不編造內容。
+3. **sidebar 以 `st.radio` 選擇單一物件**；單一物件的展示以 `st.tabs` 分頁：3D 互動／2D 投影／Studio Render／Sculta-Pipe 腳本。
+4. 資產路徑以 `BASE = Path(__file__).resolve().parents[2]`（`src/views/__init__.py` → app 根目錄）解析，不依賴 cwd。
+5. 驗證：`py_compile` → `AppTest`（0 例外、分頁數正確）→ `/_stcore/health` 回 `ok`，驗證後直接啟動交付。
+6. 位置慣例：`~/模型商城/`（`app.py` + `src/data.py` + `src/views/__init__.py`）；GLB 載入若 `trimesh.load` 回傳 `Scene`，取 `next(iter(mesh.geometry.values()))`。
+
 ## Related（上下級雙向鏈）
 - **上級**：`viz-router`（viz 家族 parent，goal→hook；本平台為其「開發演示工具／展示平台」目標的承接者之一）。
 - **下游互指**：`mindmap-viz`（其產 mindmap SVG + validate；本平台以 `st.iframe` 嵌入呈現）。兩階段鏈 `mindmap-viz` → `toolkit-viz` 由 `viz-router` 路由；mindmap-viz 不負責 Streamlit。
 - **同級／方法**：`topic-viz`（方法論 A–G 與 Streamlit 慣例；本平台為其格式 F 的平台層實例，雙向互引）。
 - **雙向指標**：`graphify`（codebase knowledge graph：query/path/explain/產圖）。「演示graphify」先 hook graphify；其成果若要做成 Streamlit 展示再接本平台。graphify 的 Related 段亦回指本平台。
 - **部署 SSOT**：`quantum-website`（推送／部署 D1–D7；本檔 D 節只留指標，qw 回指本檔 SSOT.A.4）。
+- **下游互指**：`sculta-model`（Sculta 3D 建模；需要演示時 hook 本平台，規則見 SSOT.F）。sculta-model 的 Related 段亦回指本平台。
 
 ## 鐵律
 1. 本檔「Streamlit 規則（SSOT）」為規則真相來源；其他技能只引用不複製。
@@ -206,3 +219,5 @@ Logic check: 2026-11-30 (rev-skill / 展示成果目錄觸發) — 依使用者�
 Logic check: 2026-11-30 (rev-skill / 科研寫作觸發與數學符號呈現) — 依使用者明確指令更新 toolkit-viz：觸發加「科研寫作」，演示工具須正確呈現數學符號。frontmatter description 與 §觸發條件新增科研寫作／科研成果展示／數學符號呈現；SSOT.C 標題改為「版面慣例與數學符號呈現」，並加入 `$...$`／`$$...$$`、禁用 `\(...\)`／`\[...\]`、`st.markdown` + KaTeX、不注入外部 CDN、渲染失敗降級規則。SSOT A/B/D/E 規則本體未改。Gate 0 explicit consent（使用者本輪明確要求）；Gate 1 pre 報告 `toolkit-viz-sciwrite-pre-opencode-20261130-173703.md` + `toolkit-viz-sciwrite-pre-oskill-20261130-173731.md` 與兩份 manifest（69/100 HIGH 185 findings：6 HIGH PE3 全在 `data/skill_inventory_viz_data.json` 快照、176 MEDIUM AS3 同在 data/，白名單排除；verdict CAUTION）；Gate 2 RED `tests/test_sciwriting_math_render.py` 兩副本皆失敗於 description 缺科研寫作（exit=1）；Gate 3 GREEN 最小 SKILL.md 修正並同步 oskill 副本；Gate 4 清快取；Gate 5 re-audit + drift 白名單外不變。
 
 Logic check: 2026-12-03 (chain-fix / route-disambiguation) — Related 段新增下游互指 `mindmap-viz`（產 mindmap SVG + validate；本平台以 `st.iframe` 嵌入呈現；兩階段鏈由 `viz-router` 路由）。SSOT A–E 規則本體未改；frontmatter/description 未改。Gate 0 explicit consent；Gate 1 pre manifest `toolkit-viz-routefix-pre-{opencode,oskill}.sha256`（185 findings 既有 data/ 快照白名單，verdict CAUTION）；Gate 2 RED；Gate 3 GREEN；Gate 5 drift 僅 SKILL.md。
+
+Logic check: 2026-12-08 (chain-fix / 3D 模型演示規則整合) — 依使用者明確指令「演示規則全數整合至 toolkit-viz；sculta-model 演示需 hook toolkit-viz」，新增 SSOT.F（3D 模型演示：2D matplotlib only／3D pyvista+panel 鏈路／sidebar radio＋4 分頁／BASE 路徑／驗證交付），frontmatter 與 §觸發條件加「模型商城」「3D 模型演示」「sculta-model 演示」，Related 新增下游互指 `sculta-model`；sculta-model 端改為只 hook 本平台並移除重複規則。SSOT.A–E 規則本體未改。

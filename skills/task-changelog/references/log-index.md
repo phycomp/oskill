@@ -5,8 +5,19 @@
 
 | 日期 | 標題 | 類型 | 檔案 |
 |------|------|------|------|
+| 2026-12-08 | 沉澱 flatpak-install：Flatpak／Flathub 安裝與修復 SOP | feature + docs | [logs/2026-12-08-flatpak-install.md](../logs/2026-12-08-flatpak-install.md) |
+| 2026-12-09 | 沉澱 chrome-install：Flatpak 安裝 Google Chrome 的範圍選擇、慢速監控與驗證 | feature + docs | [logs/2026-12-09-chrome-install.md](../logs/2026-12-09-chrome-install.md) |
 | 2026-12-09 | 沉澱 nvim-rc：Neovim 啟動棄用警告、E319 provider、py3file import 與遠端外掛註冊修復 SOP | feature + docs | [logs/2026-12-09-nvim-rc.md](../logs/2026-12-09-nvim-rc.md) |
 | 2026-12-09 | 沉澱 chn-ime（原名 chn-input）：fcitx5 + 自定義 Rime 中文輸入法安裝與除錯 SOP | feature + docs | [logs/2026-12-09-chn-ime.md](../logs/2026-12-09-chn-ime.md) |
+| 2026-12-08 | 沉澱 opencode-keybinds：OpenCode TUI 按鍵綁定編輯與除錯 SOP | feature + docs | [logs/2026-12-08-opencode-keybinds.md](../logs/2026-12-08-opencode-keybinds.md) |
+| 2026-12-08 | 沉澱 pacman-upgrade：Arch pacman 升級受阻診斷與修復 SOP | feature + docs | [logs/2026-12-08-pacman-upgrade.md](../logs/2026-12-08-pacman-upgrade.md) |
+| 2026-12-08 | assign-box v1.1.0：沉澱 box 檔案傳輸（隧道 + curl；base64 必須驗證） | feature + docs | [logs/2026-12-08-box-file-transfer.md](../logs/2026-12-08-box-file-transfer.md) |
+| 2026-12-08 | 沉澱 assign-box：Simular box 任務指派技能 | feature + docs | [logs/2026-12-08-assign-box.md](../logs/2026-12-08-assign-box.md) |
+| 2026-12-08 | 演示規則全數整合至 toolkit-viz（SSOT.F）；sculta-model 改為 hook | refactor + docs | [logs/2026-12-08-sculta-model.md](../logs/2026-12-08-sculta-model.md) |
+| 2026-12-08 | sculta-model v1.1.0：模型商城演示工具規則沉澱（2D matplotlib／3D pyvista+panel／4 分頁） | feature + docs | [logs/2026-12-08-sculta-model.md](../logs/2026-12-08-sculta-model.md) |
+| 2026-12-08 | sculta-model 沉澱：本機3D建模工作流收斂為可重用技能 | feature + docs | [logs/2026-12-08-sculta-model.md](../logs/2026-12-08-sculta-model.md) |
+| 2026-12-08 | 檢視並沉澱 MetaSkill-Evolve 成果（成果文件／案例卡／新技能／日誌） | docs + feature | [logs/2026-12-08-metaskill-evolve-results-review.md](../logs/2026-12-08-metaskill-evolve-results-review.md) |
+| 2026-12-08 | 沉澱 yi-ching：易理整合、網路充實與 Streamlit 演示工具 | feature + docs | [logs/2026-12-08-yi-ching-and-demo.md](../logs/2026-12-08-yi-ching-and-demo.md) |
 | 2026-12-08 | 沉澱 touch-pad：觸控板 tap-to-click／natural scroll 設定流程 | feature + docs | [logs/2026-12-08-touch-pad.md](../logs/2026-12-08-touch-pad.md) |
 | 2026-12-07 | 沉澱 rmbkgrnd-windows：把 Windows 11 背景自啟清理寫成可還原技能 | feature + docs + chore | [logs/2026-12-07-rmbkgrnd-windows.md](../logs/2026-12-07-rmbkgrnd-windows.md) |
 | 2026-11-30 | 技能改名：thesis-writing → thesis-evolve（移除舊名，無 alias） | refactor + docs | [logs/2026-11-30-thesis-evolve-rename.md](../logs/2026-11-30-thesis-evolve-rename.md) |

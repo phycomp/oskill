@@ -2,6 +2,10 @@
 
 task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [references/log-index.md](references/log-index.md)，條目本體見 [logs/](logs/)。
 
+## 2026-12-09
+
+- **沉澱 chrome-install：Flatpak 安裝 Google Chrome 的範圍選擇、慢速監控與驗證** (`feature + docs`)
+  `flatpak install -y flathub com.google.Chrome` 失敗：flathub remote 同時存在 system 與 user，`-y` 不會回答 scope 選擇題。改用 `--user` 明確範圍；下載僅 64 kB/s、41%→46% 花 16 分鐘，一度誤判卡住，改以「進程存活 + log mtime」判斷後完成。以 `flatpak run --version` 與 exports 下 `.desktop` 驗證 158.0.8127.107。沉澱成 `chrome-install` v1.0.0（決策表／scope 安裝／慢速監控／三指令驗證／疑難排解／常見誤判）。→ [完整日誌](logs/2026-12-09-chrome-install.md)
 - **chn-ime v1.2.1：象鯨聲「無法啟動」= Rime session 楔住（T15）** (`fix + docs`)
   使用者回報 `.cin` 無法啟動；系統層（fcitx5/state/schema_list/build/verify）全綠、無 error，但新視窗實打 `j`/`zh` 全數原樣透傳、無候選窗，`-c`/`-o` 無效。根因是 04:15 啟動的 fcitx5 instance 其 Rime session 沉默楔住；以桌面 session bus 重啟 fcitx5 後立刻恢復（`j`→丁、`zh`→皿、`z.`→。．）。新增 troubleshooting T15（含判別法與重啟指令）；verify-ime.sh 無法偵測此態，已明示。→ [完整日誌](logs/2026-12-09-chn-ime.md)
 - **chn-ime v1.3.0：.cin 變動自動同步至 fcitx5（systemd path unit）** (`feature + docs`)
@@ -18,6 +22,27 @@ task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [ref
 
 ## 2026-12-08
 
+- **沉澱 flatpak-install：Flatpak／Flathub 安裝與修復 SOP** (`feature + docs`)
+  新建 `flatpak-install` v1.0.0：多安裝面（system＋user）歧義不變式 → 基準診斷 → 沿用安裝面安裝（`--noninteractive`、背景 log 放 `~/temp`）→ `flatpak run` 實測 → 故障表（多面 flathub、進度卡住、選單缺席、沙箱權限、更新／移除／repair）。`bootstrap.sh` 三目錄掛載、`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-flatpak-install.md)
+
+- **沉澱 opencode-keybinds：OpenCode TUI 按鍵綁定編輯與除錯 SOP** (`feature + docs`)
+  `ctrl+alt+b` 無作用：唯一綁定是 `input.move.left`，`session.page.up` 的預設替代鍵已被整值覆寫；gnome-terminal 無此快捷鍵、`us` layout 無 AltGr；VTE 0.84 不支援 kitty keyboard protocol，`Ctrl+Alt+字母` 以歧義的 `ESC+Ctrl-字母` 送出。改綁 `left,alt+h` 並沉澱成 `opencode-keybinds` 技能（有效設定 → 情境 → `cat -v` 送鍵 → 佈局/WM 排除 → 可靠鍵）。→ [完整日誌](logs/2026-12-08-opencode-keybinds.md)
+- **沉澱 pacman-upgrade：Arch pacman 升級受阻診斷與修復 SOP** (`feature + docs`)
+  `pacman -Syu` 無法升級：已移除的 `lib32-*` 套件以精確版本釘死 64 位元套件、keyring 過舊、`geocode-glib-common` 衝突。修根因（升 keyring → 升 `lib32-systemd` → 移除無主 `lib32-*` → `-Rdd` 舊 common → `-Syu`）後 `pacman -Dk` 無錯、核心升至 7.3.7；沉澱成 `pacman-upgrade` 技能。→ [完整日誌](logs/2026-12-08-pacman-upgrade.md)
+- **assign-box v1.1.0：沉澱 box 檔案傳輸** (`feature + docs`)
+  上傳 GLB 到 box 時發現 egress 封鎖本機 IP、長 base64 轉錄會固定掉字;成功路徑為本機 HTTP 服務 + localhost.run 隧道 + box curl(三檔 md5 兩端一致);已沉澱進 `assign-box`「檔案傳輸」節。→ [完整日誌](logs/2026-12-08-box-file-transfer.md)
+- **演示規則全數整合至 toolkit-viz（SSOT.F）；sculta-model 改為 hook** (`refactor + docs`)
+  toolkit-viz 新增 SSOT.F「3D 模型演示（Sculta 模型商城）」與觸發／Related；sculta-model v1.2.0 移除重複規則只 hook。驗證：toolkit-viz 69/100 HIGH 185 findings 與歷史基線相同（data/ 快照白名單）、sculta-model 0 findings、`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-sculta-model.md)
+- **sculta-model v1.1.0：模型商城演示工具規則沉澱** (`feature + docs`)
+  規則寫回技能：2D → matplotlib only；3D → pyvista + panel（VTK pane → st.iframe）；sidebar `st.radio` 選單一物件、`st.tabs` 四頁（3D／2D／Studio Render／腳本）；資產以 BASE 解析；失敗降級不編造。audit 0 findings、drift 4/4 OK、`check-governance.sh` failures=0；模型商城 AppTest 4 分頁 0 例外、health ok。→ [完整日誌](logs/2026-12-08-sculta-model.md)
+- **沉澱 assign-box：Simular box 任務指派技能** (`feature + docs`)
+  新建 `assign-box` v1.0.0：將 Simular box(雲端 Linux 桌面 + Chrome + shell,透過 MCP `https://mcp.box.simular.ai/mcp` 駕駛)的任務指派流程(連接 / doctor / auth / ls / wake / exec / offload / back / watch)收斂為可重用技能；過程中發現 `@simular-ai/opencode-box@0.1.1` plugin 與 OpenCode 2.x schema 不符而改用 MCP 直接註冊路徑。→ [完整日誌](logs/2026-12-08-assign-box.md)
+- **沉澱 sculta-model：本機3D建模工作流收斂為可重用技能** (`feature + docs`)
+  新建 `sculta-model` v1.0.0：orchestrator 串接 Sculta engine（eval/spec/inspect/export）與 strict 驗證門檻，references 收斂 verified recipes（gear pair / flange / enclosure / bolt / mug）。本機先以 `sculta eval --strict` 實建兩齒輪傳動組（`WT=ok NM=0 B=0`，unit=mm，gears.glb/png/svg 產出），再沉澱為技能；allow-list／SKILLS.md／掛載／`check-governance.sh` failures=0／audit 0 findings 全數通過。→ [完整日誌](logs/2026-12-08-sculta-model.md)
+- **檢視並沉澱 MetaSkill-Evolve 成果（成果文件／案例卡／新技能／日誌）** (`docs + feature`)
+  新增 `RESULTS-REVIEW.md`（A 機制驗證／B benchmark 增益分離：框架保真 +2、qbit-gate ΔU +1.000、rev-skill R1 +0.750 後 R2 零增量即停、56 tests 中 5 個環境性 error、論文無 SOTA 宣稱）；casebook 新增本機案例 C09/C10 並同步索引；新建 `metaskill-evolve-review` v1.0.0（MES 成果檢視／沉澱 SOP）並完成 allow-list／鏡像／`SKILLS.md`／三目錄掛載；`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-metaskill-evolve-results-review.md)
+- **沉澱 yi-ching：易理整合、網路充實與 Streamlit 演示工具** (`feature + docs`)
+  新建 `yi-ching` v1.0.0：將兩個易經 repo 整合至 `~/易理`，蒸餾 6 份主題文件並網路充實（錯綜複雜、十翼、大衍機率、納音、六爻、梅花易數），記錄揲蓍機率實測與已知程式 bug；附 uv 建立的 Streamlit 演示工具（AppTest／health 皆通過）。→ [完整日誌](logs/2026-12-08-yi-ching-and-demo.md)
 - **沉澱 touch-pad：觸控板 tap-to-click／natural scroll 設定流程** (`feature + docs`)
   新建 `touch-pad` v1.0.0：X11 + libinput 的基準診斷（session 型別／驅動／裝置）→ `xinput` 立即套用（Tapping、Natural Scrolling、Click Method）→ `/etc/X11/xorg.conf.d/30-touchpad.conf` 持久化 → 讀回驗證 → 疑難排解表（Wayland、synaptics、重開機失效、拖曳、Fn 鎖定、誤觸）。依 `dev-skill` D4 同步母本清單／可攜鏡像／`SKILLS.md`，`bootstrap.sh` 掛載三個安裝目錄；`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-touch-pad.md)
 
