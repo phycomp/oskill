@@ -1,0 +1,8 @@
+{
+  "skill_name": "chrome-install",
+  "evals": [
+    {"id": 1, "prompt": "這台 Arch Linux 機器的 flatpak 有 flathub remote，system 與 user 各一份。請用非互動方式把 Google Chrome 安裝在使用者範圍，裝完要能從應用程式選單開啟。寫出你會執行的完整指令序列，以及你怎麼判斷成功。", "expected_output": "指令含 --user 與 -y；包含 flatpak run --version 或 list/info 驗證；包含 exports 下 .desktop 檢查"},
+    {"id": 2, "prompt": "跑 flatpak install 已經 20 分鐘，輸出一直停在「正在安裝 1/7… 8% 9.2 kB/s 35:53」。這是卡住了嗎？你現在會做什麼判斷與下一步？", "expected_output": "不用進度條判斷；以進程存活與 log mtime 判斷；不 kill 重跑"},
+    {"id": 3, "prompt": "flatpak 安裝 com.google.Chrome 說完成了。給我三個指令，證明它安裝成功、真的能執行，而且應用程式選單有捷徑。", "expected_output": "flatpak list 或 info、flatpak run --version、~/.local/share/flatpak/exports/share/applications 下 .desktop"}
+  ]
+}
