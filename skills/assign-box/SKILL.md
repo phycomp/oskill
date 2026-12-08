@@ -1,14 +1,17 @@
 ---
 name: assign-box
-version: 1.0.0
+version: 1.1.0
 description: >
   Use when assigning coding / research / browser tasks to the Simular "box" — a
   cloud Linux desktop with Chrome and a shell that an agent drives over MCP — or
   when setting up / troubleshooting the box MCP connection in OpenCode or other
-  clients. Covers the box CLI (connect / doctor / login / ls / wake / sleep / exec /
-  offload / back / watch / fill / exit), the offload-and-back hand-over flow, and
-  bringing results back into the local repo. Triggers on "assign task to box",
-  "box", "simular", "offload task to box", "box 任務", "用 box 處理任務".
+  clients, or when transferring files between this machine and a box. Covers the
+  box CLI (connect / doctor / login / ls / wake / sleep / exec / offload / back /
+  watch / fill / exit), the offload-and-back hand-over flow, bringing results
+  back into the local repo, and verified file transfer (tunnel + curl preferred;
+  base64 push only with md5 verification). Triggers on "assign task to box",
+  "box", "simular", "offload task to box", "box 任務", "用 box 處理任務",
+  "上傳到 box", "box file transfer".
 ---
 
 # Assign Box — 把任務指派到 Simular box
@@ -78,6 +81,46 @@ simular-box back   # 等 hand-over 完成,把 box 的 commits 帶回本機 repo
 
 - back 行為:本機 repo 未變 → fast-forward merge;有 uncommitted 變更 → clean merge 套用;否則 → 在 `box/back-<time>` branch 上,本機 work tree 不動。
 
+## 檔案傳輸(本機 ↔ box)
+
+### 首選:本機 HTTP 服務 + SSH 隧道 + box 拉取
+
+box 的 egress 政策常封鎖你家裡/公司對外 IP(`egress denied: <你的IP>`),所以「box 直接 curl 本機」多半失敗;但 box 可正常上網。做法:
+
+1. 本機開服務(暫存檔放 `~/temp`,不要 `/tmp`):
+   ```bash
+   mkdir -p ~/temp/boxup && cd ~/temp/boxup
+   python3 -m http.server 8123 --bind 0.0.0.0
+   ```
+2. 用 localhost.run 建公開隧道(ssh 即可,免裝工具):
+   ```bash
+   ssh -o StrictHostKeyChecking=accept-new -R 80:localhost:8123 nokey@localhost.run
+   # 輸出 https://<隨機>.lhr.life
+   ```
+3. 在 box 裡下載並驗證:
+   ```bash
+   cd /workspace/<目標目錄>
+   curl -sSL --max-time 120 -o <file> https://<隨機>.lhr.life/<file>
+   md5sum <file>
+   ```
+4. 兩端 `md5sum` 必須一致;完成後關閉隧道與 HTTP 服務。
+
+- 免費隧道會被限速:大檔(>200KB)分批傳,單檔傳輸,失敗重試或加 `--max-time`。
+- 檔名用 ASCII;中文檔名要 URL-encode。
+
+### 備援:base64 推送(必須逐段驗證)
+
+當無法建立隧道時,用 box 的 `write_file` / `shell` 推 base64:
+
+- **長 base64 字串不可單次信任**:實測 6.8KB 的 base64 會在固定位置掉 16 字元(重試兩次結果相同)。任何一次性長字串傳輸都必須用 `md5sum` 比對兩端。
+- 失敗就分塊(每塊 ≤1KB),每塊獨立檔案 + 每塊 md5 驗證;壞塊二分法再切小重送。
+- 組合後 `base64 -d` 再驗最終 md5,一致才算成功。
+
+### box 內工具注意
+
+- box 有 `md5sum`、`od`,**沒有 `xxd`**(用 `od -An -tx1` 取代)。
+- 相對路徑解析在 `/workspace`;shell 是持續性的單一 bash session。
+
 ## Gotchas
 
 - **create_task / 指派 ≠ 觸發**:box agent 只在收到 hand-over / prompt 後才開始工作;`offload` 本身是搬移 + 觸發的 hand-over 機制。
@@ -109,3 +152,8 @@ simular-box back
 - box 官網 / docs:`https://box.simular.ai`、`https://box.simular.ai/docs/mcp`
 - box CLI(npm):`https://www.npmjs.com/package/@simular-ai/box`
 - box-plugin(repo):`https://github.com/simular-ai/box-plugin`
+
+## 版本紀錄
+
+- 1.1.0(2026-12-08):新增「檔案傳輸(本機 ↔ box)」:隧道 + curl 首選路徑(egress 封鎖本機 IP 時的解法)、base64 推送必須逐段 md5 驗證、box 無 `xxd`。
+- 1.0.0(2026-12-08):初版。
