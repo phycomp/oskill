@@ -13,7 +13,7 @@
 #   t5  未知參數                       → 退出碼 2、零副作用（絕不靜默觸發完整備份）
 #   t6  BKUP_INCLUDE_OAUTH=0          → 顯示排除（環境變數明示拒絕）
 #
-# 警告：t1/t2 會各自完整打包到 /tmp 暫存（不上傳、不碰雲端、不影響真實 ~/.backup-work），
+# 警告：t1/t2 會各自完整打包到 /tmp 暫存（不上傳、不碰雲端、不影響真實 ~/bkupUleam），
 #       其中 t2 會把活體 OAuth 憑證打包進暫存 — 測試結束由 trap 自動銷毀。
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

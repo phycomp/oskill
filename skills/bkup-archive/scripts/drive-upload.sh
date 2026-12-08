@@ -5,7 +5,7 @@
 set -uo pipefail
 
 TS="${1:?需要時間戳}"
-STAGE="${BKUP_STAGE:-$HOME/.backup-work}"
+STAGE="${BKUP_STAGE:-$HOME/bkupUleam}"
 OUT="$STAGE/home-backup-$TS"
 LOG="$STAGE/logs"
 mkdir -p "$LOG"

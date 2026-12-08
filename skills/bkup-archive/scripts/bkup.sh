@@ -1,11 +1,11 @@
 #!/bin/bash
 # bkup-archive — 步驟 1/3：家目錄分類打包（本地層）
 # 用法: bash bkup.sh [時間戳YYYYMMDD-HHMMSS]
-# 環境: BKUP_STAGE（暫存根目錄，預設 ~/.backup-work）
+# 環境: BKUP_STAGE（暫存根目錄，預設 ~/bkupUleam）
 set -uo pipefail
 
 TS="${1:-$(date +%Y%m%d-%H%M%S)}"
-STAGE="${BKUP_STAGE:-$HOME/.backup-work}"
+STAGE="${BKUP_STAGE:-$HOME/bkupUleam}"
 OUT="$STAGE/home-backup-$TS"
 LOG="$STAGE/logs"
 mkdir -p "$OUT" "$LOG"
@@ -33,7 +33,7 @@ fi
 EXCL+=("${PG_EXCL[@]}")
 
 # ── 頂層拒備清單 ──
-DENY=(flex AppData Desktop Documents Downloads .backup-work)
+DENY=(flex AppData Desktop Documents Downloads .backup-work bkupUleam)
 is_deny() {
   local d
   for d in "${DENY[@]}"; do [[ "$1" == "$d" ]] && return 0; done

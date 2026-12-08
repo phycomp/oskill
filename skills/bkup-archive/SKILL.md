@@ -37,7 +37,7 @@ bash scripts/bkup-all.sh --dry-run     # 只顯示計畫（含 OAuth 狀態）�
 **納入**：$HOME 頂層全部目錄（自動發現，含 skill-reports）、`.agents/`、dotfiles（含 `.ssh`、`.credentials`、`.config`）、Windows 個人檔夾（/mnt/c/Users/win 的 Desktop/Downloads/Documents）。
 
 **排除**（皆有原因）：
-- `flex/`（venv）、`AppData`/`Desktop`/`Documents`/`Downloads`（Windows 符號連結）、`home-backup-*`（**備份輸出，防遞迴膨脹**）、`.backup-work/`
+- `flex/`（venv）、`AppData`/`Desktop`/`Documents`/`Downloads`（Windows 符號連結）、`home-backup-*`（**備份輸出，防遞迴膨脹**）、`bkupUleam/`（暫存根目錄；舊版為 `.backup-work/`）
 - `.venv node_modules __pycache__ *.pyc .pytest_cache .ruff_cache .mypy_cache target`（可再生）
 - `.config/gws`、`.config/ytauto`：**備份目的地帳號的活體 OAuth 憑證 — 預設排除**。gws 目錄內 `credentials.enc`（密文）與 `.encryption_key`（金鑰）同目錄存放，取得備份即可還原出可用憑證；備進同一雲端帳號形同明文存放。遺失時重新 `gws auth login -s drive`（ytauto 重新 OAuth）即可重取。**如需納入**：`--include-oauth` 或 `BKUP_INCLUDE_OAUTH=1`（見「執行」段）
 - 各種 Cache/GPUCache/compile-cache 目錄
@@ -94,15 +94,15 @@ journalctl --user -u bkup-archive.service -n 50   # 執行紀錄
 - 變更頻率＝改 `OnCalendar`（目前每月 1 日 03:00；每季＝`*-01,04,07,10-01 03:00:00`）後 `daemon-reload` + `restart` timer
 - `Persistent=true`：關機錯過排程後開機補跑；腳本另有 `--catch-up` 模式（27 天內成功過就跳過）供手動補跑防重複
 - **本機排程已納入 OAuth 憑證**（2026-11-10 用戶決定）：`bkup-archive.service` 已設 `Environment=BKUP_INCLUDE_OAUTH=1`。若要改回排除，移除該行並 `systemctl --user daemon-reload` 即可；未設定的環境則一律採預設排除
-- 日誌：`~/.backup-work/logs/`（pack/upload/rotate-<TS>.log）；journal 另存 systemd 端輸出
-- 狀態：`~/.backup-work/last-success.txt`（上次成功時間戳）、`current-folder-id.txt`（現行雲端資料夾 ID）
+- 日誌：`~/bkupUleam/logs/`（pack/upload/rotate-<TS>.log）；journal 另存 systemd 端輸出
+- 狀態：`~/bkupUleam/last-success.txt`（上次成功時間戳）、`current-folder-id.txt`（現行雲端資料夾 ID）
 
 ## 還原
 
 ```bash
-# 1) 取得備份：本地層 ~/.backup-work/home-backup-<TS>/（保留 2 份）或 Drive 網頁下載
+# 1) 取得備份：本地層 ~/bkupUleam/home-backup-<TS>/（保留 2 份）或 Drive 網頁下載
 # 2) 完整性驗證（MANIFEST 為 sha256sum 相容格式）
-cd ~/.backup-work/home-backup-<TS> && sha256sum -c MANIFEST.txt
+cd ~/bkupUleam/home-backup-<TS> && sha256sum -c MANIFEST.txt
 # 3) 全量還原（各 tar.gz 內含原頂層路徑前綴）
 tar xzf 量傳線.tar.gz -C /home/sam
 # 4) 單一檔案
@@ -138,8 +138,8 @@ gws auth login -s drive                            # 未包含時：重新認證
 | 變數 | 預設 | 說明 |
 |---|---|---|
 | `KEEP_REMOTE` | 1 | 雲端保留份數（帳號僅 16G，勿調大） |
-| `KEEP_LOCAL` | 2 | `~/.backup-work` 本地保留份數 |
-| `BKUP_STAGE` | `~/.backup-work` | 暫存根目錄 |
+| `KEEP_LOCAL` | 2 | `~/bkupUleam` 本地保留份數 |
+| `BKUP_STAGE` | `~/bkupUleam` | 暫存根目錄 |
 | `BKUP_INCLUDE_OAUTH` | 0（排除） | 設 1 將 .config/gws、.config/ytauto（OAuth 憑證）一併備份；排程可由此或 unit `Environment=` 控制 |
 
 ## 自檢（回歸測試）

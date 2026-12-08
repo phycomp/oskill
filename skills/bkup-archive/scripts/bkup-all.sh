@@ -14,7 +14,7 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STAGE="${BKUP_STAGE:-$HOME/.backup-work}"
+STAGE="${BKUP_STAGE:-$HOME/bkupUleam}"
 KEEP_LOCAL="${KEEP_LOCAL:-2}"
 
 # ── 參數解析（未知參數直接拒絕 — 絕不靜默改成完整備份）──

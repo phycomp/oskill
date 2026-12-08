@@ -9,7 +9,7 @@ set -uo pipefail
 
 CURRENT_TS="${1:?需要現行時間戳}"
 KEEP="${KEEP_REMOTE:-1}"
-STAGE="${BKUP_STAGE:-$HOME/.backup-work}"
+STAGE="${BKUP_STAGE:-$HOME/bkupUleam}"
 LOG="$STAGE/logs"; mkdir -p "$LOG"
 exec > >(tee -a "$LOG/rotate-$CURRENT_TS.log") 2>&1
 export PATH="$HOME/.local/bin:$PATH"
