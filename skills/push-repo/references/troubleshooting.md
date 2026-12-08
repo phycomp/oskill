@@ -116,6 +116,8 @@ git remote add origin https://ghp_xxx@github.com/me/repo.git
 
 **不要用 `GIT_ASKPASS=<(printf ...)`**：process substitution 產生 pipe（`/dev/fd/N`），git exec 時回 `cannot exec '/dev/fd/N': 拒絕不符權限的操作`（實測 exit 128，即使 bash）。用上面的 `mktemp` 真實檔案，不要用 pipe。
 
+排程／無人值守推送若報 `could not read Username`，是環境沒有可用的憑證來源（未設 helper 也未設 `GIT_ASKPASS`）：改用常駐 askpass 小腳本（token 仍只放在 `~/.credentials`，腳本只負責在提示時讀檔）並設 `GIT_TERMINAL_PROMPT=0`，完整寫法見 `SKILL.md` Phase 5 的「2b. 非互動／排程推送」。憑證遺失時的備份尋找程序（封存掃描、遮罩分類、只驗 login、還原 600 與暫存清理）見同節第 1 點。
+
 push 失敗的常見診斷見 `SKILL.md` Phase 5「常見 push 失敗」表（404 先確認 token 擁有者再建 repo、403 補 scope、workflow scope、fetch first 用 rebase）。
 
 ## 既有 `.gitignore` 吃掉真實內容

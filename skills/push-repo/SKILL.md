@@ -11,6 +11,7 @@ description: >-
   for size or secrets, or when the user asks whether it is safe to delete a
   directory after committing it. Not for splitting an existing working tree
   into logical commits (see git-commit-and-push). 推送倉庫
+allowed-tools: Read Write Bash
 ---
 
 # push-repo
@@ -208,6 +209,7 @@ git -C <DIR> push -u origin "$BRANCH"
   - **classic**（`ghp_...`）：Generate new token (classic)，勾 `repo`；推 `.github/workflows/` 再勾 `workflow`。
 - scope 不足的後果：一般寫入缺權限 → 403；推 workflows 缺 `workflow`／`Workflows` → `workflow scope missing`（見下方失敗表）。
 - 存放：單行 token 放 `~/.credentials`（本機、檔權限 600）。`TOKEN=$(cat ~/.credentials)` 是合法的「讀取」，問題永遠在「送去哪」。
+- **憑證遺失／未設定時，先找既有備份再申請新的**：掃描本機備份封存（例如 `~/bkupUleam`）找既有的 `~/.credentials`——`find` 鬆散檔，再以 `tarfile` 掃各封存檔成員名（大於 1GB 者跳過並註明；zip 檔名需做 cp437→utf8 還原才比對得到中文名）。找到後**遮罩分類**（只看前綴家族與長度，絕不印出 token 值）→ 用 API 只驗證 login 與權限（見下方 404 處理的 curl，用法同）→ 還原為權限 600 → **暫存區的副本立即刪除**，只留正式位置一份。掃描與檢視過程的輸出都要經過遮罩，token 本體不進任何記錄。
 
 **2. token 怎麼送出去 —— 只有兩條路**
 
@@ -230,6 +232,32 @@ gh auth setup-git
 
 > **不要用 `GIT_ASKPASS=<(printf ...)`（process substitution）。** 它產生的是 pipe（`/dev/fd/N`），git 用 `exec` 執行 askpass 路徑時會 `cannot exec '/dev/fd/N': 拒絕不符權限的操作`（實測 exit 128，即使 shell 是 bash）。這不是單純的 bash/dash 相容問題，而是 pipe 根本不可 exec —— 所以用上面 `mktemp` + `chmod 700` 的**真實檔案**。`trap ... EXIT` 確保 push 失敗也清掉暫存 script。
 
+**2b. 非互動／排程推送：常駐 askpass（第 2 條的排程變體）**
+
+systemd timer、cron 等無終端環境執行 push 時，上面的暫存 script 模式不適用（沒有固定的 shell 區塊可包）。改用**常駐** askpass 小腳本：token 本體不寫進腳本，只在被呼叫時讀 `~/.credentials`；排程腳本以環境變數指向它，並設 `GIT_TERMINAL_PROMPT=0` 讓憑證失敗時快速中止並記錄，而不是掛住等待輸入：
+
+```bash
+# ~/.local/bin/git-askpass.sh（無密文，權限 700；owner 帳號先經 API 確認）
+#!/bin/sh
+case "$1" in
+  *sername*) printf '%s\n' "<owner-login>" ;;
+  *) cat "$HOME/.credentials" ;;
+esac
+```
+
+```bash
+# 排程腳本內（設定一次即可）
+export GIT_ASKPASS="$HOME/.local/bin/git-askpass.sh"
+export GIT_TERMINAL_PROMPT=0
+git push origin "$BRANCH"
+```
+
+要點：
+
+- 這與第 2 條的暫存作法是同一原理（真實檔案、token 不進 argv／config／history），差別只在存活期——常駐版供無人值守的排程反覆使用。
+- **公開 repo 的 fetch 不需要憑證，成功不等於 push 有憑證**：排程是否真的能推，必須以該排程腳本實際跑一次（或模擬其環境）驗證 `git push` 成功為準。
+- 常駐 script 只決定憑證怎麼送；stage 範圍仍依 Phase 5 精確 stage 的原則，排程是否自動 commit 全部由使用者政策決定（見上方自動 push 的 gate 章節），不要把本節誤讀為「排程就該 `git add -A`」。
+
 **3. 常見 push 失敗 → 原因 → 動作**
 
 | 訊息 | 原因 | 動作 |
@@ -237,6 +265,7 @@ gh auth setup-git
 | `Repository not found (404)` | repo 不存在／token 屬別的帳號／私有 repo 無權限（GitHub 回 404 而非 403） | 見下方「404 的處理」 |
 | `Permission denied (403)` | token 缺 `repo`／`Contents: Write` | 重新產生含正確 scope 的 token |
 | `workflow scope missing` | 推 workflows 但缺 `workflow`／`Workflows` scope | 補 `workflow` scope |
+| `could not read Username for 'https://github.com'` | 非互動環境（排程／timer）無憑證 helper、未設 `GIT_ASKPASS`，git 無法彈出輸入提示（公開 repo 的 fetch 免登入成功會遮蔽此問題） | 見上方 2b 常駐 askpass，或先以 `gh auth setup-git` 設定後驗證；並先用 API 確認 token owner 與權限 |
 | `Large file warning` | >50 MB 檔案 | 見 Phase 2 LFS／排除 |
 | `fetch first` | 遠端有新 commit | `git pull --rebase`，預設不要 force push |
 

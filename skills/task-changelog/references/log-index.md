@@ -7,6 +7,7 @@
 |------|------|------|------|
 | 2026-12-08 | 沉澱 flatpak-install：Flatpak／Flathub 安裝與修復 SOP | feature + docs | [logs/2026-12-08-flatpak-install.md](../logs/2026-12-08-flatpak-install.md) |
 | 2026-12-09 | 沉澱 chrome-install：Flatpak 安裝 Google Chrome 的範圍選擇、慢速監控與驗證 | feature + docs | [logs/2026-12-09-chrome-install.md](../logs/2026-12-09-chrome-install.md) |
+| 2026-12-09 | push-repo 沉澱：非互動排程推送憑證機制（常駐 askpass＋備份封存尋找程序） | docs | [logs/2026-12-09-push-repo-askpass.md](../logs/2026-12-09-push-repo-askpass.md) |
 | 2026-12-09 | 沉澱 nvim-rc：Neovim 啟動棄用警告、E319 provider、py3file import 與遠端外掛註冊修復 SOP | feature + docs | [logs/2026-12-09-nvim-rc.md](../logs/2026-12-09-nvim-rc.md) |
 | 2026-12-09 | 沉澱 chn-ime（原名 chn-input）：fcitx5 + 自定義 Rime 中文輸入法安裝與除錯 SOP | feature + docs | [logs/2026-12-09-chn-ime.md](../logs/2026-12-09-chn-ime.md) |
 | 2026-12-08 | 沉澱 opencode-keybinds：OpenCode TUI 按鍵綁定編輯與除錯 SOP | feature + docs | [logs/2026-12-08-opencode-keybinds.md](../logs/2026-12-08-opencode-keybinds.md) |
