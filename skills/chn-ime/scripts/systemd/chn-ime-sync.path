@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch XiangJingSheng.cin for chn-ime auto sync
+
+[Path]
+PathChanged=%h/.gcin/XiangJingSheng.cin
+Unit=chn-ime-sync.service
+
+[Install]
+WantedBy=default.target

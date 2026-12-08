@@ -1,6 +1,6 @@
 ---
 name: chn-ime
-version: 1.2.1
+version: 1.3.0
 description: >
   在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）：
   套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及
@@ -212,7 +212,30 @@ patch:
 
 > ⚠️ 常見陷阱：Rime 預設把 `,` `.` `-` `=` `[` `]` 綁成翻頁鍵。若碼表把這些字元當碼（本例 `,` `.` `;` `'` `/` `\` `#` 都是碼），打 `z.` 會變成「下一頁」而不是查碼。轉換器會偵測 alphabet 並自動移除衝突的 `key_binder` 條目，詳見 troubleshooting T14。
 
-格式細節（區塊、分隔、編碼、多字條目）見 `references/cin-format.md`。
+格式細節（區塊、分隔、編碼、多字條目）見 `references/cin-format.md`。§3B 可讓上述手動流程全自動化。
+
+## 3B. 自動同步：`.cin` 一變動就自動匯入 fcitx5
+
+機制：systemd user 的 **path unit** 監看原始 `.cin`，變動時觸發 `scripts/sync-cin.sh`。腳本依序做：等待寫入穩定（2 秒×3 輪，避免讀到寫一半的檔）→ 嚴格 UTF-8 檢查（Big5 檔拒絕同步、只記錄，不弄壞已安裝版）→ 轉換到暫存目錄 → 與已安裝的 dict/schema **內容比對**，無變更直接結束；有變更才安裝（舊版備份到 `~/temp/chn-ime-backup/`）並重啟 fcitx5 觸發 Rime 重新部署。全程記錄在 `~/temp/chn-ime-sync.log`。
+
+安裝（範本在 `scripts/systemd/`，安裝時複製到 user 單位目錄）：
+
+```bash
+cp ~/oskill/skills/chn-ime/scripts/systemd/chn-ime-sync.{path,service} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now chn-ime-sync.path
+```
+
+關鍵設計（皆為本機實測踩過的坑）：
+
+- **bus 來源**：本機是 startx＋`dbus-launch` 體系，桌面 session bus 是 WM 行程 environ 裡的 `/tmp/dbus-*`，**不是** systemd user manager 環境的 `/run/user/<uid>/bus`。腳本一律從 WM 行程讀 bus，讀不到才退回環境變數；若用錯 bus 重啟，app 會連不到新的 fcitx5。
+- **`KillMode=process`**：service 是 oneshot，預設 `control-group` 會把背景啟動的 fcitx5 一併殺掉；設 `process` 後 fcitx5 在 unit 結束後存活（實測 PID 於同步後持續存在）。
+- **不自動改 `schema_list`**：新方案不在 `default.custom.yaml` 時只記錄 WARN，不擅改使用者設定。
+- **停用**：`systemctl --user disable --now chn-ime-sync.path`（腳本本身也可手動單次執行）。
+
+擴充監看其他 `.cin`：在 `.path` 加 `PathChanged=` 行、`.service` 的 `ExecStart` 加上檔案引數即可（腳本接受多個檔案）。
+
+實測（2026-12-09）：插入測試碼 `zzzq → 測試碼` 後約 6 秒自動同步並重啟、實打輸出正確；移除後自動還原，原始檔 sha256 與備份一致。
 
 ## 4. profile（最容易出錯的一步）
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=Sync gcin .cin table into fcitx5 Rime (chn-ime)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/oskill/skills/chn-ime/scripts/sync-cin.sh %h/.gcin/XiangJingSheng.cin
+# 背景啟動的 fcitx5 不得隨本 unit 結束被殺（預設 KillMode=control-group 會連坐）
+KillMode=process

@@ -4,6 +4,8 @@ task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [ref
 
 - **chn-ime v1.2.1：象鯨聲「無法啟動」= Rime session 楔住（T15）** (`fix + docs`)
   使用者回報 `.cin` 無法啟動；系統層（fcitx5/state/schema_list/build/verify）全綠、無 error，但新視窗實打 `j`/`zh` 全數原樣透傳、無候選窗，`-c`/`-o` 無效。根因是 04:15 啟動的 fcitx5 instance 其 Rime session 沉默楔住；以桌面 session bus 重啟 fcitx5 後立刻恢復（`j`→丁、`zh`→皿、`z.`→。．）。新增 troubleshooting T15（含判別法與重啟指令）；verify-ime.sh 無法偵測此態，已明示。→ [完整日誌](logs/2026-12-09-chn-ime.md)
+- **chn-ime v1.3.0：.cin 變動自動同步至 fcitx5（systemd path unit）** (`feature + docs`)
+  新增 `scripts/sync-cin.sh` 與 `scripts/systemd/chn-ime-sync.{path,service}`：監看 `~/.gcin/XiangJingSheng.cin` 變動，寫入穩定後轉換至暫存、與已安裝版內容比對（無變更不重啟）、有變更才安裝並重啟 fcitx5；含嚴格 UTF-8 守門、舊版自動備份、全程日誌（`~/temp/chn-ime-sync.log`）。兩個本機陷阱已寫入設計：bus 須從 WM environ 讀（systemd user bus 非桌面 bus）、`KillMode=process` 防 oneshot 連坐殺 fcitx5。實測插入測試碼約 6 秒同步完成並可實打，移除後還原（原始檔 sha256 與備份一致）。SKILL.md 新增 §3B。→ [完整日誌](logs/2026-12-09-chn-ime.md)
 - **沉澱 chn-ime（原名 chn-input）：fcitx5 + 自定義 Rime 中文輸入法安裝與除錯 SOP** (`feature + docs`)
   Rime addon 長期「靜默不載入」：`fcitx5-remote -s rime` 仍回 0、log 無 rime 字樣；根因是 `~/.config/fcitx5/profile` 群組不成立（Items 未含 rime／DefaultIM 未指向 rime）＋在 fcitx5 執行中改 profile 被退出存檔覆寫，fcitx5 遂重建為只剩 `keyboard-us`。改為「先 `pkill -x fcitx5` → 寫完整 profile → 再啟動」後 log 出現 253 行 rime 記錄並完成部署。沉澱成 `chn-ime` v1.0.0（原名 `chn-input`，同日更名、無 alias）（三層架構／T1–T11 對照表／唯讀 `verify-ime.sh`）；governance failures=0、audit 72/100 CAUTION（6 findings 全為文件化指令或誤報）、drift 4/4 OK。→ [完整日誌](logs/2026-12-09-chn-ime.md)
 
