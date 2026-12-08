@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（60）
+## 清單（65）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -79,6 +79,11 @@ cd ~/oskill && bash bootstrap.sh
 | 58 | `pacman-upgrade` | (none) | Use when an Arch Linux `pacman -Syu` upgrade cannot be prepared or completed on this machine: dependency break |
 | 59 | `bkup-archive` | (none) | Use when 要備份或還原家目錄到 Google Drive、安裝或調整每月備份排程、排查備份失敗（gws 認證或 keyring 錯誤、403 accessNotConfigured、雲端配額不足、postgres |
 | 60 | `touch-pad` | 1.0.0 | Use when configuring or troubleshooting a laptop touchpad on Linux: enabling tap-to-click (輕觸點擊), natural scro |
+| 61 | `yi-ching` | 1.0.0 | Use when 要查閱或延伸易經／易理知識:卦象結構(錯卦、綜卦、互卦、先後天方位)、周易經文與十翼義理、占卜方法(大衍揲蓍、六爻納甲、梅花易數)、納音五行與四柱八字,或來源 repo(YiChing／yijing)的 |
+| 62 | `metaskill-evolve-review` | 1.0.0 | Use when 要檢視、盤點或沉澱 MetaSkill-Evolve（MES）的成果：框架技能保真度、 track-1 真實 skill 迭代數字、research/skillevolve-sg 原型與實驗、論文初稿狀 |
+| 63 | `sculta-model` | 1.2.0 | 以 Sculta（純 Rust headless 3D 多面體建模引擎，原名 forma）進行本機 3D 建模： 用 Sculta-Pipe DSL 建出水密 3D 模型、strict 驗證不變式、產出 studio r |
+| 64 | `assign-box` | 1.1.0 | Use when assigning coding / research / browser tasks to the Simular "box" — a cloud Linux desktop with Chrome  |
+| 65 | `opencode-keybinds` | (none) | Use when editing, reviewing or debugging OpenCode TUI keyboard shortcuts in cli.json: a key combo does nothing |
 
 ---
 
