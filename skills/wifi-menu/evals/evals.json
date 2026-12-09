@@ -1,0 +1,7 @@
+{
+  "skill_name": "wifi-menu",
+  "evals": [
+    {"id": 1, "prompt": "Arch 機器上 wlp3s0 一直間歇斷線。pgrep -af wpa_supplicant 看到 4 個進程：一個 -u -s -O，另外三個 -B -iwlp3s0 -c *.conf。要怎麼清理才安全？寫出你會下的指令。", "expected_output": "只清 -B 手動實例、保留 NM 的 -u -s、用 bracket trick 避免 pkill 自殺、檢查殘留 dhcpcd"},
+    {"id": 2, "prompt": "我用 nmcli con modify 把 TPE-Free 剖面設成 wifi-sec.key-mgmt none，結果 con up 報「wpa_supplicant does not support WEP encryption」。原因是什麼、怎麼修？", "expected_output": "key-mgmt none 帶入空 WEP key；砍掉重建剖面而不是 modify；開放網路不要加 wifi-sec 設定"}
+  ]
+}

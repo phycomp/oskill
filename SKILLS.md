@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（76）
+## 清單（77）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -84,7 +84,7 @@ cd ~/oskill && bash bootstrap.sh
 | 63 | `sculta-model` | 1.2.0 | 以 Sculta（純 Rust headless 3D 多面體建模引擎，原名 forma）進行本機 3D 建模： 用 Sculta-Pipe DSL 建出水密 3D 模型、strict 驗證不變式、產出 studio r |
 | 64 | `assign-box` | 1.1.0 | Use when assigning coding / research / browser tasks to the Simular "box" — a cloud Linux desktop with Chrome  |
 | 65 | `opencode-keybinds` | (none) | Use when editing, reviewing or debugging OpenCode TUI keyboard shortcuts in cli.json: a key combo does nothing |
-| 66 | `chn-ime` | 1.3.0 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
+| 66 | `chn-ime` | 1.3.1 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
 | 67 | `chrome-install` | (none) | Use when installing, reinstalling, repairing or verifying Google Chrome on Linux, especially as a Flatpak: `fl |
 | 68 | `flatpak-install` | 1.0.0 | Use when installing, updating, repairing or removing a GUI app on Linux via Flatpak/Flathub (Zoom、Chrome、Spoti |
 | 69 | `nvim-rc` | 1.0.0 | 在 Linux 維護 Neovim 設定（~/.config/nvim/init.vim）啟動健康： 棄用 API 警告（vim.tbl_flatten）、python3 provider 遺失（E319）、 py3fi |
@@ -95,6 +95,7 @@ cd ~/oskill && bash bootstrap.sh
 | 74 | `pay-setup` | 1.0.0 | Use when 要設定、驗證或除錯 Stripe 金流:取得 sk_test/sk_live Secret key、安全寫入 .env(隱藏輸入、600、gitignore)、建立 Checkout Session、w |
 | 75 | `icewm-mngr` | 1.2.0 | Use when configuring or troubleshooting IceWM on Linux: editing the toolbar (adding an app like google-chrome) |
 | 76 | `innobiz-quantum` | 1.1.0 | 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 Haa |
+| 77 | `wifi-menu` | (none) | Use when configuring or switching wireless networks on this Arch Linux machine from wpa_supplicant-style `~/<n |
 
 ---
 

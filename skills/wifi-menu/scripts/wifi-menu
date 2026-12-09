@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# wifi-menu — 由 ~/ 的 wpa_supplicant *.conf 建立／切換 NetworkManager 連線
+#
+# 用法：
+#   wifi-menu                 列出可用設定檔
+#   wifi-menu redmi           切換到 ~/redmi.conf（WPA2）
+#   wifi-menu asusNopass      切換到 ~/asusNopass.conf（開放網路）
+#   wifi-menu tpe             切換到 ~/TPE-Free.conf（開放網路，需 portal 登入）
+#   wifi-menu --status        顯示目前連線與 wpa_supplicant 進程數
+#
+# 設計原則：只讓 NetworkManager 的單一 global supplicant（-u -s -O）管無線；
+# 清掉所有手動 `wpa_supplicant -B -i ...`，避免兩者互搶介面造成間歇斷線。
+set -uo pipefail
+
+IFACE="${WIFI_IFACE:-wlp3s0}"
+CONF_DIR="${HOME}"
+
+list_profiles() {
+  echo "可用的無線設定檔（~/ *.conf）："
+  for f in "${CONF_DIR}"/*.conf; do
+    [ -f "$f" ] || continue
+    ssid=$(sed -n 's/^[[:space:]]*ssid="\([^"]*\)".*/\1/p' "$f" | head -1)
+    [ -n "$ssid" ] || continue
+    mgmt=$(sed -n 's/^[[:space:]]*key_mgmt=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$f" | head -1)
+    printf '  %-14s %-22s %s\n' "$(basename "$f" .conf)" "$ssid" "${mgmt:-WPA-PSK}"
+  done
+}
+
+supplicants() {
+  # NM 的全域 supplicant 特徵：-u -s -O；其餘都是手動实例，應清除
+  pgrep -af '[w]pa_supplicant' || true
+}
+
+manual_count() {
+  pgrep -f '[w]pa_supplicant -B -i' | wc -l
+}
+
+status() {
+  echo "=== 裝置 ==="
+  nmcli -t -f DEVICE,STATE,CONNECTION dev status 2>/dev/null | grep -E "^${IFACE}:" || true
+  echo "=== wpa_supplicant ==="
+  supplicants
+  echo "手動實例數：$(manual_count)（應為 0；只留 NM 的 -u -s -O）"
+}
+
+cleanup_manual() {
+  local n
+  n=$(manual_count)
+  if [ "$n" -gt 0 ]; then
+    echo "清除 $n 個手動 wpa_supplicant 實例…"
+    sudo -n pkill -f '[w]pa_supplicant -B -i' 2>/dev/null || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      [ "$(manual_count)" -eq 0 ] && break
+      sleep 0.3
+    done
+  fi
+  # 殘留的 dhcpcd manager 會與 NM 的 DHCP 各發一個 IP（實測出現兩個 inet）
+  if pgrep -f '[d]hcpcd: \[manager\]' >/dev/null 2>&1; then
+    echo "清除殘留的 dhcpcd manager…"
+    sudo -n pkill -f '[d]hcpcd: \[manager\]' 2>/dev/null || true
+    sleep 1
+  fi
+}
+
+ensure_nm() {
+  if ! systemctl is-active --quiet NetworkManager; then
+    echo "啟動 NetworkManager…"
+    sudo -n systemctl start NetworkManager
+    sleep 3
+  fi
+  sudo -n nmcli dev set "$IFACE" managed yes 2>/dev/null || true
+}
+
+connect_profile() {
+  local key="$1" conf ssid hexpsk pass psk mgmt name
+  conf="${CONF_DIR}/${key}.conf"
+  if [ ! -f "$conf" ]; then
+    echo "找不到 $conf" >&2
+    list_profiles
+    exit 1
+  fi
+
+  ssid=$(sed -n 's/^[[:space:]]*ssid="\([^"]*\)".*/\1/p' "$conf" | head -1)
+  hexpsk=$(sed -n 's/^[[:space:]]*psk=\([0-9a-fA-F]\{64\}\).*/\1/p' "$conf" | head -1)
+  pass=$(sed -n 's/^[[:space:]]*psk="\([^"]*\)".*/\1/p' "$conf" | head -1)
+  mgmt=$(sed -n 's/^[[:space:]]*key_mgmt=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$conf" | head -1)
+  [ -n "$ssid" ] || { echo "$conf 沒有 ssid" >&2; exit 1; }
+  psk="${hexpsk:-$pass}"
+  name="${ssid}"
+  # 避免覆寫既有同名且設定不同的連線（例如 ASUS 的 802.1X 連線）
+  # nmcli 對乾淨的開放網路不輸出 wifi-sec 欄位；一旦出現 key-mgmt=none，
+  # 同時會帶入空的 wep-key0..3，wpa_supplicant 會報「does not support WEP」而連不上，
+  # 所以開放網路採「整份剖面重建」，不要 modify。
+  if nmcli con show "$name" >/dev/null 2>&1; then
+    km=$(nmcli -t -f 802-11-wireless-security.key-mgmt con show "$name" 2>/dev/null | cut -d: -f2)
+    has_sec=$(nmcli con show "$name" 2>/dev/null | grep -c '^802-11-wireless-security\.')
+    if [ "${mgmt:-WPA-PSK}" = "WPA-PSK" ]; then
+      [ "$km" = "wpa-psk" ] || name="${name}-wifi-menu"
+    else
+      if [ "$has_sec" -gt 0 ]; then
+        sudo -n nmcli con delete "$name" >/dev/null 2>&1
+      fi
+    fi
+  fi
+
+  echo "切換到 ${ssid}（設定檔：$(basename "$conf")）…"
+  if nmcli con show "$name" >/dev/null 2>&1; then
+    # 已存在：WPA 只更新密碼；開放網路保持原樣（不碰 wifi-sec）
+    if [ "${mgmt:-WPA-PSK}" = "WPA-PSK" ]; then
+      sudo -n nmcli con modify "$name" wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk"
+    fi
+  else
+    if [ "${mgmt:-WPA-PSK}" = "WPA-PSK" ]; then
+      sudo -n nmcli con add type wifi ifname "$IFACE" con-name "$name" ssid "$ssid" \
+        wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk"
+    else
+      sudo -n nmcli con add type wifi ifname "$IFACE" con-name "$name" ssid "$ssid"
+    fi
+  fi
+
+  sudo -n nmcli con up "$name" 2>&1 | tail -2
+  local i
+  for i in $(seq 1 15); do
+    state=$(nmcli -t -f DEVICE,STATE dev status 2>/dev/null | grep "^${IFACE}:" | cut -d: -f2)
+    [ "$state" = "connected" ] && break
+    sleep 1
+  done
+
+  echo "=== 結果 ==="
+  status
+  echo "=== IP ==="
+  ip -4 addr show "$IFACE" | grep 'inet ' || echo "尚未取得 IPv4"
+  echo "=== 對外連通（204 = 已通過）==="
+  timeout 8 curl -s -o /dev/null -w 'gstatic: %{http_code}\n' http://connectivitycheck.gstatic.com/generate_204 || echo "連通性檢查失敗"
+  echo "=== supplicant 檢查 ==="
+  if [ "$(manual_count)" -eq 0 ] && pgrep -f '[w]pa_supplicant -u -s' >/dev/null; then
+    echo "OK：只有 NM 的單一 supplicant 在執行"
+  else
+    echo "警告：仍有手動 supplicant 或 NM supplicant 未啟動，請檢查"
+  fi
+}
+
+case "${1:-}" in
+  ""|-h|--help) list_profiles ;;
+  --status)     status ;;
+  *)            cleanup_manual; ensure_nm; connect_profile "$1" ;;
+esac
