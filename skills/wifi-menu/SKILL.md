@@ -1,6 +1,6 @@
 ---
 name: wifi-menu
-version: "1.1.0"
+version: "1.2.0"
 description: >
   Use when configuring or switching wireless networks on this Arch Linux machine from
   wpa_supplicant-style `~/<name>.conf` profiles (redmi.conf、asusNopass.conf、TPE-Free.conf),
@@ -25,12 +25,12 @@ wifi-menu                 # 列出 ~/ *.conf 可切換的設定檔
 wifi-menu redmi           # Redmi5G（WPA2，~/redmi.conf）
 wifi-menu asusNopass      # ASUS_28mh98968（開放網路）
 wifi-menu TPE-Free        # 開放網路，需 captive portal 登入
-wifi-menu auto            # 依優先順序自動切換（redmi → asusNopass → TPE-Free）
+wifi-menu auto            # 依優先順序自動切換（asusNopass → redmi → TPE-Free）
 wifi-menu --wait=30 redmi # 最多等 30 秒讓 Redmi5G 出現再切
 wifi-menu --status        # 顯示連線狀態與 supplicant 進程數
 ```
 
-優先順序可用 `WIFI_PRIORITY="redmi asusNopass TPE-Free"` 覆寫。
+優先順序可用 `WIFI_PRIORITY="asusNopass redmi TPE-Free"` 覆寫。
 `auto` 只選「掃描得到」的 AP；全都看不到時**維持原連線**，不把使用者斷網。
 
 ## 1. 鐵律：只能有一個 wpa_supplicant
@@ -134,6 +134,7 @@ Redmi5G／ASUS； café/校園網路的 IDLE timeout 也會踢除長時間無流
 
 ## Version Log
 
+- 1.2.0 — 2026-12-09：`auto` 預設優先順序改為 **asusNopass → redmi → TPE-Free**（原先 redmi 優先）。
 - 1.1.0 — 2026-12-09：新增 `auto` 優先順序自動切換與 `--wait=N` 等待 AP；
   補「看不到 AP 時維持原連線」與「不要誤判為密碼錯」的判因。
 - 1.0.0 — 2026-12-09：初始建立。來源為本機從 `~/redmi.conf`／`~/asusNopass.conf`／
