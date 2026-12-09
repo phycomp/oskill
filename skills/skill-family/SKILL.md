@@ -15,6 +15,8 @@ version: "1.3.3"
 
 > Extracted from verified five-family closure (topic/sci/social/push/viz, 2026-11-24 GREEN batch). Implements parent→hook→existing-local→function-set→distill cycle. Supports continuous evolution via darwin-skill mechanism.
 >
+> **L0 入口層（2026-12-09 分層重構）：** 本技能只做發現/索引與 task→hook 第一跳；技能治理（audit/inspect/revised/CRUD 編排）→ `skill-gvnor`（L1）；同步推送 → `push-router`（§6 SSOT）。
+>
 > **Option A 合併（2026-11-24）：** 統一入口責任吸收自 `skill-router`（Available skills 索引 + Routing 清單 + Repo sync rule），`skill-router` 已標為 DEPRECATED。
 
 ## 0. Self-developed Skills Index (absorbed from skill-router, 2026-11-24)

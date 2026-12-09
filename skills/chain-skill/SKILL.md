@@ -15,6 +15,10 @@ Review a collection of skills and refactor it into a non-redundant, modular
 hierarchy with clear parent-child relationships. The refactor itself must pass
 the same closed loop it teaches.
 
+## 分層架構（2026-12-09）
+
+L0 入口 `skill-family` → L1 治理編排 `skill-gvnor` → L2 能力（`audit-skill` 安全證據、`rev-skill` Gate 0–6/改名/邏輯檢查、`skill-crud` 生命週期、`impl-skill` 輕量沉澱、`writing-skills` 紀律 TDD、`chain-skill` 本鏈六階段）→ L3 同步 `push-router` §6（allow-list 由 `skill-timer` 擁有）。每層只 hook 下層，不重複 SSOT。
+
 ## Core invariant (the loop)
 
 Every skill change follows one loop. Do not skip a stage; do not add a stage

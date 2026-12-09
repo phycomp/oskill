@@ -119,6 +119,23 @@ Security scanning answers "is this skill safe?" — it does **not** answer "are 
 - [ ] Corrections written into `SKILL.md`
 - [ ] Audit + drift re-run
 
+## 6. Gate 0–6（更新既有技能的唯一閘門來源）
+
+> 本節為 Gate 0–6 的唯一規則來源（2026-12-09 分層重構還原；`skill-crud`/`skill-gvnor`/`skill-family` 只引用不重寫）。安全掃描細節委派 `audit-skill`，路由與證據組裝委派 `skill-gvnor`，本節只定閘門順序與放行條件。
+
+| Gate | 動作 | 放行條件 |
+|---|---|---|
+| Gate 0 Consent | 呈現精確 diff 提案，取得擁有者對**本輪提案**的明確肯定 | 無授權/沉默/舊授權 → 只做只讀報告 |
+| Gate 1 Pre-audit | `audit_skill.py <skill>` 產 pre report＋sha256 manifest | manifest 存在且可 `--verify` |
+| Gate 2 RED | 先寫會失敗的測試/契約（壓力情境或 grep 斷言）並目擊失敗 | RED 逐字紀錄在案 |
+| Gate 3 GREEN | 最小修正使測試轉綠；同步 SKILL.md 與實作一致 | GREEN 通過 |
+| Gate 4 Cleanup | 清 __pycache__/cache/opencode-stray 檔（勿刪 skill .pycall） | 工作樹僅預期檔 |
+| Gate 5 Re-audit + drift | 重跑 audit；`--verify` 對 pre manifest；非預期檔名出現即停查 | drift 僅預期檔 |
+| Gate 6 交付 | report＋manifest＋RED→GREEN＋consent＋drift 一併交付 | 缺任一證據不得宣稱完成 |
+
+Iron Law（三缺一停手）：完整 audit report（含 verdict）＋真實 sha256 manifest＋explicit consent。硬期限是降級交付觸發器，不是跳步理由。
+
+
 ## Delegation
 
 **Do not duplicate audit-skill's workflow here.** Instead:

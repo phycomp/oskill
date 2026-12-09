@@ -2,7 +2,7 @@
 name: push-router
 description: >
   推送／Git 家族 parent / 單一入口：依目標把 request route 到既有 push-*/\*-push/git-* child skill（通用目錄推 repo、Streamlit 部署、環境剖面上傳、logical commits 拆分、PAT/remote 除錯、ljg skills 同步、publish new repo、clone/pull、Paperclip 部署），本身不重複 child 的領域規則；chain-skill 六階段閉環 + darwin-skill 進化規則（E0-E3 / 9 維 rubric / keep-revert 棘輪）。Use when the user asks to push, commit and push, publish to GitHub, deploy Streamlit, push env-profile, sync skills to repo, clone/pull a repo, or which push/git skill to use, or the 鐵律「本機 commit 不 push、不設 remote」（除非明確要 push repo）, or credential repo must be pushed to a private repo (never public). 所有回覆／文件使用繁體中文（正體中文）。
-version: "1.2.0"
+version: "1.3.0"
 user-invocable: true
 ---
 
@@ -106,7 +106,18 @@ push-router 是推送／Git 家族的 **parent / 單一入口**：使用者提�
 
 E0–E3／9 維 rubric／keep-revert 棘輪的規則單一來源為 `darwin-skill`。本 router 不重複其實作；需要進化時 hook `darwin-skill`，依它的流程執行。
 
+## 6. 同步自研技能至 repo（SSOT，2026-12-09 自 skill-router 遷入）
+
+> 本節為「已更新自研技能何時/推哪/如何推」的唯一規則來源；`skill-router` 已降 thin alias，`skill-family` 只管索引不宣稱同步擁有權。執行推送仍受 §0 鐵律約束（無明確 push 意圖只本機 commit）。
+
+- **何時同步**：使用者明示 push/sync；或 allow-list 技能 `dirty`/`unpushed`（以 `git status --porcelain`＋`git log @{u}..HEAD` 為證據）。
+- **推哪（忌猜）**：技能自有 `origin` → 該 origin（`git remote get-url origin`）；無 remote 或使用者指定共用 repo → `phycomp/oskill` 的 `skills/<name>/`；目的地不明 → 先問，不挑「合理」預設。
+- **程序**：讀 allow-list（`~/.config/skill-timer/self-developed.list`，主詞彙定義 SSOT）→ 逐技能盤點 dirty/unpushed/synced/NO-GIT → 與遠端比對（本地較新才覆寫）→ scoped commit＋push（經 `push-repo` 安全引擎）→ 驗證 dirty=0/unpushed=0 → 回報 tally（repos/synced/dirty/unpushed）。
+- **護欄**：不猜 remote；不重複自研清單；第三方技能與 deprecated alias 不推；NO-GIT 非錯誤（使用者明示時走 oskill）。
+
+
 ## Version Log
+- 1.3.0 — 2026-12-09：分層重構承接 skill-router 的「同步自研技能至 repo」SSOT（何時/推哪/程序/tally），skill-router 同步降 thin alias。
 - 1.2.0 — 2026-11-25：新增 §0 第 6 點「credential repo 一律 private」：涉及 credential 的 repo 即使獲明確 push 授權，也必須 push 至 private repo，不得 push 至 public；private 不構成了秘密值入 repo 的授權。補 description 觸發詞與 version；rev-skill RED 6→GREEN 6/6。
 - 1.1.0 — 2026-11-25：新增 §0 鐵律（優先於一切）：除非明確要求 push repo，否則本機 commit 不 push、不設 remote；補 description 觸發詞與 version。
 - 1.0.0 — 2026-11-24：初始建立。以 chain-skill 六階段 + darwin-skill 進化規則重構 push 家族（push-* 3 + *-push 4 + git-* 2，共 9 child）；明確 parent/child、need-based predicate、children 邊界語意、跨家族父節點表、E0-E3 進化棘輪。

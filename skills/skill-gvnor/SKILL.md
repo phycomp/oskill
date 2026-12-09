@@ -9,7 +9,7 @@ description: Use when 要建立、審查、稽核、修正、改名、退役或�
 
 `skill-gvnor` 是技能治理家族的 **parent / 單一入口**。它把三條血統——`writing-plans`（施工圖）、`writing-skills`（TDD 生產技能）、`using-superpowers`（載入紀律）——的產出，編排成四種可稽核能力：**audit / inspect / revised / CRUD**。
 
-本檔**只做「目標 → hook 既有技能」決策與證據組裝**，不重複任何 child 的規則全文。實際的安全掃描、載入核實、RED→GREEN 修正、生命週期治理，分別由 hooked child 承接。
+本檔為 **L1 治理編排層**（上游 L0：`skill-family` 入口；下游 L2 能力：`audit-skill`/`rev-skill`/`skill-crud`/`impl-skill`/`chain-skill`），**只做「目標 → hook 既有技能」決策與證據組裝**，不重複任何 child 的規則全文。實際的安全掃描、載入核實、RED→GREEN 修正、生命週期治理，分別由 hooked child 承接。
 
 > 不重複全文是硬約束：`skill-crud` 的 R/U 章節已改為 hook 本檔與 `rev-skill`；若又在本檔重寫一遍 Gate 0–5，就重蹈 drift 風險。
 
