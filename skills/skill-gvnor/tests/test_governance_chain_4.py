@@ -1,0 +1,16 @@
+import pathlib, sys
+B=pathlib.Path("/home/josh/oskill/skills")
+def r(n): return (B/n/"SKILL.md").read_text(encoding="utf-8")
+fails=[]
+gv=r("skill-gvnor")
+if "入口" not in gv or "impl-skill" not in gv: fails.append("gvnor 未宣告入口/impl 落點")
+if "audit-skill" not in gv: fails.append("gvnor 未指向 audit 終端")
+impl=r("impl-skill")
+if "退役" not in impl: fails.append("impl-skill 未吸收 crud 退役程序")
+crud=r("skill-crud")
+if len(crud.splitlines())>=40: fails.append("skill-crud 未降 thin alias")
+chain=r("chain-skill")
+if len(chain.splitlines())>=40: fails.append("chain-skill 未降 thin alias")
+for f in fails: print("RED:",f)
+print("GREEN" if not fails else "")
+sys.exit(1 if fails else 0)

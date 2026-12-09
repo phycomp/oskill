@@ -98,3 +98,11 @@ description: Use when [specific triggering conditions/symptoms]
 - **Over-bundling:** inline simple content; add files only for reusable tools/heavy refs.
 - **Skipping real-environment verification:** for IME/network/GUI/system setup, confirm on the target/native environment, not only WSL or theory.
 - **Using `impl-skill` for discipline skills:** switch to full `writing-skills` TDD when compliance under pressure matters.
+
+## 生命週期與退役（2026-12-09 精煉：吸收 skill-crud C/D）
+
+本技能為治理鏈的「建立/沉澱」站（`skill-gvnor` 入口 → 本技能 → `audit-skill` 把關），同時承接原 `skill-crud` 的 Create 與 Delete：
+
+- **Create**：走上方 Workflow；紀律型（agent 壓力下跳規則）升級完整 TDD（壓力情境＋合理化表），輕量路徑不得冒充。
+- **Delete/退役**：先由擁有者決定「保留 thin alias」或「整體移除」→ 先改 allow-list SSOT（`~/.config/skill-timer/self-developed.list` 刪名）→ 同步索引（`skill-family`/`chain-skill` 退役後以 `skill-gvnor` 為準）→ `grep -rl "<name>"` 清引用 → 歷史 changelog 保留不改寫 → 交付前寫 task-changelog 三處（logs＋log-index＋CHANGELOG）。
+- **Update/Review**不在本技能：走 `rev-skill` Gate 0–6（入口同為 `skill-gvnor`）。

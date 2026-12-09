@@ -5,6 +5,8 @@ description: MANDATORY security gate for ANY agent skill work — develop, find,
 
 # Safe Skill Workflow
 
+> **治理鏈終端（2026-12-09）：** 本技能為精煉後治理鏈的最後一站（`skill-gvnor` 入口 → `impl-skill`+`rev-skill` → 本技能把關）；任何建立/修訂完成後，須經本技能 verdict 才得交付。
+
 Before developing or installing ANY skill, follow this workflow. Do not skip steps.
 
 ## Step 1: Clarify Intent (ask the user)

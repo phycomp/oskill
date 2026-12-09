@@ -13,6 +13,10 @@ description: Use when 要建立、審查、稽核、修正、改名、退役或�
 
 > 不重複全文是硬約束：`skill-crud` 的 R/U 章節已改為 hook 本檔與 `rev-skill`；若又在本檔重寫一遍 Gate 0–5，就重蹈 drift 風險。
 
+> **入口宣告（2026-12-09 精煉至四站）：** 本技能為技能治理鏈的**唯一入口**。鏈：`skill-gvnor`（入口/編排/evidence）→ `impl-skill`（建立+沉澱+退役）＋`rev-skill`（修訂/改名/邏輯檢查，依 goal 二選一）→ `audit-skill`（終端安全把關）。`skill-crud`/`chain-skill`/`writing-skills` 已降 thin alias 併入本鏈；`skill-family`/`push-router`/`skill-timer` 為鏈外領域/基礎設施，不計入治理鏈。
+>
+> **六階段閉環摘要（吸收 chain-skill）：** ①Usage scenario 盤點 ②Strict logic（rev 邏輯檢查）③Doc compliance ④Code compliance（開真實 app.py 核對）⑤Need-based hook（依 goal 非名稱）⑥Distill 回寫 SSOT＋重跑 audit；未回寫即未閉環。
+
 ## Iron Law（優先於一切）
 
 修改既有技能的**任何一個位元組**前，必須同時具備：
@@ -55,7 +59,7 @@ description: Use when 要建立、審查、稽核、修正、改名、退役或�
 | 從 spec 導入技能到專案／多步驟施工 | `writing-plans`（self-review 五點）→ `executing-plans` | 只是寫 SKILL.md → `writing-skills` |
 | 外部技能尋找／安裝／發布 | `audit-skill`（安全閘＋verdict） | 本機 develop → `rev-skill` 直接呼叫腳本 |
 | 安全稽核／manifest／drift | `python3 ~/.agents/skills/audit-skill/scripts/audit_skill.py <skill> --name <n> --outdir ~/skill-reports`；`--verify <manifest> <skill>` | 邏輯一致性 → `rev-skill` L1–L8 |
-| 邏輯一致性／技能鏈盤點 | `rev-skill` L1–L8 ／ `chain-skill`（六階段） | 安全掃描 → `audit-skill` |
+| 邏輯一致性／技能鏈盤點 | `rev-skill` L1–L8 ／ `rev-skill` 邏輯檢查＋本技能六階段摘要 | 安全掃描 → `audit-skill` |
 | 修正／更新既有技能 | `rev-skill` Gate 0–6（Iron Law＋consent） | 全新技能 → `writing-skills` |
 | 技能改名 | `rev-skill` Rename ＋ `chain-skill` D（同步 allow-list／索引） | 本輪別名僅文件化 |
 | 技能退役 | `skill-crud` D（清引用＋changelog） | 保留 thin alias 時先決定去留 |
