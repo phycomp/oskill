@@ -1,7 +1,7 @@
 ---
 name: envprof-evolve
 description: 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push gate、或從 session 沉澱提案；非 router，不新增決策，不改 Q1–Q42。
-version: "1.4.0"
+version: "1.5.0"
 ---
 
 # envprof-evolve — 技能流程進化 SOP
@@ -35,6 +35,21 @@ version: "1.4.0"
 | strong-coupled | 不可單獨使用 | 共用契約＋需要上下文＋互為前置 |
 
 三項證據逐條查：能否單獨使用、是否共用契約、是否需要上下文。
+
+
+## 進化泳道入口（2026-12-09 混合架構：吸收 evolv-router）
+
+本技能為**進化泳道的入口**（上游仍為 `skill-gvnor` 總入口裁決寫入；本節只裁決進化流程內事項）：
+
+| 目標 | 落點 |
+|---|---|
+| E0 體檢/排序 | `darwin-skill`（`check --json --top`，G4） |
+| E1–E3 執行/棘輪/holdout | `evolv-skill`（L1 執行件） |
+| 進化規則來源（9 維 rubric、E0–E3 定義） | `darwin-skill`（SSOT，本技能不複製） |
+| 技能集合重構/建鏈 | `skill-gvnor` 六階段摘要＋`references/chain-refactor-appendix.md` |
+| 寫入技能位元組 | 回 `skill-gvnor` → `rev-skill` Gate 0–6 → `audit-skill` |
+
+`evolv-router` 已降 thin alias 指向本節；舊進化觸發詞一律經本泳道，不再經第二入口。
 
 ## G0 — 範圍鎖定
 
@@ -151,3 +166,5 @@ session 側寫分兩層，**不得混層**：
 Logic check: 2026-11-30 (envprof-evolve 治理缺口修補 + δ1–δ4 + rename) — 比照 `~/skill-reports/audit-skill-chain-governance-20261130.md` 建議 2–5 收斂：補 version、Entry 反向錨點（指向真正 parent `skill-family`，非 `evolv-router`）、與 evolv-router 邊界、G2 drift 與 `dev-skill:D5` 對帳、allow-list 註冊；再依 MetaSkill-Evolve proposal 2026-11-30 套用 δ1（人／工作語意層 + session 提煉紀律）、δ2（MetaSkill-Evolve 進化章節）、δ3（G6 session→proposal→人工核准→rev-skill + trace）、δ4（MANIFEST 宣告由 N/A 改為已建立 + 兩向 comm）；末依 rev-skill Rename Capability 由 `envprof-evol` 更名為 `envprof-evolve`（完全移除舊名、無 alias），同步 parent `skill-family`（3 處）、`dev-skill` L91、allow-list、meta-skill 自稱與 trace branch。version 1.1.0→1.2.0（δ）→1.2.1（rename）。未改 Q1–Q42、未新增 router、未碰 env-profile repo 既有 `M profile/portable.md`、未 push／建 automation。Gate 0 explicit consent（「核准 1, 2」＋「完全移除舊名／全部同步」）；Gate 1 pre audit 14/100 LOW SAFE（4–5 AE4 誤報已 triage）；Gate 2 RED 8/8 failed；Gate 3 GREEN；Gate 5 drift verify；rename Gate 1 rename-pre 基線 + re-audit。
 
 Logic check: 2026-12-09 (SSOT 同步鐵律沉澱) — 新增鐵律 5：environment-profile.md 慣例層更新必定同步 profile/portable.md 並經 G7 push；主機快照層不回寫。比對當下生成檔內嵌慣例與 repo portable.md 差集 0，無待同步項、未 push。
+
+Logic check: 2026-12-09 (混合架構) — 升為進化泳道入口吸收 evolv-router 路由表；寫入裁決仍歸 skill-gvnor/rev-skill，evolv-router 同步降 alias。

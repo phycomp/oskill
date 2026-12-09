@@ -51,7 +51,7 @@ version: "1.3.3"
 | `mindmap-viz` | Draw mindmap SVG + XML validate (child) | none (child; hooked by `viz-router`) |
 | `skill-family` | Closed-loop family router (parent; goal→hook, darwin evolution) | `viz-router`, `social-router`, `push-repo`, `topic-distill`, `sci-sediment` (by goal) |
 | `envprof-evolve` | env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化 SOP（非 router，不改 Q1–Q42） | `audit-skill`, `darwin-skill`, `skill-family` (G0–G7 既有流程；不新增 router) |
-| `evolv-router` | 進化家族 parent / 單一入口（goal→hook，darwin evolution；S0-S6/E0-E3/A19/A20/holdout/rollback/人審） | `evolv-skill`（L1 執行）；`darwin-skill`（規則來源）；`skill-gvnor`（六階段閉環摘要）；`skill-gvnor`（修改技能檔案時治理） |
+| `evolv-router` | DEPRECATED thin alias → `envprof-evolve` 進化泳道入口 | `envprof-evolve` |
 | `chain-skill` | DEPRECATED thin alias → `skill-gvnor` 六階段摘要＋`references/chain-refactor-appendix.md` | `skill-gvnor` |
 | `dev-skill` | 技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步（2026-11-26） | `skill-family`（建 parent）；`skill-gvnor`（建鏈／六階段，附錄見其 references）；`skill-timer` allow-list（SSOT）；`task-changelog`（異動日誌）；本機 develop 不 hook `audit-skill` |
 | `refactor-skill` | Refactor a skill collection into modular parent-child chains | `chain-skill` |
