@@ -151,6 +151,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 1. **`selectbox → radio`（強制）**：所有單選/選擇控制一律用 `st.radio` / `st.sidebar.radio`，**禁止 `st.selectbox`**（不限 sidebar）。subtopics 置 sidebar `st.sidebar.radio(..., horizontal=True)`；需提供可識別標籤與穩定 `key`。
 2. **直接呈現（不折疊）**：可折疊/輔助區塊一律直接呈現，或改用 `st.container`／`st.tabs`；不另做折疊包裹。
 3. **`use_container_width` → `width`（強制）**：禁止 `use_container_width`。`True -> width='stretch'`，`False -> width='content'`。
+4. **搜尋列放 sidebar（強制）**：全文搜尋／關鍵字輸入一律用 `st.sidebar.text_input(...)`（附穩定 `key`），不放主內容區；搜尋結果呈現於內容區。理由：sidebar 是全域控制區（主題選擇、模式、搜尋），內容區只做呈現。
 
 ### C. 版面慣例與數學符號呈現
 - 左右欄：`left, right = st.columns([3, 7])`（或依情境調整）；左欄 radio 選擇，右欄內容呈現。
