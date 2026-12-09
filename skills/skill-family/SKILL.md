@@ -33,7 +33,7 @@ version: "1.3.3"
 | `assign-maus` | Deploy/assign OpenMausBot bots and tasks | none |
 | `audit-skill` | Security gate for external install/publish/re-review; 本機 develop 不 hook（2026-11-26） | none |
 | `rev-skill` | Discipline flow: review/fix/rename existing skill | `audit-skill` (security gate); audit → RED → GREEN → re-audit → drift |
-| `skill-crud` | 技能生命週期 C/R/U/D 單一入口（R/U 已 hook `skill-gvnor`，2026-11-26） | `skill-gvnor` (R/U 路由＋evidence bundle); `audit-skill` (安全證據); `rev-skill` (Gate 0–6); `chain-skill` (D 去重／索引同步); `task-changelog` (異動日誌) |
+| `skill-crud` | DEPRECATED thin alias → `impl-skill`（C/D）＋`rev-skill`（R/U） | `skill-gvnor`（入口） |
 | `skill-gvnor` | 技能治理家族 parent / 單一入口（audit／inspect／revised／CRUD 四能力 goal→hook；2026-11-27） | `audit-skill` (audit); `inspec-skill`＋`using-superpowers` (inspect); `rev-skill` (revised Gate 0–6); `skill-crud` (CRUD，R/U 已 hook 本技能); `writing-skills`／`writing-plans` (TDD 與施工圖); `chain-skill` (去重／索引同步) by goal |
 | `distill-router` | Distill/sediment family parent / single entry (goal→hook, darwin evolution) | `file-distill`, `topic-distill`, `sci-research-distill`, `sci-sediment`, `topic-viz`, `cangjie-skill`, `huashu-nuwa`, `impl-skill` (by goal) |
 | `topic-router` | topic + Obsidian knowledge-base family parent / single entry (goal→route/refer, darwin evolution) | `skill-seek` (direct); `obsidian-automation`, `obsidian-markdown`, `para-memory-files` (direct, main parent); `topic-distill` (refer→`distill-router`), `topic-viz` (refer→`viz-router`) |
@@ -51,9 +51,9 @@ version: "1.3.3"
 | `mindmap-viz` | Draw mindmap SVG + XML validate (child) | none (child; hooked by `viz-router`) |
 | `skill-family` | Closed-loop family router (parent; goal→hook, darwin evolution) | `viz-router`, `social-router`, `push-repo`, `topic-distill`, `sci-sediment` (by goal) |
 | `envprof-evolve` | env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化 SOP（非 router，不改 Q1–Q42） | `audit-skill`, `darwin-skill`, `skill-family` (G0–G7 既有流程；不新增 router) |
-| `evolv-router` | 進化家族 parent / 單一入口（goal→hook，darwin evolution；S0-S6/E0-E3/A19/A20/holdout/rollback/人審） | `evolv-skill`（L1 執行）；`darwin-skill`（規則來源）；`chain-skill`（閉環治理）；`skill-gvnor`（修改技能檔案時治理） |
-| `chain-skill` | Review/refactor skill collections into parent-child chains | none |
-| `dev-skill` | 技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步（2026-11-26） | `skill-family`（建 parent）；`chain-skill`（建鏈／六階段）；`skill-timer` allow-list（SSOT）；`task-changelog`（異動日誌）；本機 develop 不 hook `audit-skill` |
+| `evolv-router` | 進化家族 parent / 單一入口（goal→hook，darwin evolution；S0-S6/E0-E3/A19/A20/holdout/rollback/人審） | `evolv-skill`（L1 執行）；`darwin-skill`（規則來源）；`skill-gvnor`（六階段閉環摘要）；`skill-gvnor`（修改技能檔案時治理） |
+| `chain-skill` | DEPRECATED thin alias → `skill-gvnor` 六階段摘要＋`references/chain-refactor-appendix.md` | `skill-gvnor` |
+| `dev-skill` | 技能開發編排 SOP：一次建立新技能＋parent-child 鏈＋allow-list／交叉索引／changelog 同步（2026-11-26） | `skill-family`（建 parent）；`skill-gvnor`（建鏈／六階段，附錄見其 references）；`skill-timer` allow-list（SSOT）；`task-changelog`（異動日誌）；本機 develop 不 hook `audit-skill` |
 | `refactor-skill` | Refactor a skill collection into modular parent-child chains | `chain-skill` |
 | `rmbkgrnd-windows` | Windows 11 背景自啟清理與還原（Run／啟動資料夾／登入觸發排程／自動服務；只降級不刪除，每筆讀回） | 無下層 hook；提權靠 `Start-Process -Verb RunAs`，腳本 `scripts/audit|trim|restore.ps1` |
 | `social-router` | Orchestrate social content loop (produce → publish → feedback) | platform skills (by goal) |
@@ -75,44 +75,19 @@ version: "1.3.3"
 - Session 列舉／匯出 Markdown／跨 session 關鍵字檢索／輪詢監看新訊息 → `sssn-router` (parent) → `sssn-seek` / `sssn-watch` by goal。
 - Visualizing skill hierarchy → `viz-router`
 - Topic distill/visualization, Obsidian notes/PARA memory, knowledge base → `topic-router` (parent)；`topic-distill` 主父 `distill-router`、`topic-viz` 主父 `viz-router`（本 router 僅命名入口轉介）；obsidian-* 直接 hook。
-- Skill governance (建立／審查／稽核／修正／改名／退役／選用 agent skill, 或 router 正要自己用 shell 硬做技能任務) → `skill-gvnor` (parent, goal→hook 單一入口) → `audit-skill` / `inspec-skill` / `rev-skill` / `skill-crud` / `chain-skill` / `writing-skills` / `writing-plans` by goal；統一 evidence bundle，不重複 child 規則全文。
+- Skill governance (建立／審查／稽核／修正／改名／退役／選用 agent skill, 或 router 正要自己用 shell 硬做技能任務) → `skill-gvnor` (parent, goal→hook 單一入口) → `impl-skill` / `rev-skill` / `audit-skill` / `inspec-skill` by goal（建立→impl、修訂→rev、安全→audit）；統一 evidence bundle，不重複 child 規則全文。
 - Reviewing/refactoring skills → `chain-skill`
 - 優化個人技能流程／延續 env-profile 重構／跑 audit·darwin·push gate／從 session 沉澱提案 → `envprof-evolve`（SOP，不新增 router）
 - 設計/執行進化演算法、產生進化能力、驗證進化能力、改進演算法、技能進化閉環 → `evolv-router` (parent) → `evolv-skill`（執行）/ `darwin-skill`（規則來源）/ `chain-skill`（閉環治理）by goal。
 - Refactoring a skill collection → `refactor-skill`
 - Social content loop (produce / publish / feedback) → `social-router`
 - Text/Markdown → PPTX/docx, or editing an existing .pptx → `txt-router` (parent) → `txt-proc` / `pptx-manipulation` by goal; `text2pptx-pipeline` deprecated (not hooked)
-- **Syncing updated skills to a repo → this skill (single source of truth)**
+- **Syncing updated skills to a repo → `push-router` §6 (SSOT)**：本技能只轉介，不擁有同步規則。
 - Determining "self-developed" → `skill-timer` allow-list (do not duplicate here)
 
-### Repo Sync Rule (absorbed from skill-router, single source of truth)
+### Repo Sync（已遷移，2026-12-09 邊界清理）
 
-> **Repo SSOT**：`~/oskill`（`github.com/phycomp/oskill`，`main`）。`~/oskill-work` 自 2026-12-07 起 deprecated，僅供歷史追溯；完整治理規則見 `~/oskill/SSOT.md`。下列流程若與該檔衝突，以該檔為準。
-
-- **When to sync (REQUIRED triggers):**
-  | Trigger | Evidence |
-  |---|---|
-  | User explicitly asks to push / sync skills to a repo | their words |
-  | A self-developed skill is `dirty` or `unpushed` | `git status --porcelain` + `git log @{u}..HEAD` |
-  | A skill was edited and writing-skills deployment requires commit + push | `dirty` after the edit |
-- **Target selection (do not guess):**
-  | Condition | Target |
-  |---|---|
-  | Skill has its own `origin` remote | that `origin` (`git remote get-url origin`) |
-  | No remote, or user names a shared repo | `phycomp/oskill` → `skills/<name>/` |
-  | Destination ambiguous | ask before pushing; never pick a "reasonable" default |
-- **Procedure:**
-  1. Read the allow-list at `~/.config/skill-timer/self-developed.list`. This is the authoritative definition of "self-developed"; do not keep a second list.
-  2. Inventory every allowed skill: `git status --porcelain` and `git log @{u}..HEAD` → `dirty` / `unpushed` / `synced` / `NO-GIT`.
-  3. For each target, compare local against remote. Overwrite only when local is newer (e.g., updated stale references).
-  4. Commit with a scoped message, push, then verify `dirty=0 / unpushed=0` on every repo involved.
-  5. Report the tally: total repos, synced, dirty, unpushed.
-- **Guardrails:**
-  - Never guess the remote; `git remote get-url origin` is authoritative.
-  - Never duplicate the self-developed list — hook `skill-timer`'s allow-list.
-  - Never push third-party skills (`using-superpowers`, `writing-skills`) or deprecated aliases (`inspect-skill`).
-  - `NO-GIT` is not an error: use oskill when the user says so.
-  - A push is complete only after the tally shows zero dirty and zero unpushed.
+> 同步規則 SSOT 已遷至 `push-router` §6（何時/推哪/程序/tally）；repo 位置以 `~/oskill/SSOT.md` 為準。本技能僅保留轉介，不複製程序全文。
 
 ## 1. Parent Node — skill-family (目標 → hook 決策)
 

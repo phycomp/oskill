@@ -1,6 +1,6 @@
 ---
 name: skill-gvnor
-description: Use when 要建立、審查、稽核、修正、改名、退役或選用 agent skill，且意圖橫跨兩個以上技能治理技能（skill-crud / rev-skill / audit-skill / inspec-skill / chain-skill），或 router 正要自己用 shell/question 硬做技能任務 — 提供 goal→hook 單一入口與統一證據包。Triggers: 技能治理、技能稽核、改技能、技能審查、skill CRUD、技能 router、技能治理入口、skill-gvnor。所有回覆／文件使用繁體中文（正體中文）。
+description: Use when 要建立、審查、稽核、修正、改名、退役或選用 agent skill，且意圖橫跨兩個以上技能治理技能（impl-skill / rev-skill / audit-skill / inspec-skill），或 router 正要自己用 shell/question 硬做技能任務 — 提供 goal→hook 單一入口與統一證據包。Triggers: 技能治理、技能稽核、改技能、技能審查、skill CRUD、技能 router、技能治理入口、skill-gvnor。所有回覆／文件使用繁體中文（正體中文）。
 ---
 
 # Skill Governance Router — 技能治理單一入口
@@ -55,16 +55,16 @@ description: Use when 要建立、審查、稽核、修正、改名、退役或�
 
 | Goal | Hook（既有技能／指令） | Skip when |
 |---|---|---|
-| 全新技能、無 failure baseline | `writing-skills`（TDD：RED baseline → 最小 SKILL.md → GREEN/REFACTOR）→ `skill-crud` C | 既有技能改善 → `rev-skill` |
-| 從 spec 導入技能到專案／多步驟施工 | `writing-plans`（self-review 五點）→ `executing-plans` | 只是寫 SKILL.md → `writing-skills` |
+| 全新技能、無 failure baseline | `impl-skill`（RED-lite 證據 → 最小 SKILL.md → GREEN/真實環境驗證；紀律型升級見 `impl-skill/references/eval-and-microtest.md`） | 既有技能改善 → `rev-skill` |
+| 從 spec 導入技能到專案／多步驟施工 | `writing-plans`（self-review 五點）→ `executing-plans` | 只是寫 SKILL.md → `impl-skill` |
 | 外部技能尋找／安裝／發布 | `audit-skill`（安全閘＋verdict） | 本機 develop → `rev-skill` 直接呼叫腳本 |
 | 安全稽核／manifest／drift | `python3 ~/.agents/skills/audit-skill/scripts/audit_skill.py <skill> --name <n> --outdir ~/skill-reports`；`--verify <manifest> <skill>` | 邏輯一致性 → `rev-skill` L1–L8 |
 | 邏輯一致性／技能鏈盤點 | `rev-skill` L1–L8 ／ `rev-skill` 邏輯檢查＋本技能六階段摘要 | 安全掃描 → `audit-skill` |
-| 修正／更新既有技能 | `rev-skill` Gate 0–6（Iron Law＋consent） | 全新技能 → `writing-skills` |
-| 技能改名 | `rev-skill` Rename ＋ `chain-skill` D（同步 allow-list／索引） | 本輪別名僅文件化 |
-| 技能退役 | `skill-crud` D（清引用＋changelog） | 保留 thin alias 時先決定去留 |
+| 修正／更新既有技能 | `rev-skill` Gate 0–6（Iron Law＋consent） | 全新技能 → `impl-skill` |
+| 技能改名 | `rev-skill` Rename ＋ `impl-skill` 退役程序同步 allow-list／索引 | 本輪別名僅文件化 |
+| 技能退役 | `impl-skill` 退役程序（清引用＋changelog＋allow-list 先改） | 保留 thin alias 時先決定去留 |
 | 選用核實（正要自己硬幹） | `inspec-skill` The Scan ＋ `using-superpowers` | 已精準命中技能 → 直接 load 該技能 |
-| 部署前驗證 | `writing-skills` RED/GREEN ＋ `verification-before-completion` | — |
+| 部署前驗證 | `impl-skill` RED/GREEN（細節見 references/eval-and-microtest.md）＋ `verification-before-completion` | — |
 
 完整路由語意、邊界與呼叫指令見 `references/routing.md`；技能鏈深度重構（盤點表、建鏈、hook 準則、中文化轉換）見 `references/chain-refactor-appendix.md`（需要的才載入，2026-12-09 方案 A 補回）。
 
