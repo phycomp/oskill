@@ -1,7 +1,7 @@
 ---
 name: bible-tao
 description: Use when 使用者談聖經證道、聖經印證天道、美國神父證道、靈魂之門、聖靈與火施洗、真理聖靈/天命明師印證，或要檢視/展示聖經證道蒸餾成果與撰寫相關證道內容時。涵蓋以聖經經文印證大道、點道儀式、折紙演示（方舟/永生一點）的 7 個子主題蒸餾。所有回覆與產出文件使用繁體中文（正體中文）。
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Bible-TAO — 聖經證道（聖經印證天道）
@@ -41,7 +41,15 @@ version: 1.0.0
 3. 只呈現：sidebar 子主題選擇（`st.sidebar.radio`）、關鍵字搜尋、選定子主題全文。統計數字僅可出現在對話回覆的驗證證據中，不進展示頁面。
 4. 其餘架構慣例依 `toolkit-viz` SSOT A/B/C（單一入口、set_page_config 一次、禁 selectbox/expander/use_container_width）；展示位置在主題自有目錄，不進 `quantum_website`。
 
-驗證測試：`tests/test_bible_tao.py`（斷言展示頁無 `.metric(` 與「檔案盤點」、本檔含本規則）。
+驗證測試：`tests/test_bible_tao.py`（斷言展示頁無 `.metric(` 與「檔案盤點」、搜尋列在 sidebar、本檔含本規則）。
+
+演示工具：`demo/`（`app.py` ＋ `src/data.py` ＋ `src/views/topics.py`；同源讀 `references/`；uv 虛擬環境）。
+
+```bash
+cd ~/oskill/skills/bible-tao/demo
+uv venv .venv && uv pip install --python .venv/bin/python streamlit
+.venv/bin/streamlit run app.py
+```
 
 ## 與其他技能的關係
 
@@ -51,4 +59,5 @@ version: 1.0.0
 
 ## 版本
 
+- 1.1.0（2026-12-09）：演示工具重新開發於 `demo/`（uv 環境；搜尋列移入 sidebar 依 toolkit-viz SSOT.B.4；無盤點、無 metric；測試改指向新路徑並斷言 sidebar 元件）。
 - 1.0.0（2026-12-09）：初版。由 topic-distill「聖經證道」S5 沉澱建立；新增展示規則「不出現檔案盤點、不出現 metric」（使用者裁決），並同步移除檢視展示頁（`聖經證道_檢視展示/src/views/bible_sermon.py`）的 metric 列與盤點表。RED `tests/test_bible_tao.py` 先行失敗（盤點存在＋技能不存在）→ GREEN。
