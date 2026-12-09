@@ -329,6 +329,7 @@ PY
 - **`profile` 每次啟動都被改回只剩 `keyboard-us`** → 結構不完整（缺 `GroupOrder`／`DefaultIM` 指錯），或 rime addon 載入失敗被剔除 → 先看 log 有無 `Loaded addon rime`。
 - **Rime 有載入但選單沒有方案** → 部署失敗 → `rm -f ~/.local/share/fcitx5/rime/build/default.yaml` 後**重啟 fcitx5**（`fcitx5-remote -r` 不會重編，見 T6），或按 Ctrl+` →「重新部署」。
 - **verify 全綠、`state=2`，但按鍵原樣透傳、無候選窗** → Rime session 楔住 → 重啟 fcitx5（見 T15）。
+- **設定全綠但叫不出祥景聲、state 卡 1** → T17（啟用層問題，非 profile/schema）：先真實點擊 app 測試，再重新登入讓 startup 的 `chn-ime-start` 以正確 session 啟動，最後開 Debug log 抓 session 建立錯誤。
 
 ## 7. 日常使用
 

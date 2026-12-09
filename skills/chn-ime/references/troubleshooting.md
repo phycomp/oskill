@@ -236,6 +236,21 @@ chmod +x ~/.icewm/startup
 
 **防復發**：`~/.icewm/startup` 呼叫 `chn-ime-start`（canonical:`scripts/start-fcitx5.sh`）。它每次登入都會檢查 profile 是否仍有 `DefaultIM=rime` 與 rime 項目，壞了（例如 fcitx5 退出時把 profile 重建回只剩 `keyboard-us`）就自動修好再啟動，並把修復記錄寫入 `~/temp/fcitx5.log`。
 
+## T17. 設定全綠但祥景聲（xiangjingsheng）叫不出來：啟用層卡住（state=1）
+
+**實測症狀（2026-12-09）**：使用者反映打不出祥景聲。逐層核實結果——**設定層全數正確**：`default.custom.yaml` 與 `build/default.yaml` 的 `schema_list` 第一項皆為 `xiangjingsheng`；`build/` 三件產物（table/prism/reverse）齊備且為當日重編；`user.yaml` 的 `previously_selected_schema: xiangjingsheng`；profile 含 `DefaultIM=rime`＋rime 項目；`scripts/verify-ime.sh` 回 `CHN_IME_OK failures=0`（僅 WARN state=1）。
+
+但啟用層異常：`fcitx5-remote -s rime` 後 IM 為 rime，`fcitx5-remote -o`、`-t`、滑鼠點擊 gnome-terminal 後 `Ctrl+Space`、在 Gtk Entry 測試窗輸入字典內碼 `zi`，**state 恆為 1**、按鍵原樣透傳；log 僅 `Loaded addon rime` 一行，無任何 Rime session 紀錄（對照正常時 log 有大量 rime 行）。多次重啟 fcitx5（agent shell 啟動＋canonical `~/.local/bin/chn-ime-start`）結果相同。
+
+**判別**：設定全綠＋verify OK 卻叫不出來、且 `-o` 無效 → 不是 profile/schema/部署問題，屬 T15 的啟用層 session 鏈問題，但重啟未解（與 T15 不同）。
+
+**下一步（未驗證，依序）**：
+
+1. 在真實桌面點擊目標 app 視窗，按 `Ctrl+Space` 觀察候選窗（合成事件測試可能因焦點/worktree 環境不準確，不可據此定案）。
+2. 重新登入（經 icewm-session 的 `~/.icewm/startup` → `chn-ime-start` 在正確 session bus/context 啟動），再實測。
+3. 仍失敗時：`FCITX_LOG_LEVEL=Debug fcitx5 -d > ~/temp/fcitx5-debug.log 2>&1 &` 啟動一次，於真實 app 內按 `Ctrl+Space` 並打碼，檢視 debug log 是否有 rime session 建立/錯誤行，依錯誤行再對症（候選：userdb 損壞 → 停用 fcitx5 後備份並移除 `xiangjingsheng.userdb` 讓 Rime 重建；觸發鍵遭覆寫 → `fcitx5-configtool` 檢查 Hotkey/TriggerKeys）。
+
+
 ## 2. log 怎麼看
 
 ```bash
