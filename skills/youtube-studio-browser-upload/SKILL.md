@@ -12,7 +12,7 @@ description: Use when the user wants to upload a Short/video to YouTube Studio t
 1. **驗收 PASS？** 先確認 `output/<slug>/verify.json` 的 `verdict == PASS`。未 PASS → 拒絕上傳（交回 `shorts-acceptance`）。
 2. **目標頻道明確？** 設定 `channel_id`/`channel_name`（或等價欄位）必須指向目標頻道。Studio 當前頻道不符 → **中止**。
 3. **登入/profile 可用？** 需要已登入的瀏覽器 profile（參考：`browser_profile_dir` / `--login`）。不得索取密碼、不得輸出 cookie/profile 私密內容。
-4. **隱私與排程？** 預設 `unlisted`；不自動轉 `public`。`--publish-at` 在瀏覽器路線**不保證可靠**，只能視為風險/存證輔助；要可靠排程優先 `youtube-oauth-upload`。
+4. **隱私與排程？** **預設 `public`，影片上傳後直接公開**（使用者規則，2026-12-09 更新；先前預設 `unlisted` 已廢止）。`--publish-at` 在瀏覽器路線**不保證可靠**，只能視為風險/存證輔助；要可靠排程優先 `youtube-oauth-upload`。
 5. **能否承擔 UI 變動風險？** Studio selector/scrim/步驟可能改版；失敗時走 `shorts-upload-troubleshooting`，不要盲重試。
 
 ## 契約與指令（參考實作）
@@ -21,7 +21,7 @@ description: Use when the user wants to upload a Short/video to YouTube Studio t
 # 範例（~/ytauto）
 cd ~/ytauto
 python scripts/upload_browser.py --login                    # 一次性登入，profile 存於設定路徑
-python scripts/upload_browser.py --slug <slug>              # 需 verify PASS，預設 unlisted
+python scripts/upload_browser.py --slug <slug>              # 需 verify PASS，預設 public（2026-12-09 規則）
 python scripts/upload_browser.py --all
 python scripts/upload_browser.py --slug <slug> --debug      # 排查
 python scripts/upload_browser.py --slug <slug> --config .ytauto/config.json --workspace .
@@ -35,7 +35,7 @@ python scripts/upload_browser.py --slug <slug> --config .ytauto/config.json --wo
 
 - 入口/遮罩：可能需處理 `tp-yt-iron-overlay-backdrop` 的 pointer-events/scrim；被遮罩擋住時避免盲點擊。
 - 檔案輸入：Studio 可能使用動態 `input[type=file]` / file picker；依實作策略設定檔案。
-- 必填：標題/說明、**非兒少內容**（例如 `VIDEO_MADE_FOR_KIDS_NOT_MFK`）、可見度（`UNLISTED`）。
+- 必填：標題/說明、**非兒少內容**（例如 `VIDEO_MADE_FOR_KIDS_NOT_MFK`）、可見度（預設 `PUBLIC`，2026-12-09 規則）。
 - 步驟：DETAILS → VIDEO_ELEMENTS → CHECKS → VISIBILITY；以實際可見狀態判斷，不硬編等待。
 - 完成：需確認 `videoId`/Studio edit URL/可見度/標題等證據。
 

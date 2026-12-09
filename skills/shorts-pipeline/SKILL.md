@@ -1,6 +1,6 @@
 ---
 name: shorts-pipeline
-description: Use when the user wants to run or plan an end-to-end Short-form video pipeline (topic selection, production, acceptance, caption/upload packages, YouTube upload, scheduling/weekly ops) for a Traditional-Chinese investment/finance or similar channel, or asks to 選訂主題、製作 Shorts、驗收、產出上傳包、上傳影片（unlisted 預設）、每週更新、短影音流程、Shorts pipeline、upload/verify/schedule Shorts, especially when they need safe handoffs and stop-the-line rules.
+description: Use when the user wants to run or plan an end-to-end Short-form video pipeline (topic selection, production, acceptance, caption/upload packages, YouTube upload, scheduling/weekly ops) for a Traditional-Chinese investment/finance or similar channel, or asks to 選訂主題、製作 Shorts、驗收、產出上傳包、上傳影片（public 預設）、每週更新、短影音流程、Shorts pipeline、upload/verify/schedule Shorts, especially when they need safe handoffs and stop-the-line rules.
 ---
 
 # Shorts Pipeline（端到端調度）
@@ -12,7 +12,7 @@ description: Use when the user wants to run or plan an end-to-end Short-form vid
 1. **目標是什麼？** 選題/寫規格 → `shorts-production`；已有成品要檢查 → `shorts-acceptance`；要上傳 → 先確認驗收 PASS，再選上傳路線。
 2. **上傳路線？** 有可用 Studio 瀏覽器登入 profile 且接受 UI 風險 → `youtube-studio-browser-upload`。有自有 OAuth 用戶端且授權可用 → `youtube-oauth-upload`。都不穩或要人工發佈 → 使用 `upload_package/` 手動上傳。卡住時 → `shorts-upload-troubleshooting`。
 3. **排程？** `publishAt` 僅規範欄位/語意與範本；**不自動部署排程器**。API 路線才較可控，瀏覽器路線排程不可靠。
-4. **隱私預設？** 一律 `unlisted`（或專案設定的 `privacy_default`）；**不自動轉 public**，金融/敏感內容需人工確認。
+4. **隱私預設？** 一律 `public`（或專案明確設定的 `privacy_default` 覆寫）——**影片上傳後直接公開**（使用者規則，2026-12-09 更新；先前 `unlisted` 預設已廢止）。驗收 PASS 仍為上傳前置閘門，不因改公開而跳過。
 
 ## 端到端流程（交棒順序）
 
@@ -23,7 +23,7 @@ description: Use when the user wants to run or plan an end-to-end Short-form vid
       ↓ 交棒 shorts-acceptance
 [3] 驗收 → verify.json + 報告；verdict 必須 PASS
       ↓ PASS 才可繼續；FAIL 拒絕上傳並回到 [1]/[2]
-[4] 上傳包/上傳 → 依路線交棒 browser 或 oauth skill；預設 unlisted
+[4] 上傳包/上傳 → 依路線交棒 browser 或 oauth skill；預設 public（直接公開）
       ↓ 寫入 upload_result.json / upload_summary.json
 [5] 核對 → Studio/YouTube 連結、隱私、標題、頻道、排程狀態
 [6] 留言/社群/週報 → 依專案 ops 流程（非本技能自動執行）
@@ -39,7 +39,7 @@ cd ~/ytauto
 make build                              # 或 python scripts/make_shorts.py --all|--slug <slug>
 python scripts/verify_shorts.py --all   # 必須 PASS 才可上傳
 python scripts/upload_browser.py --login
-python scripts/upload_browser.py --slug <slug>   # unlisted, 需 PASS
+python scripts/upload_browser.py --slug <slug>   # public（直接公開）, 需 PASS
 python scripts/upload_youtube.py --check
 python scripts/upload_youtube.py --slug <slug> --dry-run
 ```

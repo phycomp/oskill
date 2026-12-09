@@ -8,7 +8,7 @@
 | 項目 | 值 |
 |---|---|
 | 標題 | 創新量子商業模式：QCaaS、次系統與PQC遷移一次看懂 |
-| 連結 | https://youtu.be/cuJQPNN4ols （unlisted，API 回查 `uploadStatus=processed`、`PT6M35S`） |
+| 連結 | https://youtu.be/cuJQPNN4ols （public，API 回查 `uploadStatus=processed`、`PT6M35S`；2026-12-09 依「影片上傳直接 public」規則由 unlisted 改公開並回查確認） |
 | 頻道 | 呂俊興 |
 | 規格 | 1920×1080、h264+aac、6 分 35 秒、9 場景 |
 | 縮圖 | 已設定（1280×720，API `thumbnails.set` 成功） |
@@ -37,5 +37,5 @@
 ## 上傳流程備考
 
 - 本機 `~/ytauto` 與 `~/.config/ytauto` 不存在，憑證取自本機備份 `~/bkupUleam/.config/ytauto/`；兩份 token 的 refresh 皆 `invalid_grant`，已以 InstalledAppFlow 重新授權成功（瀏覽器 profile 已登入），新 token 存於 `~/temp/innobiz-quantum-video/creds/token.json`。
-- 上傳腳本 `upload_api.py`（於 temp 目錄，未入版控以免夾帶憑證路徑細節的複製風險）：`videos.insert` 多段續傳 + `thumbnails.set`，預設 `unlisted`。
-- 若要改公開：在 YouTube Studio 將此片改為公開即可（API 亦可 `videos.update` 設 `privacyStatus=public`）。
+- 上傳腳本 `upload_api.py`（於 temp 目錄，未入版控以免夾帶憑證路徑細節的複製風險）：`videos.insert` 多段續傳 + `thumbnails.set`，預設 `public`（2026-12-09 規則）。
+- 公開流程：上傳後直接 public；如需調整，以 API `videos.update` 設 `privacyStatus` 並回查確認。

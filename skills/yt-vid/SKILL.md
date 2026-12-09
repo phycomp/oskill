@@ -158,6 +158,7 @@ Mix broad + specific: `quantitative trading`, `algorithmic trading`, `Python`, `
 - [ ] Description 200+ words
 - [ ] Tags 5-8
 - [ ] Subtitles added
+- [ ] Privacy set to **public** on upload（直接公開；2026-12-09 規則，先前 unlisted 預設廢止）
 - [ ] Scheduled for Friday 18:00
 - [ ] Community post / teaser prepared
 

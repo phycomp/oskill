@@ -13,7 +13,7 @@ description: Use when the user wants to upload or schedule a Short/video via the
 2. **憑證與路徑？** `client_secret_path`/`token_path` 由設定決定（CLI > env > 專案設定檔 > 預設）。參考相容預設：`~/.config/ytauto/client_secret.json`、`~/.config/ytauto/token.json`。**不得提交/列印憑證內容**。
 3. **授權狀態？** 先 `--check`/授權流程。若遇同意畫面驗證/Test users 阻擋（D1 歷史案例：`qcryo`）→ 停止，說明需在 Google Cloud 專案設定測試使用者/驗證狀態，或改走瀏覽器/手動上傳包。
 4. **頻道核對？** 授權後頻道必須等於目標 `channel_id`。不符 → **中止**，不宣稱成功。
-5. **隱私與排程？** 預設 `unlisted`。`publishAt`（ISO8601）僅在 API 路線較可控，且需符合 YouTube 規則（通常排程公開需合規隱私狀態與未來時間；實際以 API/Studio 結果為準）。
+5. **隱私與排程？** **預設 `public`，影片上傳後直接公開**（使用者規則，2026-12-09 更新；先前預設 `unlisted` 已廢止）。僅當專案明確設定其他 `privacy` 才覆寫。`publishAt`（ISO8601）僅在 API 路線較可控，且需符合 YouTube 規則（通常排程公開需合規隱私狀態與未來時間；實際以 API/Studio 結果為準）。
 
 ## 契約與指令（參考實作）
 
@@ -24,7 +24,8 @@ python scripts/upload_youtube.py --auth-manual      # 無瀏覽器/跨裝置
 python scripts/upload_youtube.py --auth             # 可開瀏覽器
 python scripts/upload_youtube.py --check            # 核對授權與目標頻道
 python scripts/upload_youtube.py --slug <slug> --dry-run
-python scripts/upload_youtube.py --slug <slug> --privacy unlisted
+python scripts/upload_youtube.py --slug <slug>                # 預設 public（2026-12-09 規則）
+python scripts/upload_youtube.py --slug <slug> --privacy public
 python scripts/upload_youtube.py --slug <slug> --privacy private --publish-at 2026-11-11T04:00:00Z
 python scripts/upload_youtube.py --all
 # 可選：--config .ytauto/config.json --workspace .

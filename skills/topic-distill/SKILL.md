@@ -50,7 +50,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 
 - `topic-post`：FB/YouTube 貼文格式細節與 find_docs.py 搜尋腳本（發布端專用）
 - `quantum-website`：Streamlit 推送、sync 閘門、token 驗證細節（原 push-streamlit，deprecated）
-- `ytauto`：YouTube OAuth 上傳（unlisted 預設）
+- `ytauto`：YouTube OAuth 上傳（public 預設，上傳後直接公開；2026-12-09 規則）
 - `gws-drive-upload`：Drive 上傳
 - 本 pipeline S5 的產物即知識型技能（範例：`topological-insulator`）
 
