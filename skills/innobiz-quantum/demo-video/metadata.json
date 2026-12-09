@@ -1,0 +1,7 @@
+{
+  "title": "創新量子商業模式：QCaaS、次系統與PQC遷移一次看懂",
+  "description": "量子電腦要擴大，第一個爆掉的不是晶片，而是佈線。本片用六個主題拆解「量子、演算法、物理」如何變成一門生意：QCaaS 四種計費單位與 IBM 損益平衡試算、QAOA 的古典基線誠實閘門、次系統與 HaaS 三層定價、量子傳輸線 C1–C6 驗證查核點、低溫供應鏈與保固冷卻功率、PQC 遷移工程與 QKD 混合架構、物理模擬量測服務化。\n\n章節：\n0:00 賣瓶頸，不賣整機\n0:34 六個主題地圖\n1:10 QCaaS 四種計費單位\n1:58 演算法的誠實閘門（QAOA）\n2:43 次系統與 HaaS\n3:28 傳輸線驗證 C1–C6\n4:09 低溫供應鏈版圖\n5:04 PQC 遷移工程與 QKD\n5:53 模擬量測服務化與總結\n\n資料來源：topic-distill 沉澱技能 innobiz-quantum（本機三目錄素材＋網路充實，檢索日 2026-12-09）。價格與市場數字為公開定價頁與廠商宣稱，引用時請註明口徑；本片不構成投資建議。\n\n#量子計算 #QCaaS #量子商業模式 #PQC #後量子密碼 #cryoCMOS",
+  "tags": ["量子計算", "quantum computing", "QCaaS", "量子商業模式", "PQC", "後量子密碼", "cryo-CMOS", "IBM Quantum"],
+  "privacy": "unlisted",
+  "madeForKids": false
+}

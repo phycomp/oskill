@@ -1,0 +1,59 @@
+{
+  "meta": [
+    {
+      "scene": 1,
+      "title": "創新量子商業模式",
+      "duration_s": 34.23,
+      "vo_chars": 114
+    },
+    {
+      "scene": 2,
+      "title": "六個主題地圖",
+      "duration_s": 35.96,
+      "vo_chars": 115
+    },
+    {
+      "scene": 3,
+      "title": "QCaaS：四種計費單位",
+      "duration_s": 48.11,
+      "vo_chars": 167
+    },
+    {
+      "scene": 4,
+      "title": "演算法的誠實閘門",
+      "duration_s": 45.32,
+      "vo_chars": 149
+    },
+    {
+      "scene": 5,
+      "title": "次系統與 HaaS",
+      "duration_s": 45.01,
+      "vo_chars": 145
+    },
+    {
+      "scene": 6,
+      "title": "傳輸線驗證：C1 到 C6",
+      "duration_s": 40.52,
+      "vo_chars": 126
+    },
+    {
+      "scene": 7,
+      "title": "低溫供應鏈版圖",
+      "duration_s": 55.21,
+      "vo_chars": 179
+    },
+    {
+      "scene": 8,
+      "title": "PQC 遷移工程",
+      "duration_s": 48.86,
+      "vo_chars": 153
+    },
+    {
+      "scene": 9,
+      "title": "模擬量測服務化",
+      "duration_s": 48.61,
+      "vo_chars": 163
+    }
+  ],
+  "total_s": 394.7
+}
