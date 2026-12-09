@@ -1,7 +1,7 @@
 ---
 name: innobiz-quantum
 description: 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 HaaS、量子傳輸線產學驗證（C1-C6 查核點/第三方量測 SOP）、低溫基礎設施供應鏈（稀釋制冷 vs ADR/cADR、鈮/氦風險、台灣 FPC 轉型）、PQC 遷移服務（CBOM盤點/FIPS 203-205）與 QKD 利基通路、物理模擬/量測顧問服務化（Q-Sim/Q-Test、Meep/FDTD、HPC混合架構）。Use when user asks about 量子商業模式, quantum business model, QCaaS, quantum cloud pricing, QAOA 商業化, cryo-CMOS 市場, 量子次系統, HaaS, 量子傳輸線 商業, 稀釋制冷 市場, Bluefors, Kiutra, ADR, PQC 遷移服務, 後量子密碼 商業模式, QKD 通路, 量子模擬服務, 量測服務, 護城河, moat, innobiz-quantum, or topic-distill outputs from /home/josh/三目錄/ （量子相關目錄）.
-version: 1.0.0
+version: 1.1.0
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -45,4 +45,5 @@ allowed-tools: Read, Grep, Glob
 
 ## 版本
 
+- 1.1.0（2026-12-09）：六子主題第二輪網路充實（官方定價損益平衡、冷端控制競爭者、Delft 規格基準、Bluefors 保固值與氦-3 長約、QKD+PQC 商用實證、Hyperion 市場調查），各檔新增「網路充實（第二輪）」段。
 - 1.0.0（2026-12-09）：初版。由 topic-distill S1-S5 從 `/home/josh/三目錄/` 量子相關目錄蒸餾，含 6 個子主題（QCaaS/演算法、次系統與 HaaS、傳輸線產學驗證、低溫供應鏈、PQC/QKD、模擬量測服務化）與 2026-12-09 網路充實。
