@@ -46,7 +46,7 @@ version: "1.5.0"
 | E0 體檢/排序 | `darwin-skill`（`check --json --top`，G4） |
 | E1–E3 執行/棘輪/holdout | `evolv-skill`（L1 執行件） |
 | 進化規則來源（9 維 rubric、E0–E3 定義） | `darwin-skill`（SSOT，本技能不複製） |
-| 技能集合重構/建鏈 | `skill-gvnor` 六階段摘要＋`references/chain-refactor-appendix.md` |
+| 技能集合重構/建鏈 | `skill-gvnor` 六階段摘要＋`skill-gvnor/references/chain-refactor-appendix.md` |
 | 寫入技能位元組 | 回 `skill-gvnor` → `rev-skill` Gate 0–6 → `audit-skill` |
 
 `evolv-router` 已降 thin alias 指向本節；舊進化觸發詞一律經本泳道，不再經第二入口。
