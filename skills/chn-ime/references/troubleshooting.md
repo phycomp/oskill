@@ -212,6 +212,32 @@ sleep 10; fcitx5-remote -s rime; fcitx5-remote -o
 
 > 注意：`verify-ime.sh` **無法**偵測本條（它只能驗證設定與行程狀態，楔住的 session 設定全都正確）。判別法就是「verify 全綠＋state=2＋實打透傳」三者同時成立。
 
+### T16 startx 重登後 fcitx5 完全沒在跑（startup 腳本無執行權限）
+
+**判因**：`~/.icewm/startup`（或等效的 WM startup）**沒有執行權限**時，`icewm-session` 會**靜默跳過**它，不會報錯。症狀是每次 startx 重登後 `pgrep -x fcitx5` 都是空的、`~/temp/fcitx5.log` 沒有被本次 session 覆寫（內容還停在舊 session），但 `~/.xinitrc` 的 IM 環境變數完全正確。
+
+**判別**（三項同時成立）：
+
+```bash
+ls -la ~/.icewm/startup                  # -rw-r--r-- → 沒有 x 權限
+pgrep -a thunar; pgrep -a geeqie         # startup 裡的其他程式也都沒跑
+stat -c '%y' ~/temp/fcitx5.log           # log 時間停在舊 session
+```
+
+**修法**：
+
+```bash
+chmod +x ~/.icewm/startup
+# 本次 session 立即補救（沿用 WM 的 session bus）
+WM=$(pgrep -x icewm | head -1)
+BUS=$(tr '\0' '\n' < /proc/$WM/environ | grep '^DBUS_SESSION_BUS_ADDRESS=' | cut -d= -f2-)
+DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS="$BUS" fcitx5 -d > ~/temp/fcitx5.log 2>&1 &
+sleep 3
+DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS="$BUS" fcitx5-remote -o   # 應回 2
+```
+
+之後再跑 `scripts/verify-ime.sh` 確認 `CHN_IME_OK`。下次 startx 起就會自動啟動。
+
 ## 2. log 怎麼看
 
 ```bash

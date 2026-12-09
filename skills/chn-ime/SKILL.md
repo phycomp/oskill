@@ -1,6 +1,6 @@
 ---
 name: chn-ime
-version: 1.3.0
+version: 1.3.1
 description: >
   在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）：
   套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及
@@ -88,6 +88,8 @@ if ! pgrep -x fcitx5 >/dev/null 2>&1; then
   fcitx5 -d >"$HOME/temp/fcitx5.log" 2>&1 &
 fi
 ```
+
+- **`startup` 必須有執行權限**（`chmod +x ~/.icewm/startup`）。沒有 `x` 時 `icewm-session` 會**靜默跳過**整個腳本，登入後 fcitx5（以及腳本內其他程式）都不會啟動，且沒有任何錯誤訊息。判別法見 troubleshooting T16。
 
 - **可靠備援：D-Bus activation**。套件提供 `/usr/share/dbus-1/services/org.fcitx.Fcitx5.service`，任何透過 D-Bus 連 fcitx 的 GTK／Qt app 都會把它叫起來。所以「登入後沒看到 fcitx5」不一定是壞的，第一次使用就會自動啟動。
 - 不要用 systemd user unit 取代上述機制（會拿不到 `DISPLAY`／session bus）。
