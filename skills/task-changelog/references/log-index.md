@@ -5,6 +5,14 @@
 
 | 日期 | 標題 | 類型 | 檔案 |
 |------|------|------|------|
+| 2026-12-09 | 沉澱 wifi-menu：wpa_supplicant conf → NM 切換與單一 supplicant | feature + docs | [logs/2026-12-09-wifi-menu.md](../logs/2026-12-09-wifi-menu.md) |
+| 2026-12-08 | icewm-mngr v1.2.0：Taskbar 列數設定（TaskBarDoubleHeight） | docs + fix | [logs/2026-12-08-icewm-taskbar.md](../logs/2026-12-08-icewm-taskbar.md) |
+| 2026-12-08 | icewm-mngr v1.1.0：icewm-apply 自動化腳本（設定後自動重啟） | feature + docs | [logs/2026-12-08-icewm-apply.md](../logs/2026-12-08-icewm-apply.md) |
+| 2026-12-08 | 沉澱 icewm-mngr：IceWM 設定、主題與重啟管理 | feature + docs | [logs/2026-12-08-icewm-mngr.md](../logs/2026-12-08-icewm-mngr.md) |
+| 2026-12-08 | arch-chrome v1.2.0：AUR 不通時以 Google 官方 rpm 自建安裝 | docs + feature | [logs/2026-12-08-arch-chrome-rpm.md](../logs/2026-12-08-arch-chrome-rpm.md) |
+| 2026-12-08 | 更名 flatpak-chrome → arch-chrome（舊名完全移除，無 alias） | refactor + docs | [logs/2026-12-08-arch-chrome-rename.md](../logs/2026-12-08-arch-chrome-rename.md) |
+| 2026-12-08 | 更新 flatpak-chrome：pacman 原生 chromium 與 flatpak Chrome 雙路徑 | docs + refactor | [logs/2026-12-08-flatpak-chrome-native.md](../logs/2026-12-08-flatpak-chrome-native.md) |
+| 2026-12-08 | 沉澱 flatpak-chrome：Flatpak Chrome 啟動、指令與除錯 | feature + docs | [logs/2026-12-08-flatpak-chrome.md](../logs/2026-12-08-flatpak-chrome.md) |
 | 2026-12-08 | 沉澱 flatpak-install：Flatpak／Flathub 安裝與修復 SOP | feature + docs | [logs/2026-12-08-flatpak-install.md](../logs/2026-12-08-flatpak-install.md) |
 | 2026-12-09 | 沉澱 chrome-install：Flatpak 安裝 Google Chrome 的範圍選擇、慢速監控與驗證 | feature + docs | [logs/2026-12-09-chrome-install.md](../logs/2026-12-09-chrome-install.md) |
 | 2026-12-09 | push-repo 沉澱：非互動排程推送憑證機制（常駐 askpass＋備份封存尋找程序） | docs | [logs/2026-12-09-push-repo-askpass.md](../logs/2026-12-09-push-repo-askpass.md) |

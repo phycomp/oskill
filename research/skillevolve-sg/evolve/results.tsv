@@ -1,0 +1,2 @@
+round_id	skill	parent_U	child_U	delta_U	verdict	reason	ts
+demo-audit-gate	audit-skill	0.000000	1.000000	+1.000000	keep	ΔU>0	2026-12-08T23:32:05Z

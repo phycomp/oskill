@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（77）
+## 清單（78）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -31,7 +31,7 @@ cd ~/oskill && bash bootstrap.sh
 | 10 | `publish-to-github` | (none) | Publish a local folder (skill, script, or project) to GitHub: initialize git, commit, create a public/private  |
 | 11 | `push-env-profile` | (none) | Use when 盤點本機工具/環境/個人設定後要製作成「可攜 OpenCode 環境剖面 kit」、要讓每台 session 自動載入剖面（auto-load profile）、要把剖面可攜到其它主機（environm |
 | 12 | `push-repo` | (none) | Use when the user wants a directory turned into its own git repository and pushed to a remote — 「把這個資料夾獨立成一個 r |
-| 13 | `push-router` | 1.2.0 | 推送／Git 家族 parent / 單一入口：依目標把 request route 到既有 push-*/\*-push/git-* child skill（通用目錄推 repo、Streamlit 部署、環境剖面上傳 |
+| 13 | `push-router` | 1.3.0 | 推送／Git 家族 parent / 單一入口：依目標把 request route 到既有 push-*/\*-push/git-* child skill（通用目錄推 repo、Streamlit 部署、環境剖面上傳 |
 | 14 | `push-hf` | (none) | Use when deploying to Hugging Face Spaces — hf CLI setup, Space creation/upload, build troubleshooting, and li |
 | 15 | `push-kaggle` | (none) | Use when publishing datasets or notebooks to Kaggle — dataset creation/versioning, notebook push, credentials  |
 | 16 | `push-streamlit` | 1.3.0 | Streamlit 網站推送技能：從本地開發 → GitHub 推送 → Streamlit Cloud / Hugging Face Spaces 部署，並可把主題文檔發布成 Kaggle Dataset；含 cred |
@@ -43,18 +43,18 @@ cd ~/oskill && bash bootstrap.sh
 | 22 | `llm-router` | 1.0.1 | LLM 家族 parent / 單一入口：依目標把 request route 到既有 LLM 相關 child skill（本機 LLM backend、雲端免費 LLM API 資源、LLM 驅動電磁／量子計算、ag |
 | 23 | `em-llm` | 1.1.0 | Use when the user wants to run local LLM-driven electromagnetic simulation, computation, Meep/FDTD script gene |
 | 24 | `env-profile-ops` | (none) | Use when setting up or updating the OpenCode environment profile kit (env-profile): clone, install, generate p |
-| 25 | `envprof-evolve` | 1.2.1 | 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push g |
-| 26 | `evolv-router` | 1.0.0 | 進化家族 parent / 單一入口：依目標把技能進化需求 route 到 evolv-skill（L1 執行）與 darwin-skill（E0-E3 / 9 維 rubric / keep-revert 棘輪規則來源 |
+| 25 | `envprof-evolve` | 1.5.0 | 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push g |
+| 26 | `evolv-router` | (none) | DEPRECATED thin alias（2026-12-09 混合架構併入 envprof-evolve）。 Use when 舊觸發詞「evolv-router」「技能進化閉環」命中時轉介至進化泳道入口。 |
 | 27 | `refactor-skill` | (none) | Use when reviewing and refactoring a collection of skills into a non-redundant, modular hierarchy with parent- |
 | 28 | `rmbkgrnd-windows` | 1.1.0 | Use when 要清掉 Windows 11 的背景常駐程式、開機自動啟動項、吃掉記憶體的常駐服務， 或反過來要還原這些變更：使用者說「背景程式太多」「開機一堆東西自己跳出來」「記憶體快滿了」 「LINE/Teams/ |
 | 29 | `repo-pull` | (none) | Use when cloning or updating a Git repository locally, especially environment-profile repos. Triggers on "git  |
 | 30 | `rev-skill` | (none) | Alias for audit-skill plus skill rename and top-to-bottom logic consistency checking. Use when the user asks t |
 | 31 | `sci-router` | (none) | Use when a scientific/physical topic must be routed across its lifecycle — local files + arXiv → references/pa |
-| 32 | `chain-skill` | (none) | Use when reviewing, refactoring, or modularizing a set of skills into explicit parent-child chains: analyze us |
-| 33 | `skill-crud` | (none) | Use when 要建立或退役 agent skill — 整合 skill-creator 的草稿/eval 迴圈、writing-skills 的 TDD 寫作紀律、writing-plans 的任務切分；Creat |
+| 32 | `chain-skill` | (none) | DEPRECATED thin alias（2026-12-09 精煉併入治理四站鏈）。 Use when 舊觸發詞「chain-skill」「refactor skills」「技能鏈重構」命中時轉介。 |
+| 33 | `skill-crud` | (none) | DEPRECATED thin alias（2026-12-09 精煉併入治理四站鏈）。 Use when 舊觸發詞「skill CRUD」「技能生命週期」命中時轉介，不要在本技能實作。 |
 | 34 | `skill-family` | 1.3.3 | Closed-loop skill family router / unified entry point to all self-developed skills (absorbed from skill-router |
-| 35 | `skill-gvnor` | (none) | Use when 要建立、審查、稽核、修正、改名、退役或選用 agent skill，且意圖橫跨兩個以上技能治理技能（skill-crud / rev-skill / audit-skill / inspec-skill |
-| 36 | `skill-router` | (none) | Use when you need a unified entry point to all self-developed skills, or when updated self-developed skills mu |
+| 35 | `skill-gvnor` | (none) | Use when 要建立、審查、稽核、修正、改名、退役或選用 agent skill，且意圖橫跨兩個以上技能治理技能（impl-skill / rev-skill / audit-skill / inspec-skill |
+| 36 | `skill-router` | (none) | DEPRECATED thin alias → skill-family（索引/入口）+ push-router（同步）。 Use when 舊觸發詞命中「skill router」「list my skills」「sy |
 | 37 | `search-repo` | (none) | Use when searching a GitHub repository for files, code, or content matching a keyword. Triggers on "search rep |
 | 38 | `skill-timer` | (none) | Schedule a weekly Sunday-22:00 systemd user timer that runs the self-developed skill logic-compliance chain an |
 | 39 | `social-router` | (none) | Use when the user wants social content handled as a closed loop — plan a post, produce copy and assets, publis |
@@ -84,7 +84,7 @@ cd ~/oskill && bash bootstrap.sh
 | 63 | `sculta-model` | 1.2.0 | 以 Sculta（純 Rust headless 3D 多面體建模引擎，原名 forma）進行本機 3D 建模： 用 Sculta-Pipe DSL 建出水密 3D 模型、strict 驗證不變式、產出 studio r |
 | 64 | `assign-box` | 1.1.0 | Use when assigning coding / research / browser tasks to the Simular "box" — a cloud Linux desktop with Chrome  |
 | 65 | `opencode-keybinds` | (none) | Use when editing, reviewing or debugging OpenCode TUI keyboard shortcuts in cli.json: a key combo does nothing |
-| 66 | `chn-ime` | 1.3.1 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
+| 66 | `chn-ime` | 1.3.2 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
 | 67 | `chrome-install` | (none) | Use when installing, reinstalling, repairing or verifying Google Chrome on Linux, especially as a Flatpak: `fl |
 | 68 | `flatpak-install` | 1.0.0 | Use when installing, updating, repairing or removing a GUI app on Linux via Flatpak/Flathub (Zoom、Chrome、Spoti |
 | 69 | `nvim-rc` | 1.0.0 | 在 Linux 維護 Neovim 設定（~/.config/nvim/init.vim）啟動健康： 棄用 API 警告（vim.tbl_flatten）、python3 provider 遺失（E319）、 py3fi |
@@ -96,6 +96,7 @@ cd ~/oskill && bash bootstrap.sh
 | 75 | `icewm-mngr` | 1.2.0 | Use when configuring or troubleshooting IceWM on Linux: editing the toolbar (adding an app like google-chrome) |
 | 76 | `innobiz-quantum` | 1.1.0 | 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 Haa |
 | 77 | `wifi-menu` | 1.3.0 | Use when configuring or switching wireless networks on this Arch Linux machine from wpa_supplicant-style `~/<n |
+| 78 | `xorg-wayland` | (none) | Use when 本機要把顯示從 Xorg 切到 Wayland、或要確認顯卡/面板能用的最高解析度， 包含 xrandr/EDID 原生模式判定、Hyprland 0.57 Lua 設定、Weston 巢狀測試、 以及 |
 
 ---
 

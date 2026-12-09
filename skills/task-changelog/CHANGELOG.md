@@ -4,6 +4,11 @@ task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [ref
 
 ## 2026-12-09
 
+- **沉澱 wifi-menu：wpa_supplicant conf → NM 切換與單一 supplicant** (`feature + docs`)
+  清除 3 個重複手動 wpa_supplicant 與殘留 dhcpcd（避免雙 IP），改由 NM 單一 supplicant 管理；開放剖面 `key-mgmt=none` 帶入空 WEP key 導致 `wpa_supplicant does not support WEP encryption`，改砍掉重建。自動化 `~/.local/bin/wifi-menu` 切換 redmi／asusNopass／TPE-Free；TPE-Free 204 與單一 supplicant 驗證 PASS。→ [完整日誌](logs/2026-12-09-wifi-menu.md)
+  - **wifi-menu v1.3.0**：auto 優先順序改為 asusNopass → TPE-Free → redmi；實測仍優先切到 ASUS_28mh98968（204、單一 supplicant）。
+  - **wifi-menu v1.2.0**：auto 優先順序改為 asusNopass → redmi → TPE-Free；實測 ASUS_28mh98968 可見時自動切換成功（192.168.50.215/24、204、單一 supplicant）。
+  - **wifi-menu v1.1.0**：新增 `auto` 優先順序自動切換（redmi → asusNopass → TPE-Free，AP 不可見時維持原連線）與 `--wait=N` 等待 AP；補 `version` frontmatter。auto／wait 實測 PASS（TPE-Free 204、單一 supplicant），drift verify 僅預期兩檔。
 - **沉澱 chrome-install：Flatpak 安裝 Google Chrome 的範圍選擇、慢速監控與驗證** (`feature + docs`)
   `flatpak install -y flathub com.google.Chrome` 失敗：flathub remote 同時存在 system 與 user，`-y` 不會回答 scope 選擇題。改用 `--user` 明確範圍；下載僅 64 kB/s、41%→46% 花 16 分鐘，一度誤判卡住，改以「進程存活 + log mtime」判斷後完成。以 `flatpak run --version` 與 exports 下 `.desktop` 驗證 158.0.8127.107。沉澱成 `chrome-install` v1.0.0（決策表／scope 安裝／慢速監控／三指令驗證／疑難排解／常見誤判）。→ [完整日誌](logs/2026-12-09-chrome-install.md)
 - **chn-ime v1.2.1：象鯨聲「無法啟動」= Rime session 楔住（T15）** (`fix + docs`)
@@ -23,6 +28,27 @@ task-changelog 的人類可讀入口。最新變更置頂；完整索引見 [ref
   本機是 startx + `~/.xinitrc` 體系，`~/.xprofile` 不被讀取；改寫 `~/.xinitrc` env 並註解 `gcin &`，於 `~/.icewm/startup` 啟動 fcitx5（另有 D-Bus activation 備援）。GTK3 Entry 實打 `zh` → 空白 → Enter 得 `'中'`；新增 T12（`max_code_length` 超過即放行成英文）與 T13（`fcitx5-remote` 回 1 = 英文模式）。→ [完整日誌](logs/2026-12-09-chn-ime.md)
 
 ## 2026-12-08
+
+- **icewm-mngr v1.2.0：Taskbar 列數設定（TaskBarDoubleHeight）** (`docs + fix`)
+  症狀「taskbar 合併成一個」：實測 TaskBar 1366x58（雙列）→ `TaskBarDoubleHeight=0` → 1366x30（單列）。技能新增 §4：xdotool 幾何高度作硬證據、設定法與相關 TaskBar 選項；章節順延、常見坑加「先量幾何再判定」。`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-icewm-taskbar.md)
+
+- **icewm-mngr v1.1.0：icewm-apply 自動化腳本（設定後自動重啟）** (`feature + docs`)
+  新增 `scripts/icewm-apply.sh`（`~/.local/bin/icewm-apply` symlink）：`icewm-apply [主題名]` 設定主題後自動 `icewm --restart` 並驗證；`--list`／`--help`；`DISPLAY` 自動補 `:0`；錯誤非零 exit。實測 --list（9 主題）、錯誤處理 exit=1、純重啟（PID 不變）、主題切換皆通過；`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-icewm-apply.md)
+
+- **沉澱 icewm-mngr：IceWM 設定、主題與重啟管理** (`feature + docs`)
+  新建 `icewm-mngr` v1.0.0：設定檔對照表（preferences／prefoverride／toolbar／menu／theme／startup）→ toolbar 格式（`prog 名稱 圖示 指令`，舊行只註解）→ 主題切換（`Theme="<目錄>/<檔>.theme"`）→ `icewm --restart`（soft restart 保持 PID）→ 常見坑與防護規則。`bootstrap.sh` 三目錄掛載、`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-icewm-mngr.md)
+
+- **arch-chrome v1.2.0：AUR 不通時以 Google 官方 rpm 自建安裝** (`docs + feature`)
+  新增 §2 原生安裝：AUR helper 正常路徑；AUR 主機不通（IPv6-only DNS＋TLS EOF、DoH IPv4 仍失敗）時以下載官方 rpm＋PKGBUILD（bsdtar、移除自動更新 cron、sandbox setuid）＋`makepkg -si`。已實裝 google-chrome 159.0.8154.58-1 並啟動驗證；wrapper 三選一、章節重編號；`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-arch-chrome-rpm.md)
+
+- **更名 flatpak-chrome → arch-chrome（舊名完全移除，無 alias）** (`refactor + docs`)
+  母本清單原位更名、鏡像同步、`SKILLS.md` 重生（74 列）、三目錄舊 symlink 移除並掛新名；frontmatter `name` 與觸發詞同步；非歷史交叉引用已無舊名。`check-governance.sh` failures=0；系統確認新名可用、舊名撤下。→ [完整日誌](logs/2026-12-08-arch-chrome-rename.md)
+
+- **更新 flatpak-chrome：pacman 原生 chromium 與 flatpak Chrome 雙路徑** (`docs + refactor`)
+  v1.0.0 → v1.1.0：查證 Arch 官方 repo 無 `google-chrome`（僅 AUR），原生用 `chromium`；`~/.local/bin/chrome` 改指向原生；flatpak Chrome 保留未卸載；SKILL.md 加入原生診斷、wrapper 二選一、既有工作階段判讀、雙實例分辨。`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-flatpak-chrome-native.md)
+
+- **沉澱 flatpak-chrome：Flatpak Chrome 啟動、指令與除錯** (`feature + docs`)
+  新建 `flatpak-chrome` v1.0.0：三層分流（安裝→`chrome-install`、通用 flatpak→`flatpak-install`、啟動/指令→本技能）＋`~/.local/bin/chrome` wrapper＋開窗驗證（exit=124 視為成功）＋常見坑（`pkill -f` 自傷、雙實例混淆、timeout 只殺 wrapper）。`bootstrap.sh` 掛載、`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-flatpak-chrome.md)
 
 - **沉澱 flatpak-install：Flatpak／Flathub 安裝與修復 SOP** (`feature + docs`)
   新建 `flatpak-install` v1.0.0：多安裝面（system＋user）歧義不變式 → 基準診斷 → 沿用安裝面安裝（`--noninteractive`、背景 log 放 `~/temp`）→ `flatpak run` 實測 → 故障表（多面 flathub、進度卡住、選單缺席、沙箱權限、更新／移除／repair）。`bootstrap.sh` 三目錄掛載、`check-governance.sh` failures=0。→ [完整日誌](logs/2026-12-08-flatpak-install.md)

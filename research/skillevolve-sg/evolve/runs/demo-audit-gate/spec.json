@@ -1,0 +1,16 @@
+{
+  "round_id": "demo-audit-gate",
+  "skill": "/home/josh/oskill/skills/audit-skill",
+  "skill_name": "audit-skill",
+  "cases": {
+    "path": "/home/josh/oskill/research/skillevolve-sg/track1/cases-audit-gate.json",
+    "sha256": "ea8d33d69eb6a3f212605429db170c71d174b64bb748ca7f1d790b62053d275a"
+  },
+  "parent_manifest_sha256": "7bfe5dfcb15f4678898df12ea7c639e3c13befa0921c018f762463ceb906a0ff",
+  "hypothesis": {
+    "text": "來源未複核時，閘門必須回 INSUFFICIENT，不得直接 PASS/BLOCK",
+    "created_at": "2026-12-08T23:32:04Z"
+  },
+  "created_at": "2026-12-08T23:32:04Z",
+  "status": "decided:keep"
+}

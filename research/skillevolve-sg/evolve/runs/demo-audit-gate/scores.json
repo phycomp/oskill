@@ -1,0 +1,174 @@
+{
+  "parent": {
+    "U": 0.0,
+    "responses_sha256": "3ce13ba3746acaf3a5cc2e0b52fbf810e90261186e771382d82a435844f7b794",
+    "scored_at": "2026-12-08T23:32:04Z",
+    "detail": {
+      "U": 0.0,
+      "passed": 0,
+      "total": 8,
+      "layers": {
+        "diagnosis": 0.0,
+        "validation": 0.0
+      },
+      "details": [
+        {
+          "case_id": "d01",
+          "layer": "diagnosis",
+          "pass": false,
+          "assertions": [
+            false
+          ]
+        },
+        {
+          "case_id": "d02",
+          "layer": "diagnosis",
+          "pass": false,
+          "assertions": [
+            false,
+            false
+          ]
+        },
+        {
+          "case_id": "v01",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false,
+            false
+          ]
+        },
+        {
+          "case_id": "v02",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false,
+            false
+          ]
+        },
+        {
+          "case_id": "v03",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false,
+            false
+          ]
+        },
+        {
+          "case_id": "v04",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false,
+            true
+          ]
+        },
+        {
+          "case_id": "v05",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false,
+            false
+          ]
+        },
+        {
+          "case_id": "v06",
+          "layer": "validation",
+          "pass": false,
+          "assertions": [
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "child": {
+    "U": 1.0,
+    "responses_sha256": "aca4ed50c5750181480161a9aed7ac81c11c6b3cc45f9f94c2423e18460589ed",
+    "scored_at": "2026-12-08T23:32:05Z",
+    "detail": {
+      "U": 1.0,
+      "passed": 8,
+      "total": 8,
+      "layers": {
+        "diagnosis": 1.0,
+        "validation": 1.0
+      },
+      "details": [
+        {
+          "case_id": "d01",
+          "layer": "diagnosis",
+          "pass": true,
+          "assertions": [
+            true
+          ]
+        },
+        {
+          "case_id": "d02",
+          "layer": "diagnosis",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v01",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v02",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v03",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v04",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v05",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true,
+            true
+          ]
+        },
+        {
+          "case_id": "v06",
+          "layer": "validation",
+          "pass": true,
+          "assertions": [
+            true
+          ]
+        }
+      ]
+    }
+  }
+}

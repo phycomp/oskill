@@ -1,0 +1,1 @@
+{"ts": "2026-12-08T23:32:05Z", "round_id": "demo-audit-gate", "skill": "audit-skill", "hypothesis": "來源未複核時，閘門必須回 INSUFFICIENT，不得直接 PASS/BLOCK", "delta_U": 1.0, "verdict": "keep", "gain": null}
