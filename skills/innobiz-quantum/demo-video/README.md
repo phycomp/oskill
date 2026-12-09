@@ -37,7 +37,10 @@
 
 ## 旁白核實紀錄（2026-12-09）
 
-核實既往分佈影片「量子金鑰分發 (QKD) — BB84 / 量子態編碼 / Eve 偵測」（`KOtXYekCow0`）的旁白方式：本機無該片製作專案原始檔，改以聲學比對——Whisper 轉錄首句（0–7.2s）後，以正確文本合成各候選聲線比對：
+核實既往分佈影片「量子金鑰分發 (QKD) — BB84 / 量子態編碼 / Eve 偵測」（`KOtXYekCow0`）的旁白方式，雙證據一致：
+
+1. **原始檔直接證據**：`~/bkupUleam/home-backup-20261204-160704/影音.tar.gz` 內 `影音/ytauto/scripts/make_short_voice.py`（及 transitions/sub 變體）皆以 `edge_tts.Communicate(text, voice)` 合成、預設 `--voice zh-TW-HsiaoChenNeural`；同 tarball 的 `output/qkd_hf_complete/upload_result.json` 其 videoId 即 `KOtXYekCow0`，其 content/metadata 無 voice 覆寫欄位，故套用預設聲線。
+2. **聲學複核**：Whisper 轉錄首句（0–7.2s）後，以正確文本合成各候選聲線比對：
 
 | | 時長 | 基頻中位數 | MFCC-DTW（越低越近） |
 |---|---|---|---|
