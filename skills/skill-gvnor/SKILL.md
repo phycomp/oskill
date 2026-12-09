@@ -66,7 +66,7 @@ description: Use when 要建立、審查、稽核、修正、改名、退役或�
 | 選用核實（正要自己硬幹） | `inspec-skill` The Scan ＋ `using-superpowers` | 已精準命中技能 → 直接 load 該技能 |
 | 部署前驗證 | `writing-skills` RED/GREEN ＋ `verification-before-completion` | — |
 
-完整路由語意、邊界與呼叫指令見 `references/routing.md`（需要的才載入）。
+完整路由語意、邊界與呼叫指令見 `references/routing.md`；技能鏈深度重構（盤點表、建鏈、hook 準則、中文化轉換）見 `references/chain-refactor-appendix.md`（需要的才載入，2026-12-09 方案 A 補回）。
 
 ## 2. 四能力編排（本檔只 hook，不重複）
 

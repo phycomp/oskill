@@ -106,3 +106,7 @@ description: Use when [specific triggering conditions/symptoms]
 - **Create**：走上方 Workflow；紀律型（agent 壓力下跳規則）升級完整 TDD（壓力情境＋合理化表），輕量路徑不得冒充。
 - **Delete/退役**：先由擁有者決定「保留 thin alias」或「整體移除」→ 先改 allow-list SSOT（`~/.config/skill-timer/self-developed.list` 刪名）→ 同步索引（`skill-family`/`chain-skill` 退役後以 `skill-gvnor` 為準）→ `grep -rl "<name>"` 清引用 → 歷史 changelog 保留不改寫 → 交付前寫 task-changelog 三處（logs＋log-index＋CHANGELOG）。
 - **Update/Review**不在本技能：走 `rev-skill` Gate 0–6（入口同為 `skill-gvnor`）。
+
+## References
+
+- `references/eval-and-microtest.md` — 紀律型升級細節（TDD Iron Law、micro-test 5+ reps、eval 迴圈、部署前 checklist），自 skill-crud 全文還原（2026-12-09 方案 A）。
