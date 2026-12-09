@@ -229,6 +229,29 @@ and-auto status    # 查看狀態
 > 安全：剪貼簿含密碼等敏感中文時也會被送至當時 Android 焦點欄位；
 > 不用時請 `and-auto stop`。同內容不會重複送，要重送先換剪貼簿內容。
 
+腳本本體副本見 `references/and-auto.sh`（安裝：`cp references/and-auto.sh
+~/.local/bin/and-auto && chmod +x ~/.local/bin/and-auto`，再 `and-auto start`）。
+
+#### 先行測試（重跑驗證自動送入）
+
+1. 前置檢查：`and-auto status` 為 active、`waydroid status` 為 RUNNING、
+   Weston 在執行（`pgrep -x weston`）。`adb exec-out screencap` 若回
+   0-byte／`device offline`，先依陷阱表重啟 Weston＋`waydroid-ui`。
+2. 開 LINE 並聚焦輸入欄位（對話輸入框或搜尋欄），先
+   `adb shell "am broadcast -a ADB_CLEAR_TEXT"` 清空。
+3. 只在主機放測試文字入剪貼簿（**不要**手動跑 `and-paste`，否則測不到自動化）：
+
+   ```bash
+   printf 'LINE中文輸入測試' | xclip -selection clipboard
+   ```
+
+4. 等約 3–6 秒，看 `tail ~/temp/and-auto.log` 出現 `sent: <測試文字>`，
+   再 `adb exec-out screencap -p > ~/temp/line-input.png` 確認文字在欄位內。
+   注意：log 的 `sent` 只代表廣播已執行，欄位是否真有字以截圖為準
+   （無焦點時廣播執行了也不會入字）。
+5. `adb shell "am broadcast -a ADB_CLEAR_TEXT"` 清除草稿，**不要按 Send**，
+   確認空輸入框截圖後返回列表，結束測試不留訊息。
+
 ## 常見陷阱
 
 | 症狀 | 原因 | 解法 |
