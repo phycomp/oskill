@@ -1,5 +1,6 @@
 ---
 name: wifi-menu
+version: "1.1.0"
 description: >
   Use when configuring or switching wireless networks on this Arch Linux machine from
   wpa_supplicant-style `~/<name>.conf` profiles (redmi.conf、asusNopass.conf、TPE-Free.conf),
@@ -24,8 +25,13 @@ wifi-menu                 # 列出 ~/ *.conf 可切換的設定檔
 wifi-menu redmi           # Redmi5G（WPA2，~/redmi.conf）
 wifi-menu asusNopass      # ASUS_28mh98968（開放網路）
 wifi-menu TPE-Free        # 開放網路，需 captive portal 登入
+wifi-menu auto            # 依優先順序自動切換（redmi → asusNopass → TPE-Free）
+wifi-menu --wait=30 redmi # 最多等 30 秒讓 Redmi5G 出現再切
 wifi-menu --status        # 顯示連線狀態與 supplicant 進程數
 ```
+
+優先順序可用 `WIFI_PRIORITY="redmi asusNopass TPE-Free"` 覆寫。
+`auto` 只選「掃描得到」的 AP；全都看不到時**維持原連線**，不把使用者斷網。
 
 ## 1. 鐵律：只能有一個 wpa_supplicant
 
@@ -61,6 +67,17 @@ sudo nmcli dev set wlp3s0 managed yes
 | 開放（`key_mgmt=NONE`） | `nmcli con add type wifi ifname wlp3s0 con-name NAME ssid SSID`（**不要**加任何 wifi-sec 参数） |
 
 切換：`sudo nmcli con up NAME`，失敗時 NM 會留在原連線（可安全重試）。
+
+### 自動切換（AP 暫時不在範圍時）
+
+`wifi-menu auto` 對優先清單逐个做 `nmcli -t -f SSID dev wifi list --rescan yes`：
+看不到就跳過、不中斷目前連線；看得到才建立／修正剖面並 `con up`，
+最後以 204 連通性當成功判準。單一設定檔可用 `--wait=N`  polling（每 3 秒重掃）
+等待手機熱點開啟，逾時就明確退出。
+
+「找不到 Wi-Fi 網路」優先當成 **AP 不在範圍**（手機熱點關閉／訊號太弱），
+不要誤判成密碼錯而改剖面：先用 `nmcli -t -f SSID,SIGNAL dev wifi list --rescan yes`
+確認，再用 `nmcli -t -f 802-11-wireless.ssid con show NAME` 驗證剖面本身。
 
 ### 開放網路的陷阱（實測踩過）
 
@@ -117,6 +134,8 @@ Redmi5G／ASUS； café/校園網路的 IDLE timeout 也會踢除長時間無流
 
 ## Version Log
 
+- 1.1.0 — 2026-12-09：新增 `auto` 優先順序自動切換與 `--wait=N` 等待 AP；
+  補「看不到 AP 時維持原連線」與「不要誤判為密碼錯」的判因。
 - 1.0.0 — 2026-12-09：初始建立。來源為本機從 `~/redmi.conf`／`~/asusNopass.conf`／
   `~/TPE-Free.conf` 切換的實測：清除 3 個重複手動 supplicant、NM 與 dhcpcd 雙 IP、
   `key-mgmt=none` 導致 WEP 不相容、Redmi5G 熱點不在範圍時的正確判因。

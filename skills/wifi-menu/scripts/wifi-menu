@@ -2,18 +2,22 @@
 # wifi-menu — 由 ~/ 的 wpa_supplicant *.conf 建立／切換 NetworkManager 連線
 #
 # 用法：
-#   wifi-menu                 列出可用設定檔
-#   wifi-menu redmi           切換到 ~/redmi.conf（WPA2）
-#   wifi-menu asusNopass      切換到 ~/asusNopass.conf（開放網路）
-#   wifi-menu tpe             切換到 ~/TPE-Free.conf（開放網路，需 portal 登入）
-#   wifi-menu --status        顯示目前連線與 wpa_supplicant 進程數
+#   wifi-menu                       列出可用設定檔
+#   wifi-menu redmi                 切換到 ~/redmi.conf（WPA2）
+#   wifi-menu asusNopass            切換到 ~/asusNopass.conf（開放網路）
+#   wifi-menu TPE-Free              切換到 ~/TPE-Free.conf（需 portal 登入）
+#   wifi-menu auto                  依優先順序自動切換（redmi → asusNopass → TPE-Free）
+#   wifi-menu --wait=30 redmi       最多等 30 秒讓 Redmi5G 出現，再切換
+#   wifi-menu --status              顯示目前連線與 wpa_supplicant 進程數
 #
+# 優先順序可用環境變數覆寫：WIFI_PRIORITY="redmi asusNopass TPE-Free"
 # 設計原則：只讓 NetworkManager 的單一 global supplicant（-u -s -O）管無線；
 # 清掉所有手動 `wpa_supplicant -B -i ...`，避免兩者互搶介面造成間歇斷線。
 set -uo pipefail
 
 IFACE="${WIFI_IFACE:-wlp3s0}"
 CONF_DIR="${HOME}"
+PRIORITY="${WIFI_PRIORITY:-redmi asusNopass TPE-Free}"
 
 list_profiles() {
   echo "可用的無線設定檔（~/ *.conf）："
@@ -26,8 +30,12 @@ list_profiles() {
   done
 }
 
+ssid_of() {
+  sed -n 's/^[[:space:]]*ssid="\([^"]*\)".*/\1/p' "${CONF_DIR}/$1.conf" 2>/dev/null | head -1
+}
+
 supplicants() {
-  # NM 的全域 supplicant 特徵：-u -s -O；其餘都是手動实例，應清除
+  # NM 的全域 supplicant 特徵：-u -s -O；其餘都是手動實例，應清除
   pgrep -af '[w]pa_supplicant' || true
 }
 
@@ -71,20 +79,43 @@ ensure_nm() {
   sudo -n nmcli dev set "$IFACE" managed yes 2>/dev/null || true
 }
 
+# 等 SSID 出現；wait=0 表示只掃描一次。掃描本身要 1–3 秒，故間隔 3 秒。
+wait_for_ssid() {
+  local key="$1" wait="${2:-0}" ssid elapsed=0
+  ssid=$(ssid_of "$key")
+  if [ -z "$ssid" ]; then
+    echo "找不到 ${key}.conf 的 ssid" >&2
+    return 1
+  fi
+  while :; do
+    if nmcli -t -f SSID dev wifi list --rescan yes 2>/dev/null | grep -Fxq "$ssid"; then
+      echo "發現 ${ssid}（BSSID 可見）"
+      return 0
+    fi
+    [ "$wait" -gt 0 ] || break
+    elapsed=$((elapsed + 3))
+    [ "$elapsed" -ge "$wait" ] && break
+    echo "還沒看到 ${ssid}，再等 ${wait}s…"
+    sleep 3
+  done
+  echo "${ssid} 不在掃描範圍，略過" >&2
+  return 1
+}
+
 connect_profile() {
-  local key="$1" conf ssid hexpsk pass psk mgmt name
+  local key="$1" conf ssid hexpsk pass psk mgmt name code
   conf="${CONF_DIR}/${key}.conf"
   if [ ! -f "$conf" ]; then
     echo "找不到 $conf" >&2
     list_profiles
-    exit 1
+    return 1
   fi
 
-  ssid=$(sed -n 's/^[[:space:]]*ssid="\([^"]*\)".*/\1/p' "$conf" | head -1)
+  ssid=$(ssid_of "$key")
   hexpsk=$(sed -n 's/^[[:space:]]*psk=\([0-9a-fA-F]\{64\}\).*/\1/p' "$conf" | head -1)
   pass=$(sed -n 's/^[[:space:]]*psk="\([^"]*\)".*/\1/p' "$conf" | head -1)
   mgmt=$(sed -n 's/^[[:space:]]*key_mgmt=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$conf" | head -1)
-  [ -n "$ssid" ] || { echo "$conf 沒有 ssid" >&2; exit 1; }
+  [ -n "$ssid" ] || { echo "$conf 沒有 ssid" >&2; return 1; }
   psk="${hexpsk:-$pass}"
   name="${ssid}"
   # 避免覆寫既有同名且設定不同的連線（例如 ASUS 的 802.1X 連線）
@@ -131,17 +162,49 @@ connect_profile() {
   echo "=== IP ==="
   ip -4 addr show "$IFACE" | grep 'inet ' || echo "尚未取得 IPv4"
   echo "=== 對外連通（204 = 已通過）==="
-  timeout 8 curl -s -o /dev/null -w 'gstatic: %{http_code}\n' http://connectivitycheck.gstatic.com/generate_204 || echo "連通性檢查失敗"
+  code=$(timeout 8 curl -s -o /dev/null -w '%{http_code}' http://connectivitycheck.gstatic.com/generate_204 || echo 000)
+  echo "gstatic: ${code}"
   echo "=== supplicant 檢查 ==="
   if [ "$(manual_count)" -eq 0 ] && pgrep -f '[w]pa_supplicant -u -s' >/dev/null; then
     echo "OK：只有 NM 的單一 supplicant 在執行"
   else
     echo "警告：仍有手動 supplicant 或 NM supplicant 未啟動，請檢查"
+    return 1
   fi
+  [ "$code" = "204" ]
 }
+
+auto_switch() {
+  local key
+  echo "自動切換優先順序：${PRIORITY}"
+  for key in $PRIORITY; do
+    if wait_for_ssid "$key" 0 && connect_profile "$key"; then
+      echo "自動切換完成：${key}"
+      return 0
+    fi
+    echo "略過 ${key}，試下一個…"
+  done
+  echo "沒有可用目標，維持原連線："
+  status
+  return 1
+}
+
+WAIT=0
+if [[ "${1:-}" == --wait=* ]]; then
+  WAIT="${1#--wait=}"
+  shift
+fi
 
 case "${1:-}" in
   ""|-h|--help) list_profiles ;;
   --status)     status ;;
-  *)            cleanup_manual; ensure_nm; connect_profile "$1" ;;
+  auto)         cleanup_manual; ensure_nm; auto_switch ;;
+  *)
+    cleanup_manual
+    ensure_nm
+    if [ "$WAIT" -gt 0 ]; then
+      wait_for_ssid "$1" "$WAIT" || exit 1
+    fi
+    connect_profile "$1"
+    ;;
 esac

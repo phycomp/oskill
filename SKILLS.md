@@ -95,7 +95,7 @@ cd ~/oskill && bash bootstrap.sh
 | 74 | `pay-setup` | 1.0.0 | Use when 要設定、驗證或除錯 Stripe 金流:取得 sk_test/sk_live Secret key、安全寫入 .env(隱藏輸入、600、gitignore)、建立 Checkout Session、w |
 | 75 | `icewm-mngr` | 1.2.0 | Use when configuring or troubleshooting IceWM on Linux: editing the toolbar (adding an app like google-chrome) |
 | 76 | `innobiz-quantum` | 1.1.0 | 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 Haa |
-| 77 | `wifi-menu` | (none) | Use when configuring or switching wireless networks on this Arch Linux machine from wpa_supplicant-style `~/<n |
+| 77 | `wifi-menu` | 1.1.0 | Use when configuring or switching wireless networks on this Arch Linux machine from wpa_supplicant-style `~/<n |
 
 ---
 
