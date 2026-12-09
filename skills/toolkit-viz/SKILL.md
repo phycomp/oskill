@@ -145,6 +145,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 3. **同源快照驅動**：視圖讀同一份資料快照/來源；缺來源或相依時顯示 `errors`/降級，**不編造**。
 4. **展示位置限制（使用者規則）**：量子／蒸餾成果僅展示在 `~/進化技能`（及該主题自有目錄）；**除非使用者明確要求 hook 進入 `quantum_website`，否則一律不進入、不修改 quantum_website**。理由：展示位置與部署平台分離，避免未授權觸及展示平台。此規則與 `quantum-website` 的部署 SSOT 不衝突——本檔管「展示在哪」，qw 管「如何推送部署」（見 D 節雙向指標）。
 5. **相對路徑**：資產/資料用相對路徑，避免雲端路徑錯誤。
+6. **3D 後端選型（強制）**：`qbit-viz` 量子位元演示一律採用 **Qiskit** 作演示，**不要使用 PyVista**；其它 3D 系統一律採用 **PyVista + Panel**（見 F）。
 
 ### B. 互動元件強制規則
 1. **`selectbox → radio`（強制）**：所有單選/選擇控制一律用 `st.radio` / `st.sidebar.radio`，**禁止 `st.selectbox`**（不限 sidebar）。subtopics 置 sidebar `st.sidebar.radio(..., horizontal=True)`；需提供可識別標籤與穩定 `key`。
@@ -175,7 +176,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 
 > 3D 模型（Sculta／模型商城）的演示規則單一來源。`sculta-model` 需要演示時 hook 本平台；本節由該技能引用，不反向抄寫。
 
-1. **2D 一律 matplotlib**；**3D 物件一律 pyvista + panel**（無 matplotlib-3D 例外）。
+1. **2D 一律 matplotlib**；**3D 物件一律 pyvista + panel**（無 matplotlib-3D 例外）。**例外**：`qbit-viz` 量子位元演示採用 Qiskit 作演示，不使用 PyVista。
 2. 3D 鏈路：`os.environ.setdefault("PYVISTA_OFF_SCREEN", "True")`（必須在 import pyvista 之前）→ `pn.extension("vtk")` → `pv.Plotter(off_screen=True)` → `pn.pane.VTK(plotter.ren_win)` → standalone HTML（`pn.io.save.save(pane, buf, embed=True, resources="cdn")`）→ `st.iframe(html, height=...)`；失敗時 `st.error` 明示並降級，不編造內容。
 3. **sidebar 以 `st.radio` 選擇單一物件**；單一物件的展示以 `st.tabs` 分頁：3D 互動／2D 投影／Studio Render／Sculta-Pipe 腳本。
 4. 資產路徑以 `BASE = Path(__file__).resolve().parents[2]`（`src/views/__init__.py` → app 根目錄）解析，不依賴 cwd。
