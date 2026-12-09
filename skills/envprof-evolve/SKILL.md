@@ -1,12 +1,12 @@
 ---
 name: envprof-evolve
 description: 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push gate、或從 session 沉澱提案；非 router，不新增決策，不改 Q1–Q42。
-version: "1.2.1"
+version: "1.3.0"
 ---
 
 # envprof-evolve — 技能流程進化 SOP
 
-> **Entry: 由 `skill-family` hook。** 本技能是 `skill-family` 明確路由的 SOP child（`skill-family:SKILL.md` task→hook 與索引），不是 `evolv-router` 的 child；兩者觸發詞重疊時的邊界：`envprof-evolve` 管 env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化流程，`evolv-router` 管進化演算法目標（S0–S6／E0–E3）。依「唯一閉環方向契約」，單向 hook 為刻意設計，不新增分支。
+> **Entry: 由 `skill-family` 索引轉介，治理入口為 `skill-gvnor`**（2026-12-09 斷鏈修復：個人 profile／技能進化目標先經 gvnor 路由表），**本技能為 SOP 執行件**。 本技能是 `skill-family` 明確路由的 SOP child（`skill-family:SKILL.md` task→hook 與索引），不是 `evolv-router` 的 child；兩者觸發詞重疊時的邊界：`envprof-evolve` 管 env-profile 管線＋個人技能鏈的開發／檢視／沉澱／優化流程，`evolv-router` 管進化演算法目標（S0–S6／E0–E3）。依「唯一閉環方向契約」，單向 hook 為刻意設計，不新增分支。
 
 本技能是**流程沉澱**，不是新決策、不是 router。它固化已裁決的 Q1–Q42，供後續優化技能流程時直接遵循。
 
@@ -38,13 +38,13 @@ version: "1.2.1"
 
 ## G1 — 唯讀盤點
 
-- repo／剖面／技能鏈／session DB 全部唯讀。session DB 用 `file:/home/sam/.local/share/opencode/opencode.db?mode=ro`。
+- repo／剖面／技能鏈／session DB 全部唯讀。session DB 用 `file:$HOME/.local/share/opencode/opencode.db?mode=ro`。
 - 產出：產生器 SSOT、portable／host snapshot 邊界、router/parent 鏈、重疊觸發詞、deprecated 引用、allow-list 異常、耦合四級分類。
 - 不修改任何技能目錄、不 commit、不 push、不建 automation。
 
 ## G2 — Audit baseline
 
-- 對**所有將修改的技能**跑 `python3 /home/sam/.agents/skills/audit-skill/scripts/audit_skill.py <dir> --name <name> --outdir /tmp/opencode/audit-baseline`。
+- 對**所有將修改的技能**跑 `python3 $HOME/.agents/skills/audit-skill/scripts/audit_skill.py <dir> --name <name> --outdir $HOME/temp/audit-baseline`。
 - 產出 report／json／`manifests/<name>.sha256`；逐條語意核對 HIGH/MEDIUM 是否為誤報（自改 AUDIT.md 文字、固定 argv CLI、router 列舉 child、禁令被誤判為安裝等）。
 - 填 `VERDICT.md`；**REJECT 即停止**，CAUTION 需寫明緩解依據。
 - **drift 收斂（2026-11-30）**：本機 develop 不 hook `audit-skill`（依 `dev-skill` D5 裁決，update 亦同）；上方 canonical 呼叫僅適用外部 install／publish／re-review baseline，或需 report／manifest 時。本技能的 G2 與 `dev-skill:D5` 一致，無雙重來源。
@@ -58,7 +58,7 @@ session 側寫分兩層，**不得混層**：
 | 工具／路徑層 | 可直接寫入 environment-profile 的可攜慣例 | bash、nvim、UTF-8、git 身份、repo 層級設定 |
 | 人／工作語意層 | 需先判斷是否可推廣的工作習慣與偏好；**不可直接寫入 profile** | schedule、喜好、task 意圖、完成 KPI |
 
-- session 提煉**唯讀**：DB 用 `file:/home/sam/.local/share/opencode/opencode.db?mode=ro`；`json.loads(data)` 取 text，排除 `data.skills[]` 注入假命中。
+- session 提煉**唯讀**：DB 用 `file:$HOME/.local/share/opencode/opencode.db?mode=ro`；`json.loads(data)` 取 text，排除 `data.skills[]` 注入假命中。
 - 每項證據分級：`measured`（逐字引文可核）／`inferred`（推論，需標明依據）／`insufficient`（無資料，不可推測）。
 - subagent 的行為不算使用者習慣；「完成」無 verifier 時是宣稱非證據。
 - 人／工作語意層的結論只進 proposal md，經人工核准才由 `rev-skill` 寫入技能／profile。
@@ -72,7 +72,7 @@ session 側寫分兩層，**不得混層**：
 
 ## G4 — E0 體檢與排序
 
-- 只掃「個人開發且被引用」的技能：`python3 /home/sam/.agents/skills/darwin-skill/scripts/darwin.py check --json --top 40 ...`，零 token。
+- 只掃「個人開發且被引用」的技能：`python3 $HOME/.agents/skills/darwin-skill/scripts/darwin.py check --json --top 40 ...`，零 token。
 - 呈現排序表（error／warning 數與風險理由），依 Q20／Q21 **串行**完整進化，一次一個；不並行、不跳過。
 
 ## G5 — TDD 實作
@@ -116,14 +116,14 @@ session 側寫分兩層，**不得混層**：
 
 | 項目 | 路徑 |
 |---|---|
-| repo 根 | `/home/sam/軟體/opencode-environment-profile-kit` |
+| repo 根 | `$HOME/env-profile` |
 | remote | `github.com/phycomp/env-profile`（main） |
 | repo SSOT 產生器 | `generate-profile.sh` |
-| 本機剖面 | `/home/sam/.config/opencode/environment-profile.md` |
-| allow-list SSOT | `/home/sam/.config/skill-timer/self-developed.list` |
+| 本機剖面 | `$HOME/.config/opencode/environment-profile.md` |
+| allow-list SSOT | `$HOME/.config/skill-timer/self-developed.list` |
 | archive | `~/.agents/skills-archive` |
-| audit 腳本 | `/home/sam/.agents/skills/audit-skill/scripts/audit_skill.py` |
-| darwin 腳本 | `/home/sam/.agents/skills/darwin-skill/scripts/darwin.py` |
+| audit 腳本 | `$HOME/.agents/skills/audit-skill/scripts/audit_skill.py` |
+| darwin 腳本 | `$HOME/.agents/skills/darwin-skill/scripts/darwin.py` |
 | 測試題 | 本目錄 `test-prompts.json` |
 
 > **MANIFEST（δ4，2026-11-30 修正）**：本技能目錄含衍生檔（`meta-skill/` 六檔、`trace.jsonl`、`test-prompts.json`），依 `audit-skill-chain` 建議 5 建立在目錄 `MANIFEST.sha256` 並執行正向 `sha256sum -c` + 兩向 comm 差集；#3 記「MANIFEST 已建立、兩向差集 0」，不再宣告 N/A。

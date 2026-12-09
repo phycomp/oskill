@@ -23,7 +23,7 @@ version: "1.3.3"
 
 > **唯一來源宣告：** `~/.config/skill-timer/self-developed.list`（由 `skill-timer` 擁有）是「哪些 skill 算自行開發」的 single source of truth。此表僅供路由索引，不是判定依據。增刪 skill 時先改 allow-list，再同步此表。
 
-- **task→hook**：個人技能鏈任務（盤點／開發／檢視／沉澱／進化）依目標 hook `envprof-evolve` → `skill-family` → `chain-skill`／`rev-skill`／`darwin-skill`；不新增 router。
+- **task→hook**：個人技能鏈任務（盤點／開發／檢視／沉澱／進化）依目標經 `skill-gvnor` 治理入口 hook `envprof-evolve`（profile/進化 SOP）→ `rev-skill`／`darwin-skill`（執行見 `evolv-skill`）；不新增 router。
 
 | Skill | Purpose | Hook |
 |---|---|---|
