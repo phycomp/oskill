@@ -6,18 +6,18 @@
 #   wifi-menu redmi                 切換到 ~/redmi.conf（WPA2）
 #   wifi-menu asusNopass            切換到 ~/asusNopass.conf（開放網路）
 #   wifi-menu TPE-Free              切換到 ~/TPE-Free.conf（需 portal 登入）
-#   wifi-menu auto                  依優先順序自動切換（asusNopass → redmi → TPE-Free）
+#   wifi-menu auto                  依優先順序自動切換（asusNopass → TPE-Free → redmi）
 #   wifi-menu --wait=30 redmi       最多等 30 秒讓 Redmi5G 出現，再切換
 #   wifi-menu --status              顯示目前連線與 wpa_supplicant 進程數
 #
-# 優先順序可用環境變數覆寫：WIFI_PRIORITY="asusNopass redmi TPE-Free"
+# 優先順序可用環境變數覆寫：WIFI_PRIORITY="asusNopass TPE-Free redmi"
 # 設計原則：只讓 NetworkManager 的單一 global supplicant（-u -s -O）管無線；
 # 清掉所有手動 `wpa_supplicant -B -i ...`，避免兩者互搶介面造成間歇斷線。
 set -uo pipefail
 
 IFACE="${WIFI_IFACE:-wlp3s0}"
 CONF_DIR="${HOME}"
-PRIORITY="${WIFI_PRIORITY:-asusNopass redmi TPE-Free}"
+PRIORITY="${WIFI_PRIORITY:-asusNopass TPE-Free redmi}"
 
 list_profiles() {
   echo "可用的無線設定檔（~/ *.conf）："
