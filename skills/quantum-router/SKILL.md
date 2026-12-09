@@ -47,6 +47,7 @@ quantum-router 是 quantum 家族的 **parent / 單一入口**：使用者提出
 | `quixer-quantum-transformer` | `.agents/skills` | 活動 | quantum ML／transformer |
 | `topological-insulator` | `.opencode/skills` | 1.3.0／活動 | 拓撲材料／Majorana |
 | `quantum-llm` | `.agents/skills` | 1.0.0／活動 | LLM 驅動量子／EM 計算 parent；hook `em-llm` |
+| `innobiz-quantum` | `.opencode/skills` | 1.1.0／活動 | 量子／演算法／物理商業模式：QCaaS 定價、次系統與 HaaS、傳輸線驗證、低溫供應鏈、PQC/QKD、模擬量測服務化（商業面導流，技術面仍走 quantum-*） |
 | `quantum-cryogenic-cable` | `.opencode/skills` | 2.0.0／**deprecated** | → `generic-qcable` |
 
 - **不另開發**：既有 child 全部為本機技能；quantum-router 僅維護路由與整合，不重複領域內容。新增 `quantum-applications` 用於應用情境整合，並明確 hook `quantum-algo-qkd` 與 `quixer-quantum-transformer`。

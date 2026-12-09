@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（69）
+## 清單（76）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -88,6 +88,13 @@ cd ~/oskill && bash bootstrap.sh
 | 67 | `chrome-install` | (none) | Use when installing, reinstalling, repairing or verifying Google Chrome on Linux, especially as a Flatpak: `fl |
 | 68 | `flatpak-install` | 1.0.0 | Use when installing, updating, repairing or removing a GUI app on Linux via Flatpak/Flathub (Zoom、Chrome、Spoti |
 | 69 | `nvim-rc` | 1.0.0 | 在 Linux 維護 Neovim 設定（~/.config/nvim/init.vim）啟動健康： 棄用 API 警告（vim.tbl_flatten）、python3 provider 遺失（E319）、 py3fi |
+| 70 | `gnome-term` | (none) | Use when configuring or troubleshooting GNOME Terminal (gnome-terminal) on Linux: changing the font or font si |
+| 71 | `arch-chrome` | 1.2.0 | Use when a Chrome-family browser is installed but 「chrome 無法啟動」、terminal 打 `chrome` 說 command not found、桌面圖示點了 |
+| 72 | `line-config` | (none) | Use when setting up or configuring LINE (the messaging app, jp.naver.line.android) on Linux through Waydroid/A |
+| 73 | `innobiz-market` | 1.4.0 | 蒸餾「創新商業模式與行銷渠道」主題：AI 寫作/內容工具定價分層、社群自動化發布通路（Meta Graph API/RPA/排程工具）、AI Agent 產品化與 AaaS 變現、企業/B2B/B2G 合作與第三方背書通 |
+| 74 | `pay-setup` | 1.0.0 | Use when 要設定、驗證或除錯 Stripe 金流:取得 sk_test/sk_live Secret key、安全寫入 .env(隱藏輸入、600、gitignore)、建立 Checkout Session、w |
+| 75 | `icewm-mngr` | 1.2.0 | Use when configuring or troubleshooting IceWM on Linux: editing the toolbar (adding an app like google-chrome) |
+| 76 | `innobiz-quantum` | 1.1.0 | 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 Haa |
 
 ---
 
