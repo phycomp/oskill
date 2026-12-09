@@ -2,11 +2,11 @@
   "schema_version": 1,
   "backend": "api",
   "status": "uploaded",
-  "videoId": "cuJQPNN4ols",
-  "url": "https://youtu.be/cuJQPNN4ols",
+  "videoId": "I839foBunNc",
+  "url": "https://youtu.be/I839foBunNc",
   "evidence": {
     "channel_title": "呂俊興",
-    "privacy": "unlisted",
+    "privacy": "public",
     "thumbnail_set": true
   }
 }

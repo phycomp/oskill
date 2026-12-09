@@ -8,9 +8,10 @@
 | 項目 | 值 |
 |---|---|
 | 標題 | 創新量子商業模式：QCaaS、次系統與PQC遷移一次看懂 |
-| 連結 | https://youtu.be/cuJQPNN4ols （public，API 回查 `uploadStatus=processed`、`PT6M35S`；2026-12-09 依「影片上傳直接 public」規則由 unlisted 改公開並回查確認） |
+| 連結 | https://youtu.be/I839foBunNc （public，`PT5M1S`，edge-tts 人聲版 v2）；espeak 版 v1 `cuJQPNN4ols` 已轉 `private` |
+| 旁白 | edge-tts `zh-TW-HsiaoChenNeural`（核實依據見下「旁白核實紀錄」）；espeak 旁白永久禁用（yt-vid 規則） |
 | 頻道 | 呂俊興 |
-| 規格 | 1920×1080、h264+aac、6 分 35 秒、9 場景 |
+| 規格 | 1920×1080、h264+aac、5 分 01 秒（v2）、9 場景 |
 | 縮圖 | 已設定（1280×720，API `thumbnails.set` 成功） |
 | 觀眾設定 | 非兒少內容（madeForKids=false） |
 
@@ -23,16 +24,30 @@
 | 景 | 時間 | 主題 |
 |---|---|---|
 | 1 | 0:00 | 創新量子商業模式（Hook：1000 比特 = 3000–5000 連接） |
-| 2 | 0:34 | 六個主題地圖 |
-| 3 | 1:10 | QCaaS 四種計費單位（含 Flex 損益平衡試算） |
-| 4 | 1:58 | 演算法誠實閘門（QAOA 古典基線） |
-| 5 | 2:44 | 次系統與 HaaS |
-| 6 | 3:29 | 傳輸線驗證 C1–C6 |
-| 7 | 4:09 | 低溫供應鏈版圖 |
-| 8 | 5:04 | PQC 遷移工程（CBOM→FIPS→QKD 混合） |
-| 9 | 5:53 | 模擬量測服務化與總結 |
+| 2 | 0:26 | 六個主題地圖 |
+| 3 | 0:57 | QCaaS 四種計費單位（含 Flex 損益平衡試算） |
+| 4 | 1:34 | 演算法誠實閘門（QAOA 古典基線） |
+| 5 | 2:08 | 次系統與 HaaS |
+| 6 | 2:41 | 傳輸線驗證 C1–C6 |
+| 7 | 3:13 | 低溫供應鏈版圖 |
+| 8 | 3:54 | PQC 遷移工程（CBOM→FIPS→QKD 混合） |
+| 9 | 4:30 | 模擬量測服務化與總結 |
 
 重跑：`python3 make_video.py`（產物寫至 `~/temp/innobiz-quantum-video/`）。
+
+## 旁白核實紀錄（2026-12-09）
+
+核實既往分佈影片「量子金鑰分發 (QKD) — BB84 / 量子態編碼 / Eve 偵測」（`KOtXYekCow0`）的旁白方式：本機無該片製作專案原始檔，改以聲學比對——Whisper 轉錄首句（0–7.2s）後，以正確文本合成各候選聲線比對：
+
+| | 時長 | 基頻中位數 | MFCC-DTW（越低越近） |
+|---|---|---|---|
+| 原影片首句 | 7.20s | 213.3 Hz | — |
+| edge-tts HsiaoChen | 7.32s | 213.3 Hz | **0.506** |
+| edge-tts HsiaoYu | 8.74s | 205.1 Hz | 1.505 |
+| edge-tts Xiaoxiao | 6.70s | 250.0 Hz | 1.752 |
+| espeak cmn | 8.99s | 90.9 Hz | 2.639 |
+
+判定：該片旁白為 **edge-tts `zh-TW-HsiaoChenNeural`**（預設語速）。此法則已寫入 `yt-vid` 規則（旁白採用此方式、espeak 永久禁用），EP01 v2 亦採用同一聲線。
 
 ## 上傳流程備考
 

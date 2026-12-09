@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""innobiz-quantum 主題影片產生器：PIL 投影片 + espeak-ng cmn 旁白 + ffmpeg 合成。"""
+"""innobiz-quantum 主題影片產生器：PIL 投影片 + edge-tts zh-TW-HsiaoChenNeural 旁白 + ffmpeg 合成（espeak 永久禁用）。"""
 import subprocess, pathlib, json, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
@@ -74,8 +74,11 @@ def render_slide(idx, sc):
     img.save(p)
     return p
 
+VOICE = "zh-TW-HsiaoChenNeural"  # 先前分佈影片的人聲（edge-tts）；espeak 旁白永久禁用（2026-12-09 規則）
+
 def tts(text, wav):
-    subprocess.run(["espeak-ng", "-v", "cmn", "-s", "150", "-w", str(wav), text], check=True)
+    subprocess.run([str(OUT / ".venv/bin/edge-tts"), "--voice", VOICE,
+                    "--text", text, "--write-media", str(wav)], check=True)
 
 def duration(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -86,7 +89,7 @@ def main():
     segs, meta = [], []
     for i, sc in enumerate(SCENES):
         png = render_slide(i, sc)
-        wav = SCENES_DIR / f"scene{i+1:02d}.wav"
+        wav = SCENES_DIR / f"scene{i+1:02d}.mp3"
         tts(sc["vo"], wav)
         dur = duration(wav) + 0.8
         seg = SCENES_DIR / f"seg{i+1:02d}.mp4"

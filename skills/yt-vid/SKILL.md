@@ -185,8 +185,9 @@ Mix broad + specific: `quantitative trading`, `algorithmic trading`, `Python`, `
 3. Never recommend specific stocks/securities as investment advice.
 4. Always include risk disclaimers in video content.
 5. Paper trade before live trading; start small.
-6. Never tick a publishing item without verifying the artifact (doc + code compliance).
-7. Never hook a video skill without a matching workflow goal.
+6. **旁白採用 edge-tts 人聲、禁用 espeak（永久規則，2026-12-09）**：影片旁白一律使用 edge-tts（預設聲線 **`zh-TW-HsiaoChenNeural`**、預設語速）；**禁止以 espeak／espeak-ng 合成旁白**，不得以「快速測試」為由混入正式成品。例外僅限完全不公開的內部短測，且不得上傳。聲線依據：2026-12-09 核實既往分佈影片「量子金鑰分發 (QKD) — BB84 …」（`KOtXYekCow0`）首句音訊——基頻 213.3 Hz、時長 7.20s 與 HsiaoChen 合成（213.3 Hz、7.32s）一致，MFCC-DTW 0.506 遠低於 HsiaoYu 1.505／Xiaoxiao 1.752／espeak 2.639（F0 90.9 Hz），判定為 edge-tts `zh-TW-HsiaoChenNeural`。
+7. Never tick a publishing item without verifying the artifact (doc + code compliance).
+8. Never hook a video skill without a matching workflow goal.
 
 ## References
 
