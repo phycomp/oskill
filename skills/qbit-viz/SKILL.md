@@ -9,7 +9,7 @@ description: Use when the user asks about quantum gates, Bloch sphere visualizat
 
 ## Core Invariant
 
-**Every visual element must be derived from an actual quantum state computed by Qiskit (or an Aer measurement result) — never illustrative art.** All later rules follow from this: Qiskit/Aer owns the math, `matplotlib` owns 2D charts, `pyvista` + `panel` own 3D (including Bloch spheres), and **both live in one app** — `qbit-gate-viz/app.py` (Streamlit: 2D + integrated 3D). No separate standalone 3D demo.
+**Every visual element must be derived from an actual quantum state computed by Qiskit (or an Aer measurement result) — never illustrative art.** All later rules follow from this: Qiskit/Aer owns the math, `matplotlib` owns 2D charts, and Bloch 3D visualization for this qbit-viz demo uses **Qiskit visualization** (`plot_bloch_multivector` / Qiskit-rendered figure) — **do not use PyVista** for qbit-viz. Everything lives in one app: `qbit-gate-viz/app.py` (Streamlit). No separate standalone 3D demo.
 
 ## When to Use
 
@@ -40,7 +40,7 @@ operator = prefix + gate + suffix  # e.g., "IXI" for middle qubit
 ```
 
 ### Entanglement Effect
-When qubits are entangled, individual Bloch vectors shrink or vanish — expected, not a bug. Visualize the 3D state in the integrated 3D section of `qbit-gate-viz/app.py` (PyVista + Panel); do **not** use matplotlib-backed Qiskit renderers.
+When qubits are entangled, individual Bloch vectors shrink or vanish — expected, not a bug. Visualize the Bloch state in the integrated section of `qbit-gate-viz/app.py` using Qiskit Bloch visualization (`plot_bloch_multivector`); do **not** use PyVista for qbit-viz.
 
 ## Logic Gates
 
@@ -78,32 +78,20 @@ sv = Statevector(qc)
 probs = sv.probabilities_dict()   # numbers only, no rendering
 ```
 
-> `plot_bloch_multivector`, `plot_state_qsphere`, `plot_state_city` are **matplotlib-backed 3D** renderers. Do not use them in new demos — use the integrated 3D section of `qbit-gate-viz/app.py` (PyVista + Panel).
+> `plot_bloch_multivector`, `plot_state_qsphere`, `plot_state_city` 為 matplotlib-backed 3D renderer；本機曾觀測到 qiskit native 路徑 segfault。qbit-viz 穩定版改用「Qiskit 子程序計算 + matplotlib 3D 渲染」（不使用 PyVista）。
 
-### PyVista 3D Rendering (proven implementation)
-Proven in `5布球態演化維問.py`: off-screen `Plotter`, sphere `opacity=0.15`,
-state vector as `PolyData` line + moving tip sphere, per-frame `screenshot()` streamed to UI.
+### Bloch 3D Rendering (qbit-viz, 穩定實作)
+qbit-viz 演示以 **Qiskit** 做量子電路/狀態計算（不使用 PyVista）。實務上 `qiskit/_accelerate.abi3.so` 在本機 Streamlit ScriptRunner 可能間歇性 segfault，因此採：
+
+- **Qiskit 計算隔離到子程序**（`QuantumCircuit`/`Statevector`/shots 取樣），主程序不載入 qiskit native 熱路徑。
+- **渲染用 matplotlib 3D**（自繪 Bloch 球/向量/軌跡）；狀態數學可由 Qiskit worker 或等價 numpy 數學提供。
+- worker 失敗時重試並 fallback（服務不中斷，UI 顯示 warning）。
 
 ```python
-import os
-os.environ["PYVISTA_OFF_SCREEN"] = "True"   # BEFORE importing pyvista
-import pyvista as pv
-
-plotter = pv.Plotter(off_screen=True, window_size=(480, 480))
-plotter.add_mesh(pv.Sphere(radius=1.0, theta_resolution=32, phi_resolution=24),
-                 color="gray", opacity=0.15, show_edges=True)
-line = pv.PolyData([[0, 0, 0], [1, 0, 0]])
-line.lines = [2, 0, 1]
-plotter.add_mesh(line, color="#00ffff", line_width=4)
-tip = pv.Sphere(radius=0.06, center=(1, 0, 0))
-plotter.add_mesh(tip, color="#ffcc00")
-# per frame: line.points[1] = [bx,by,bz]; tip.center = [bx,by,bz];
-#           plotter.render(); frame = plotter.screenshot()
-plotter.close()
+# main process: call qiskit worker via subprocess (json in/out)
+result = _run_qiskit(payload)  # returns statevector/counts/circuit text
+# render with matplotlib (no pyvista); close figures after st.pyplot(fig)
 ```
-
-Panel integration: `pn.extension("vtk")` then `pn.pane.VTK(plotter.ren_win, width=650, height=650)`
-(the pane takes the **render window**, not the Plotter). Close the previous Plotter before rebuilding.
 
 ### Aer Simulator
 ```python
@@ -126,7 +114,7 @@ from qiskit.quantum_info import Statevector
 st.set_page_config(page_title="Qubit Lab", layout="wide")
 num_qubits = st.sidebar.radio("Qubits", [1, 2, 3], horizontal=True)
 # Gate selection / mutual exclusion: see qbit-gate (option filtering, not st.info)
-# Circuit execution here; 3D Bloch lives in the integrated section below (PyVista + Panel)
+# Circuit execution here; Bloch 3D view lives in the integrated section below (Qiskit plot_bloch_multivector)
 ```
 
 ## Code Templates
@@ -140,7 +128,7 @@ qc.h(0)
 qc.cx(0, 1)
 sv = Statevector(qc)
 print(sv.probabilities_dict())   # {'00': ~0.5, '11': ~0.5} — entangled
-# 3D view: integrated 3D section of qbit-gate-viz/app.py (PyVista + Panel)
+# 3D view: integrated section of qbit-gate-viz/app.py (Qiskit plot_bloch_multivector, no PyVista)
 ```
 
 ### 3-Qubit GHZ State
@@ -151,7 +139,7 @@ qc.cx(0, 1)
 qc.cx(0, 2)
 sv = Statevector(qc)
 print(sv.probabilities_dict())   # {'000': ~0.5, '111': ~0.5} — GHZ
-# 3D view: integrated 3D section of qbit-gate-viz/app.py (PyVista + Panel)
+# 3D view: integrated section of qbit-gate-viz/app.py (Qiskit plot_bloch_multivector, no PyVista)
 ```
 
 ## Streamlit Rules (from viz-dboard)
@@ -169,30 +157,33 @@ When building Streamlit-based quantum visualization demos, apply these rules:
 - **Layout**: Use `st.columns([3, 7])` for left-right layout
 - **Container width**: `use_container_width=True` → `width='stretch'`. `False` → `width='content'`
 - **Context manager**: Use `with` identifier, not `expand`
-- **Charting library**: 2D → **`matplotlib` only** (no `seaborn`, no `PIL`, no `plotly`). 3D → **`pyvista` + `panel`** unconditionally, including Bloch spheres — no matplotlib-3D exception. See the integrated 3D section of `qbit-gate-viz/app.py` and `5布球態演化維問.py`.
+- **Charting library**: 2D → **`matplotlib` only** (no `seaborn`, no `PIL`, no `plotly`). **qbit-viz Bloch 3D** → Qiskit visualization (`plot_bloch_multivector` / Qiskit-rendered matplotlib figure), not PyVista. (Other non-qbit 3D systems follow toolkit-viz SSOT: PyVista + Panel.)
 - **Implementation prerequisite (owned by `viz-dboard`)**: before writing or changing any demo `app.py`, read `~/薦家/布球/INDEX.md` + the matching `*_distilled.md` from `file-distill` **before** raw `.py` scripts or sibling demos. Do not duplicate the rule here — follow `viz-dboard` → Demo Implementation Prerequisite — Distilled-First.
 
 ## Demo Tools
 
 | Tool | Location | Startup | Description |
 |------|----------|---------|-------------|
-| qbit-gate-viz | `~/薦家/布球/qbit-gate-viz/app.py` | `streamlit run app.py` | **One integrated app**: Qiskit + Aer 1/2/3 qubit gates, mutual-exclusive control/target, 2D Bloch projection (matplotlib), **plus 3D Bloch evolution** (Rx/Ry/Rz, trail, α/β + θ/φ readout) via PyVista → Panel VTK pane → `st.iframe` |
+| qbit-gate-viz | `~/布球/qbit-gate-viz/app.py` | `.venv/bin/streamlit run app.py`（建議 Python 3.12 venv） | **One integrated app**: Qiskit（子程序隔離：QuantumCircuit/Statevector 計算）+ 2D Bloch 投影/3D 態演化（matplotlib）；互斥 control/target；worker 異常時重試+fallback，避免 `_accelerate` segfault 拖垮 Streamlit；no PyVista |
 
 > `~/薦家/布球/bloch-evolution-viz/app.py` is a **retired standalone demo** — its logic was folded into `qbit-gate-viz/app.py`. Do not list or copy it.
 > `quant-dboard` is a **quant finance** dashboard (equity / drawdown / Kelly), NOT a Qiskit demo. Do not list it here.
 
 ## Guardrails
 1. Entanglement shrinks Bloch vectors — this is expected, not a bug.
-2. For entangled states, use the integrated 3D section of `qbit-gate-viz/app.py` (PyVista + Panel); never `plot_state_qsphere` (matplotlib-backed).
+2. For entangled states, prefer the integrated Bloch/state view in `qbit-gate-viz/app.py` (Qiskit-based); avoid PyVista for qbit-viz demos.
 3. Always normalize state vectors before visualization.
 4. Aer simulator uses `shots` parameter for measurement statistics.
+5. **`_accelerate` segfault 防護（本機實證）**：Qiskit native (`qiskit/_accelerate.abi3.so`) 可能在 Streamlit ScriptRunner 間歇性 segfault。Qiskit 計算須子程序隔離 + 重試 + numpy fallback；主程序不得直接承載 qiskit native 熱路徑。
 
 ## References
 - `qbit-gate` — circuit construction, mutual-exclusive indices, Aer rerun safety (child capability)
 - Qiskit documentation: https://docs.quantum.ibm.com/
 - Aer simulator: https://qiskit.github.io/qiskit-aer/
-- PyVista: https://docs.pyvista.org/
+- Qiskit visualization (Bloch): https://docs.quantum.ibm.com/api/qiskit/visualization
 - Distilled notes: `~/薦家/布球/` (Bloch sphere derivations, API references)
 - viz-dboard: Streamlit rules and demo tool conventions
 - Path invariant: use only `~/薦家/布球/` (繁體 薦). `~/荐家/` must never be created; never use a simplified-path `cd` fallback. Source: a real incident where a `write` created `~/荐家/...` and subsequent `cd` silently picked the empty tree, producing empty repos.
 - Logic check: 2026-11-22 (rev-skill) — removed stray `EOF`; added Fredkin, mutual-exclusion pointer, `horizontal=True`. Second pass: **removed the incorrect matplotlib-3D exception** (it contradicted `viz-dboard`); 3D is now unconditionally PyVista + Panel, backed by the working `5布球態演化維問.py` implementation. Third pass: 2D narrowed to matplotlib only (no seaborn/PIL). Fourth pass: `qbit-gate-viz` Bloch panel converted from matplotlib 3D to 2D projection — no matplotlib-3D demo remains. Fifth pass (doc layer): removed matplotlib-backed Qiskit renderer examples (`plot_bloch_multivector` / `plot_state_qsphere` / `plot_state_city`); both demo code layers now comply (step 9 hook). Sixth pass (2026-11-22, review + implementation): `description` now starts with `Use when...`; added **Core Invariant**; `bloch-evolution-viz` rewritten to compute states with Qiskit `Statevector` and draw with PyVista + Panel, fixed the evolution off-by-one (previous code applied U^(frames+1)), added `Player` animation and α/β readout; `qbit-gate-viz/__init__.py` synced byte-for-byte with `app.py`, legacy `app.py.bak` (matplotlib-3D) removed, `__pycache__` purged. Seventh pass (user rule via `rev-skill`): 3D evolution folded **into the single `qbit-gate-viz/app.py`** (PyVista → Panel VTK pane → `st.iframe`); Core Invariant, all render references, Guardrails and Demo Tools updated to one integrated app; `bloch-evolution-viz` marked retired; added a pointer to `viz-dboard`'s distilled-first prerequisite instead of duplicating the rule.
+- Logic check: 2026-12-09 (user rule) — qbit-viz 量子演示改為 Qiskit-only（移除 PyVista/Panel/VTK/st.iframe）；3D Bloch 態演化改用 Qiskit `plot_bloch_multivector` + `Statevector`，保留單一 app.py；toolkit-viz SSOT 同步更新（qbit-viz 用 Qiskit，其它 3D 系統用 PyVista+Panel）。
+- Logic check: 2026-12-09 (root-cause hardening) — 本機實證 8 次 `qiskit/_accelerate.abi3.so` segfault（ScriptRunner/streamlit）。穩定版改為「Qiskit 子程序隔離 + 重試 + numpy fallback + matplotlib 3D 渲染」，確保 Qiskit 演示語意與服務可用性並存；主程序不再承載 qiskit native 熱路徑。
