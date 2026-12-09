@@ -228,15 +228,13 @@ stat -c '%y' ~/temp/fcitx5.log           # log 時間停在舊 session
 
 ```bash
 chmod +x ~/.icewm/startup
-# 本次 session 立即補救（沿用 WM 的 session bus）
-WM=$(pgrep -x icewm | head -1)
-BUS=$(tr '\0' '\n' < /proc/$WM/environ | grep '^DBUS_SESSION_BUS_ADDRESS=' | cut -d= -f2-)
-DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS="$BUS" fcitx5 -d > ~/temp/fcitx5.log 2>&1 &
-sleep 3
-DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS="$BUS" fcitx5-remote -o   # 應回 2
+# 本次 session 立即補救（自我修復啟動器:沿用 WM 的 session bus,profile 壞也一併修）
+~/.local/bin/chn-ime-start
 ```
 
 之後再跑 `scripts/verify-ime.sh` 確認 `CHN_IME_OK`。下次 startx 起就會自動啟動。
+
+**防復發**：`~/.icewm/startup` 呼叫 `chn-ime-start`（canonical:`scripts/start-fcitx5.sh`）。它每次登入都會檢查 profile 是否仍有 `DefaultIM=rime` 與 rime 項目，壞了（例如 fcitx5 退出時把 profile 重建回只剩 `keyboard-us`）就自動修好再啟動，並把修復記錄寫入 `~/temp/fcitx5.log`。
 
 ## 2. log 怎麼看
 

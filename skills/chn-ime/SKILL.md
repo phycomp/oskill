@@ -1,6 +1,6 @@
 ---
 name: chn-ime
-version: 1.3.1
+version: 1.3.2
 description: >
   在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）：
   套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及
@@ -81,13 +81,20 @@ tr '\0' '\n' < /proc/$(pgrep -x icewm | head -1)/environ | grep -E "IM_MODULE|XM
 ### 2.2 自動啟動：不要假設 `/etc/xdg/autostart` 一定生效
 
 - GNOME／KDE 會處理 XDG autostart；**icewm／純 WM 不會**。
-- `startx` 體系要在 dbus session 內啟動 fcitx5，例如 `~/.icewm/startup`（由 `icewm-session` 執行）：
+- `startx` 體系要在 dbus session 內啟動 fcitx5。建議用技能內的自我修復啟動器 `scripts/start-fcitx5.sh`(安裝為 `~/.local/bin/chn-ime-start`),由 `~/.icewm/startup`(或等效 WM startup)呼叫:
 
 ```bash
+# 一次性安裝
+chmod +x ~/oskill/skills/chn-ime/scripts/start-fcitx5.sh
+ln -sfn ~/oskill/skills/chn-ime/scripts/start-fcitx5.sh ~/.local/bin/chn-ime-start
+
+# ~/.icewm/startup 內
 if ! pgrep -x fcitx5 >/dev/null 2>&1; then
-  fcitx5 -d >"$HOME/temp/fcitx5.log" 2>&1 &
+  ~/.local/bin/chn-ime-start
 fi
 ```
+
+  啟動器會:讀 WM 行程的 session bus → 若 profile 缺 `DefaultIM=rime`/`rime` 項目就先停 fcitx5 並重寫(舊檔備份為 `profile.bak-<time>`)→ 啟動 fcitx5 → `fcitx5-remote -s rime` + `-o`;健康時不重啟。實測三情境(健康不重啟、profile 破壞自動修復、未執行自動啟動)皆通過。
 
 - **`startup` 必須有執行權限**（`chmod +x ~/.icewm/startup`）。沒有 `x` 時 `icewm-session` 會**靜默跳過**整個腳本，登入後 fcitx5（以及腳本內其他程式）都不會啟動，且沒有任何錯誤訊息。判別法見 troubleshooting T16。
 
