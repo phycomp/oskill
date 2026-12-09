@@ -1,7 +1,7 @@
 ---
 name: envprof-evolve
 description: 將 env-profile 管線與個人技能鏈的「開發→檢視→從對話沉澱→優化」流程沉澱為可重用 SOP。use when 要優化個人技能流程、延續 env-profile 重構、跑 audit/darwin/push gate、或從 session 沉澱提案；非 router，不新增決策，不改 Q1–Q42。
-version: "1.3.0"
+version: "1.4.0"
 ---
 
 # envprof-evolve — 技能流程進化 SOP
@@ -16,6 +16,14 @@ version: "1.3.0"
 2. 憑證政策：token／API key／私鑰／session cookie 不落 repo、不進剖面、不進日誌；推送只用 `gh auth setup-git` 或暫存 `GIT_ASKPASS`。
 3. Push 前人工確認：展示 remote、分支、diff、檔案清單、排除帳本，取得明確同意才 push。
 4. Audit gate：develop/update 既有個人技能仍須跑 canonical `audit_skill.py`；REJECT 即停止。
+### 鐵律 5：SSOT 同步（2026-12-09 使用者裁決）
+
+**若 `~/.config/opencode/environment-profile.md` 已經更新（慣例層變更），必定同時更新 repo 的 `profile/portable.md`（SSOT）並 push。** 只改生成檔、不改 portable 視為未完成，不得宣稱進化完成。
+
+- 執行序：先改 `profile/portable.md`（可攜慣例 SSOT）→ 跑 `generate-profile.sh` 重生剖面 → 比對生成檔內嵌慣例與 portable.md 一致 → 經 G7 push gate（展示 remote/branch/diff/清單）push 至 env-profile repo。
+- 分類紀律：主機快照層變更（絕對路徑、版本號、套件數、憑證存在性）只留在生成檔的本機快照區，**不回寫 portable.md**；回寫前須逐項分類，混入主機值即違反可攜性。
+- 驗證（唯讀）：生成檔「可攜個人慣例」內嵌段與 repo `portable.md` 逐行集合比對，差集須為 0。
+
 
 ## 耦合四級（判定是否可拆／可 hook）
 
@@ -141,3 +149,5 @@ session 側寫分兩層，**不得混層**：
 ---
 
 Logic check: 2026-11-30 (envprof-evolve 治理缺口修補 + δ1–δ4 + rename) — 比照 `~/skill-reports/audit-skill-chain-governance-20261130.md` 建議 2–5 收斂：補 version、Entry 反向錨點（指向真正 parent `skill-family`，非 `evolv-router`）、與 evolv-router 邊界、G2 drift 與 `dev-skill:D5` 對帳、allow-list 註冊；再依 MetaSkill-Evolve proposal 2026-11-30 套用 δ1（人／工作語意層 + session 提煉紀律）、δ2（MetaSkill-Evolve 進化章節）、δ3（G6 session→proposal→人工核准→rev-skill + trace）、δ4（MANIFEST 宣告由 N/A 改為已建立 + 兩向 comm）；末依 rev-skill Rename Capability 由 `envprof-evol` 更名為 `envprof-evolve`（完全移除舊名、無 alias），同步 parent `skill-family`（3 處）、`dev-skill` L91、allow-list、meta-skill 自稱與 trace branch。version 1.1.0→1.2.0（δ）→1.2.1（rename）。未改 Q1–Q42、未新增 router、未碰 env-profile repo 既有 `M profile/portable.md`、未 push／建 automation。Gate 0 explicit consent（「核准 1, 2」＋「完全移除舊名／全部同步」）；Gate 1 pre audit 14/100 LOW SAFE（4–5 AE4 誤報已 triage）；Gate 2 RED 8/8 failed；Gate 3 GREEN；Gate 5 drift verify；rename Gate 1 rename-pre 基線 + re-audit。
+
+Logic check: 2026-12-09 (SSOT 同步鐵律沉澱) — 新增鐵律 5：environment-profile.md 慣例層更新必定同步 profile/portable.md 並經 G7 push；主機快照層不回寫。比對當下生成檔內嵌慣例與 repo portable.md 差集 0，無待同步項、未 push。

@@ -47,3 +47,5 @@ Open a new OpenCode session and confirm the profile is loaded.
 - install.sh backs up `opencode.jsonc` before modifying.
 EOF
 echo "written"
+
+> **SSOT 同步鐵律：** 改 `environment-profile.md` 的慣例層內容前，先改 repo `profile/portable.md`，再重生並同步 push（全文見 `envprof-evolve` 鐵律 5）。主機快照值不得回寫 portable。
