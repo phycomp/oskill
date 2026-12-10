@@ -153,6 +153,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 3. **`use_container_width` → `width`（強制）**：禁止 `use_container_width`。`True -> width='stretch'`，`False -> width='content'`。
 4. **搜尋列放 sidebar（強制）**：全文搜尋／關鍵字輸入一律用 `st.sidebar.text_input(...)`（附穩定 `key`），不放主內容區；搜尋結果呈現於內容區。理由：sidebar 是全域控制區（主題選擇、模式、搜尋），內容區只做呈現。
 5. **自製影片須以 `st.video` 在頁面內展示（強制，2026-12-10 使用者規則）**：本機 Streamlit 演示工具中，凡該主題已有自製影片（mp4），必須以 `st.video(本地 mp4 路徑)` 直接在畫面播放，**不得只放 YouTube 外部連結**（外連可作輔助 caption）。影片檔置 `demo/assets/`（相對路徑，`BASE = Path(__file__).resolve().parent` 解析）；缺檔顯示 `st.error` 並附路徑，不造假。驗證：AppTest 零例外＋health 回 `ok`。
+6. **`st.video` 須帶字幕（強制，2026-12-10 使用者規則）**：凡以 `st.video` 展示的自製影片，必須同時傳入 `subtitles=` 參數（WebVTT `.vtt`，置 `demo/assets/`），與旁白時間軸對齊（由 edge-tts 時長／詞界或核對後轉錄產生，禁止估計誤植）；字幕缺檔顯示 `st.error`「發佈前須上字幕」並附路徑，不降級靜默播放。VTT 須經 cue 單調性檢查（起訖順序、無重疊、末 cue 不逾影片時長）。YouTube 字幕軌與本機 VTT 應同源（同一 SRT／轉錄來源）。
 
 ### C. 版面慣例與數學符號呈現
 - 左右欄：`left, right = st.columns([3, 7])`（或依情境調整）；左欄 radio 選擇，右欄內容呈現。
