@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（80）
+## 清單（81）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -82,7 +82,7 @@ cd ~/oskill && bash bootstrap.sh
 | 61 | `yi-ching` | 1.0.0 | Use when 要查閱或延伸易經／易理知識:卦象結構(錯卦、綜卦、互卦、先後天方位)、周易經文與十翼義理、占卜方法(大衍揲蓍、六爻納甲、梅花易數)、納音五行與四柱八字,或來源 repo(YiChing／yijing)的 |
 | 62 | `metaskill-evolve-review` | 1.0.0 | Use when 要檢視、盤點或沉澱 MetaSkill-Evolve（MES）的成果：框架技能保真度、 track-1 真實 skill 迭代數字、research/skillevolve-sg 原型與實驗、論文初稿狀 |
 | 63 | `sculta-model` | 1.2.0 | 以 Sculta（純 Rust headless 3D 多面體建模引擎，原名 forma）進行本機 3D 建模： 用 Sculta-Pipe DSL 建出水密 3D 模型、strict 驗證不變式、產出 studio r |
-| 64 | `assign-box` | 1.1.0 | Use when assigning coding / research / browser tasks to the Simular "box" — a cloud Linux desktop with Chrome  |
+| 64 | `assign-box` | 1.2.0 | Use when assigning coding / research / browser tasks to the Simular "box" — a cloud Linux desktop with Chrome  |
 | 65 | `opencode-keybinds` | (none) | Use when editing, reviewing or debugging OpenCode TUI keyboard shortcuts in cli.json: a key combo does nothing |
 | 66 | `chn-ime` | 1.3.2 | 在 Linux 安裝與除錯中文輸入法（fcitx5 框架 + Rime 自定義碼表輸入法）： 套件安裝、X11/Wayland 環境變數、自訂 schema 與字典、重新部署，以及 「Rime addon 靜默不載入」的 |
 | 67 | `chrome-install` | (none) | Use when installing, reinstalling, repairing or verifying Google Chrome on Linux, especially as a Flatpak: `fl |
@@ -99,6 +99,7 @@ cd ~/oskill && bash bootstrap.sh
 | 78 | `xorg-wayland` | (none) | Use when 本機要把顯示從 Xorg 切到 Wayland、或要確認顯卡/面板能用的最高解析度， 包含 xrandr/EDID 原生模式判定、Hyprland 0.57 Lua 設定、Weston 巢狀測試、 以及 |
 | 79 | `vid-stickman` | (none) | Use when 要把量子主題（或一般科普主題）製成 stickman 火柴人短片：A 模型引擎產分鏡與生成提示詞、B 程式碼引擎本地渲染成片。Triggers: 火柴人視頻、stickman video、量子科普短片、 |
 | 80 | `pay-integration` | (none) | Use when configuring multiple payment gateways (Stripe, LINE Pay, GreTai/ECPay) on this Arch Linux machine, es |
+| 81 | `moli-browser` | 1.0.0 | 使用 Moli（lexmount Rust 無頭瀏覽器，`moli` 指令）做快速截圖與頁面自動化，並與 Chrome／Chromium 分工驗證：Moli 適合一般頁面抓取與截圖（快、省記憶體），涉及影片播放／字幕軌呈 |
 
 ---
 
