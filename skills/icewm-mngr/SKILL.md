@@ -131,8 +131,9 @@ pgrep -a -x icewm        # soft restart 會保持同一 PID（原位重啟）
 - restart 前確認已開應用可承受（soft restart 一般不會關窗，但仍在使用者桌面動作，先說明）。
 - 改 `preferences` 只動目標行，不整檔重寫（保留使用者其它設定）。
 
+## Version Log
+
 - **v1.3.0（2026-12-10）**：§2 新增 toolbar 帶參數例（gnome-terminal --maximize 最大化）、toolbox 誤名判因（實際檔為 toolbar）、最大化幾何驗證法（1366×712 @ (0,22)）；由當日實作沉澱。
-- **v1.2.0（2026-12-08）**：
 - **v1.2.0（2026-12-08）**：新增 §4 Taskbar 列數與元件：`TaskBarDoubleHeight`（1＝雙列／0＝單列）、以 `xdotool` 幾何高度（58px vs 30px）為硬證據驗證、相關 TaskBar 選項；後續章節順延（重啟 §5、常見坑 §6、自動化 §7、防護 §8）；常見坑新增第 6 條。
 - **v1.1.0（2026-12-08）**：新增 §6 自動化腳本 `scripts/icewm-apply.sh`（設定主題或純重啟，自動 `icewm --restart` 並驗證）；原防護規則順延為 §7；description 增 `icewm-apply`、`自動重啟` 觸發詞。
 - **v1.0.0（2026-12-08）**：初版。由 2026-12-08 實作沉澱：toolbar 加入 google-chrome（舊行註解）、theme 設為 CrystalBlue、`icewm --restart` 套用驗證。
