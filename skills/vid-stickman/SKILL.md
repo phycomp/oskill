@@ -33,6 +33,8 @@ description: Use when 要把量子主題（或一般科普主題）製成 stickm
 ## 已知限制
 
 - 上游 B 完整管線（TTS 供應商、字體授權、音效資產）未在本機配置；需高品質成片時依上游 `directing-stickman-videos` 的 B 工作流補齊。
+- **旁白缺口（與 yt-vid 規則對齊，2026-12-10 檢視）**：現行 6 支 B 成片為靜音字幕版，未含旁白。本機已核實的旁白標準為 edge-tts `zh-TW-HsiaoChenNeural`（見 `yt-vid` 鐵律第 6 條，espeak 永久禁用）；補旁白時以 B references 的「旁白腳本」用 edge-tts 合成混音後重新渲染，勿以靜音版直接上傳公開頻道。
+- **上傳狀態（2026-12-10 檢視）**：6 支成片尚未上傳 YouTube（頻道 uploads 11 支無 stickman 標題）；上傳依新規則預設 `public`。
 - 中文字體用系統 `uming.ttc`；手機尺寸可讀性未經真機驗證。
 
 ## Version Log

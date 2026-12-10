@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（78）
+## 清單（79）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -97,6 +97,7 @@ cd ~/oskill && bash bootstrap.sh
 | 76 | `innobiz-quantum` | 1.1.0 | 蒸餾「創新量子、演算法、物理的商業模式」主題：量子軟體/QCaaS 定價（per-shot/分鐘/保留時段/月訂閱）、QAOA/VQE 演算法服務與古典基線閘門、量子次系統（Cryo-CMOS 讀取、柔性互連）與 Haa |
 | 77 | `wifi-menu` | 1.3.0 | Use when configuring or switching wireless networks on this Arch Linux machine from wpa_supplicant-style `~/<n |
 | 78 | `xorg-wayland` | (none) | Use when 本機要把顯示從 Xorg 切到 Wayland、或要確認顯卡/面板能用的最高解析度， 包含 xrandr/EDID 原生模式判定、Hyprland 0.57 Lua 設定、Weston 巢狀測試、 以及 |
+| 79 | `vid-stickman` | (none) | Use when 要把量子主題（或一般科普主題）製成 stickman 火柴人短片：A 模型引擎產分鏡與生成提示詞、B 程式碼引擎本地渲染成片。Triggers: 火柴人視頻、stickman video、量子科普短片、 |
 
 ---
 
