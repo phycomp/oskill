@@ -36,6 +36,13 @@ allowed-tools: Read, Grep, Glob
 - 背景（僅接口引用）：三目錄量子相關其餘 ~100 檔；`em-llm`/`quantum-llm` 技術鏈
 - 網路充實檢索日：2026-12-09（見各子主題「網路充實」段，含官方定價頁、NIST、Delft 型錄、OECD/ERCIM 綜述）
 
+## 演示工具
+
+- Streamlit 展示 app：`demo/`（`app.py`＋`src/data.py`＋`src/views/topics.py`，同源讀 `references/`，sidebar radio 列 7 檔）；主題影片 EP01 見 `demo-video/README.md`（https://youtu.be/I839foBunNc，public）。
+- 啟動（複用 innobiz-market demo 的 uv venv，或自建）：`uv venv .venv && uv pip install --python .venv/bin/python streamlit && .venv/bin/streamlit run app.py --server.port 8531`
+- 驗證（2026-12-10）：AppTest 7 主題可切換、零例外；`/_stcore/health` 回 `ok`。架構符合 toolkit-viz SSOT：單一入口、無 `pages/`、sidebar 列子主題。
+- toolkit-viz 平台索引 `data/topics_index.json` 已含本技能 7 檔（2026-12-10 補列；其 `collect_topics.py` 仍硬編舊主機路徑，勿直接執行）。
+
 ## 與其他技能的關係
 
 - `innobiz-market`：AI 情境商業模式母技能；本技能為其量子/物理 sibling，共用護城河檢核鐵律，B2B/產學框架見其 04。

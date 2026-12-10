@@ -704,5 +704,33 @@
     ],
     "count": 11,
     "group": "量化-finrl-distill"
+  },
+  "innobiz-quantum": {
+    "source": "skill",
+    "path": "/home/josh/oskill/skills/innobiz-quantum/references",
+    "md_files": [
+      "/home/josh/oskill/skills/innobiz-quantum/references/00_主題總覽.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/01_量子軟體演算法與QCaaS商業模式.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/02_量子次系統與HaaS商業模式.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/03_低溫傳輸線與柔性互連產學驗證.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/04_低溫基礎設施與供應鏈版圖.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/05_量子安全PQC遷移與QKD通路.md",
+      "/home/josh/oskill/skills/innobiz-quantum/references/06_物理模擬量測與顧問服務化.md"
+    ],
+    "count": 7
+  },
+  "innobiz-market": {
+    "source": "skill",
+    "path": "/home/josh/oskill/skills/innobiz-market/references",
+    "md_files": [
+      "/home/josh/oskill/skills/innobiz-market/references/00_主題總覽.md",
+      "/home/josh/oskill/skills/innobiz-market/references/01_AI內容與寫作工具的商業模式.md",
+      "/home/josh/oskill/skills/innobiz-market/references/02_社群自動化與行銷渠道.md",
+      "/home/josh/oskill/skills/innobiz-market/references/03_AI代理人產品化與創新服務模式.md",
+      "/home/josh/oskill/skills/innobiz-market/references/04_企業導入與B2B合作通路.md",
+      "/home/josh/oskill/skills/innobiz-market/references/05_3D模型通路商業模式.md",
+      "/home/josh/oskill/skills/innobiz-market/references/06_創客通路與合作方案.md"
+    ],
+    "count": 7
   }
 }
