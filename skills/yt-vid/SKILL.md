@@ -157,7 +157,7 @@ Mix broad + specific: `quantitative trading`, `algorithmic trading`, `Python`, `
 - [ ] Title < 70 chars with keyword
 - [ ] Description 200+ words
 - [ ] Tags 5-8
-- [ ] Subtitles added
+- [ ] **Subtitles added & verified（發佈前強制）**：zh-TW 字幕軌或燒錄字幕，與旁白同步；未完成不得發佈（見 Guardrails 7）
 - [ ] Privacy set to **public** on upload（直接公開；2026-12-09 規則，先前 unlisted 預設廢止）
 - [ ] Scheduled for Friday 18:00
 - [ ] Community post / teaser prepared
@@ -185,9 +185,10 @@ Mix broad + specific: `quantitative trading`, `algorithmic trading`, `Python`, `
 3. Never recommend specific stocks/securities as investment advice.
 4. Always include risk disclaimers in video content.
 5. Paper trade before live trading; start small.
-6. **旁白採用 edge-tts 人聲、禁用 espeak（永久規則，2026-12-09）**：影片旁白一律使用 edge-tts（預設聲線 **`zh-TW-HsiaoChenNeural`**、預設語速）；**禁止以 espeak／espeak-ng 合成旁白**，不得以「快速測試」為由混入正式成品。例外僅限完全不公開的內部短測，且不得上傳。聲線依據：2026-12-09 核實既往分佈影片「量子金鑰分發 (QKD) — BB84 …」（`KOtXYekCow0`）——(1) 原始檔直接證據：備份 `~/bkupUleam/home-backup-20261204-160704/影音.tar.gz` 內 `影音/ytauto/scripts/make_short_voice.py`（及 transitions/sub 變體）以 `edge_tts.Communicate(text, voice)` 合成、預設 `--voice zh-TW-HsiaoChenNeural`，且 `output/qkd_hf_complete/upload_result.json` 的 videoId 即 `KOtXYekCow0`、content/metadata 無 voice 覆寫；(2) 聲學複核：首句基頻 213.3 Hz、時長 7.20s 與 HsiaoChen 合成（213.3 Hz、7.32s）一致，MFCC-DTW 0.506 遠低於 HsiaoYu 1.505／Xiaoxiao 1.752／espeak 2.639（F0 90.9 Hz）。
-7. Never tick a publishing item without verifying the artifact (doc + code compliance).
-8. Never hook a video skill without a matching workflow goal.
+6. **旁白採用 edge-tts 人聲、禁用 espeak（永久規則，2026-12-09）**：影片旁白一律使用 edge-tts（預設聲線 **`zh-TW-HsiaoChenNeural`**、預設語速）；**禁止以 espeak／espeak-ng 合成旁白**，不得以「快速測試」為由混入正式成品。例外僅限完全不公開的內部短測，且不得上傳。聲線依據：2026-12-09 核實既往分佈影片「量子金鑰分發 (QKD) — BB84 …」（`KOtXYekCow0`）——(1) 原始檔直接證據：備份解壓目錄 `~/bkupUleam/home-backup-20261204-160704/影音/ytauto/scripts/make_short_voice.py`（2026-12-10 由 `影音.tar.gz` 解壓整合，tarball 已刪）（及 transitions/sub 變體）以 `edge_tts.Communicate(text, voice)` 合成、預設 `--voice zh-TW-HsiaoChenNeural`，且 `output/qkd_hf_complete/upload_result.json` 的 videoId 即 `KOtXYekCow0`、content/metadata 無 voice 覆寫；(2) 聲學複核：首句基頻 213.3 Hz、時長 7.20s 與 HsiaoChen 合成（213.3 Hz、7.32s）一致，MFCC-DTW 0.506 遠低於 HsiaoYu 1.505／Xiaoxiao 1.752／espeak 2.639（F0 90.9 Hz）。
+7. **發佈前必須上字幕（永久規則，2026-12-10）**：經 yt-vid 發佈到 YouTube 的影片，公開前必須完成中文字幕並驗證與旁白同步——以 zh-TW 字幕軌（SRT 上傳）或燒錄字幕擇一，**未上字幕不得發佈、不得先公開後補**。字幕時間軸須以 edge-tts 旁白的實際時長／詞界或核對後轉錄產生，不得憑估計誤植。例外僅限完全不公開的內部短測。
+8. Never tick a publishing item without verifying the artifact (doc + code compliance).
+9. Never hook a video skill without a matching workflow goal.
 
 ## References
 

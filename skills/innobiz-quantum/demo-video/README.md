@@ -10,8 +10,9 @@
 | 標題 | 創新量子商業模式：QCaaS、次系統與PQC遷移一次看懂 |
 | 連結 | https://youtu.be/I839foBunNc （public，`PT5M1S`，edge-tts 人聲版 v2）；espeak 版 v1 `cuJQPNN4ols` 已轉 `private` |
 | 旁白 | edge-tts `zh-TW-HsiaoChenNeural`（核實依據見下「旁白核實紀錄」）；espeak 旁白永久禁用（yt-vid 規則） |
+| 字幕 | zh-TW 字幕軌已上傳（`ep01-zh-TW.srt`，49 cues，依 edge-tts 旁白時長切分；API 回查 `serving`，見 `caption_upload_result.json`）——符合「發佈前必須上字幕」（yt-vid 鐵律第 7 條） |
 | 頻道 | 呂俊興 |
-| 規格 | 1920×1080、h264+aac、5 分 01 秒（v2）、9 場景 |
+| 規格 | 1920×1080、h264+aac、5 分 01 秒（v2、edge-tts 人聲）、9 場景 |
 | 縮圖 | 已設定（1280×720，API `thumbnails.set` 成功） |
 | 觀眾設定 | 非兒少內容（madeForKids=false） |
 
@@ -39,7 +40,7 @@
 
 核實既往分佈影片「量子金鑰分發 (QKD) — BB84 / 量子態編碼 / Eve 偵測」（`KOtXYekCow0`）的旁白方式，雙證據一致：
 
-1. **原始檔直接證據**：`~/bkupUleam/home-backup-20261204-160704/影音.tar.gz` 內 `影音/ytauto/scripts/make_short_voice.py`（及 transitions/sub 變體）皆以 `edge_tts.Communicate(text, voice)` 合成、預設 `--voice zh-TW-HsiaoChenNeural`；同 tarball 的 `output/qkd_hf_complete/upload_result.json` 其 videoId 即 `KOtXYekCow0`，其 content/metadata 無 voice 覆寫欄位，故套用預設聲線。
+1. **原始檔直接證據**：解壓目錄 `~/bkupUleam/home-backup-20261204-160704/影音/ytauto/scripts/make_short_voice.py`（原 `影音.tar.gz` 已於 2026-12-10 解壓整合入同名目錄夾，tarball 已刪；及 transitions/sub 變體）皆以 `edge_tts.Communicate(text, voice)` 合成、預設 `--voice zh-TW-HsiaoChenNeural`；同目錄的 `output/qkd_hf_complete/upload_result.json` 其 videoId 即 `KOtXYekCow0`，其 content/metadata 無 voice 覆寫欄位，故套用預設聲線。
 2. **聲學複核**：Whisper 轉錄首句（0–7.2s）後，以正確文本合成各候選聲線比對：
 
 | | 時長 | 基頻中位數 | MFCC-DTW（越低越近） |
