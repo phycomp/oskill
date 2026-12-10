@@ -43,6 +43,14 @@ prog chrome /opt/google/chrome/product_logo_256.png /usr/bin/google-chrome-stabl
 - 圖示給**絕對路徑**最可靠（主題圖示名在 IceWM 不一定解析）。
 - 更新既有按鈕：**舊行註解保留**、下面加新行，不直接刪（可回溯）。
 - 也可用 `menu <名稱> <圖示> { ... }` 在工具列放子選單。
+- **指令可帶參數**：`prog` 行最後是完整指令，參數直接加在程式名後，如最大化終端機：
+  ```
+  prog gnome /usr/share/help/zh_CN/gnome-terminal/figures/gnome-terminal.png gnome-terminal --maximize
+  ```
+  （2026-12-10 實測沉澱；舊行註解保留於上方。`gnome-terminal --help-all` 可查 `--maximize`/`--full-screen`。）
+- **檔名是 `toolbar` 不是 `toolbox`**：使用者口頭說 toolbox 時先查 `~/.icewm/toolbar` 是否存在，不要新建 toolbox 檔（不會生效）。
+- **最大化驗證**：以相同指令啟動後量幾何 — 全寬且頂部偏移等於工作列高度即為最大化，如 1366×712 @ (0,22)（xwininfo/xdotool getwindowgeometry）；驗證完關閉測試窗。
+
 
 驗證：`test -x <指令路徑>`、`test -f <圖示>`，再 restart。
 
@@ -123,8 +131,8 @@ pgrep -a -x icewm        # soft restart 會保持同一 PID（原位重啟）
 - restart 前確認已開應用可承受（soft restart 一般不會關窗，但仍在使用者桌面動作，先說明）。
 - 改 `preferences` 只動目標行，不整檔重寫（保留使用者其它設定）。
 
-## Version Log
-
+- **v1.3.0（2026-12-10）**：§2 新增 toolbar 帶參數例（gnome-terminal --maximize 最大化）、toolbox 誤名判因（實際檔為 toolbar）、最大化幾何驗證法（1366×712 @ (0,22)）；由當日實作沉澱。
+- **v1.2.0（2026-12-08）**：
 - **v1.2.0（2026-12-08）**：新增 §4 Taskbar 列數與元件：`TaskBarDoubleHeight`（1＝雙列／0＝單列）、以 `xdotool` 幾何高度（58px vs 30px）為硬證據驗證、相關 TaskBar 選項；後續章節順延（重啟 §5、常見坑 §6、自動化 §7、防護 §8）；常見坑新增第 6 條。
 - **v1.1.0（2026-12-08）**：新增 §6 自動化腳本 `scripts/icewm-apply.sh`（設定主題或純重啟，自動 `icewm --restart` 並驗證）；原防護規則順延為 §7；description 增 `icewm-apply`、`自動重啟` 觸發詞。
 - **v1.0.0（2026-12-08）**：初版。由 2026-12-08 實作沉澱：toolbar 加入 google-chrome（舊行註解）、theme 設為 CrystalBlue、`icewm --restart` 套用驗證。
