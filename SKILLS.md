@@ -15,7 +15,7 @@ cd ~/oskill && bash bootstrap.sh
 `bootstrap.sh` 在 `$HOME/.agents/skills`、`$HOME/.opencode/skills`、`$HOME/.claude/skills`
 建立指向 `$HOME/oskill/skills/<name>` 的 symlink（幂等，已存在的真實目錄不覆蓋）。
 
-## 清單（81）
+## 清單（82）
 
 | # | 技能 ID | 版本 | 用途 |
 |---|---|---|---|
@@ -100,6 +100,7 @@ cd ~/oskill && bash bootstrap.sh
 | 79 | `vid-stickman` | (none) | Use when 要把量子主題（或一般科普主題）製成 stickman 火柴人短片：A 模型引擎產分鏡與生成提示詞、B 程式碼引擎本地渲染成片。Triggers: 火柴人視頻、stickman video、量子科普短片、 |
 | 80 | `pay-integration` | (none) | Use when configuring multiple payment gateways (Stripe, LINE Pay, GreTai/ECPay) on this Arch Linux machine, es |
 | 81 | `moli-browser` | 1.0.0 | 使用 Moli（lexmount Rust 無頭瀏覽器，`moli` 指令）做快速截圖與頁面自動化，並與 Chrome／Chromium 分工驗證：Moli 適合一般頁面抓取與截圖（快、省記憶體），涉及影片播放／字幕軌呈 |
+| 82 | `scrn-shot` | (none) | Use when 需要在 Linux X11 桌面擷取螢幕畫面、截圖、抓視窗或區域畫面、複製圖片到剪貼簿，或排查截圖失敗（黑圖、空檔、抓錯視窗）：screenshot, capture screen, 截圖, 螢幕擷取, |
 
 ---
 
