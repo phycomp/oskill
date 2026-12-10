@@ -1,6 +1,6 @@
 ---
 name: scrn-shot
-description: Use when 需要在 Linux X11 桌面擷取螢幕畫面、截圖、抓視窗或區域畫面、複製圖片到剪貼簿，或排查截圖失敗（黑圖、空檔、抓錯視窗）：screenshot, capture screen, 截圖, 螢幕擷取, 視窗截圖, 區域截圖, clipboard, xclip, import, xdotool, ImageMagick。Use when a task needs a screenshot as evidence (UI 驗證、錯誤畫面、視覺回歸) or when deciding between ImageMagick import、scrot、maim、grim。
+description: Use when 需要在 Linux X11 桌面擷取螢幕畫面、截圖、抓視窗或區域畫面、複製圖片到剪貼簿、設定截圖快捷鍵（IceWM Alt+Shift+S），或排查截圖失敗（黑圖、空檔、抓錯視窗、熱鍵無反應）：screenshot, capture screen, 截圖, 螢幕擷取, 視窗截圖, 區域截圖, clipboard, xclip, import, xdotool, ImageMagick, keybinding。Use when a task needs a screenshot as evidence (UI 驗證、錯誤畫面、視覺回歸) or when deciding between ImageMagick import、scrot、maim、grim。
 ---
 
 # scrn-shot（X11 截圖）
@@ -35,9 +35,20 @@ S=~/oskill/skills/scrn-shot/scripts/scrn-shot.sh
 "$S" window LINE              # 依標題找第一個符合視窗
 "$S" region 400,300,800,600    # 指定區域 X,Y,W,H
 "$S" region                   # 互動框選（需終端＋滑鼠）
+"$S" region --mouse           # 互動框選（無終端時，例如 WM 快捷鍵）
 "$S" -d 3 -c                  # 延遲 3 秒、全螢幕並複製到剪貼簿
 "$S" list                     # 列出可擷取視窗（ID 標題）
 ```
+
+### 桌面快捷鍵（IceWM，Alt+Shift+S）
+`~/.icewm/keys`（修改後 `icesh keys` 即時重載，或 `icewm --restart`）：
+```
+key "Alt+Shift+s" /home/josh/.local/bin/scrn-shot region --mouse -c
+```
+- 按下後出現全螢幕十字準心 overlay，拖曳框選、放開即截圖；Esc 或右鍵取消。
+- 截圖存到 `~/Pictures/Screenshots/shot-<時間>.png`，同時複製到剪貼簿。
+- `--mouse`：WM 觸發時沒有終端，需此旗標才允許互動框選。
+- 框選由 `scripts/select-region.py`（Tk overlay）實作，輸出 `X,Y,W,H` 給腳本裁切。
 
 ## Procedure
 1. 決定模式：
@@ -57,6 +68,8 @@ S=~/oskill/skills/scrn-shot/scripts/scrn-shot.sh
 ## Common Mistakes
 - **`import: unable to open X display`**：`DISPLAY` 未設或不在 X session；本機應為 `:0`。
 - **互動框選卡住**：`import`（無座標）需要滑鼠與終端；代理人情境一律給 `X,Y,W,H` 座標，或在非互動終端由腳本直接擋下。
+- **熱鍵按了沒反應（IceWM）**：`~/.icewm/keys` 中同一組合鍵若有**重複行**，IceWM 可能整個組合鍵失效；只保留一行，改完 `icesh keys` 重載。
+- **熱鍵觸發但框選器秒退**：IceWM 環境的 `python3` 可能是 `/usr/bin/python3`，其 `_tkinter` 連結不存在的 `libtk8.6.so`。腳本會自動改挑 `~/.venv/bin/python3` 或 `~/.local/bin/python3.14`；除錯時先確認 `python3 -c "import tkinter"`。
 - **剪貼簿貼不上**：`xclip` 要持續執行才能提供選取內容；若持有行程被結束，剪貼簿即失效。貼上前不要關閉來源 session。
 - **抓錯視窗**：`window <名稱>` 只取第一個符合者。先 `list` 看清 ID，再用數字 ID。
 - **圓角窗口出現黑邊**：`import -window` 只抓視窗內容（client area），不含視窗裝飾；需要含邊框時改用 `region` 依實際位置裁切。

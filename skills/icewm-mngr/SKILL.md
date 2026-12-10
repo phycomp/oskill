@@ -27,6 +27,7 @@ description: >
 | `~/.icewm/menu` | 開始選單 | `menu`／`prog` 樹狀結構 |
 | `~/.icewm/theme` | **目前主題** | 單行 `Theme="<主題目錄>/<檔案>.theme"` |
 | `~/.icewm/startup` | 登入自動啟動程式 | shell 腳本 |
+| `~/.icewm/keys` | 全域快捷鍵 | `key "組合鍵" 指令 [參數...]`；改完 `icesh keys` 即時重載（或 `icewm --restart`）；同一組合鍵只留一行，重複會使該鍵失效 |
 | `~/.icewm/prefoverride` | 強制覆寫 preferences | 同 preferences 格式；除錯「改了没效」時查 |
 
 診斷順序：先 `grep <關鍵字> ~/.icewm/preferences ~/.icewm/prefoverride`，再查對應檔案。

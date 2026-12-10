@@ -4,6 +4,7 @@
 set -euo pipefail
 
 DEFAULT_DIR="${HOME}/Pictures/Screenshots"
+SELF_DIR="$(dirname "$(readlink -f "$0")")"
 
 usage() {
   cat <<'EOF'
@@ -20,6 +21,7 @@ usage() {
   -o, --out <路徑>     輸出檔案（預設 ~/Pictures/Screenshots/shot-<時間>.png）
   -d, --delay <秒>     擷取前延遲（預設 0）
   -c, --clipboard      擷取後同時複製到剪貼簿（需要 xclip）
+  -m, --mouse          允許互動框選（無終端時，例如 WM 快捷鍵觸發）
   -h, --help           顯示本說明
 
 範例:
@@ -54,12 +56,13 @@ if { [ "$mode" = "window" ] || [ "$mode" = "region" ]; } && [ $# -gt 0 ] && [ "$
   target="$1"; shift
 fi
 
-out="" delay=0 clipboard=0
+out="" delay=0 clipboard=0 mouse=0
 while [ $# -gt 0 ]; do
   case "$1" in
     -o|--out)       out="${2:?--out 需要路徑}"; shift 2 ;;
     -d|--delay)     delay="${2:?--delay 需要秒數}"; shift 2 ;;
     -c|--clipboard) clipboard=1; shift ;;
+    -m|--mouse)     mouse=1; shift ;;
     -h|--help)      usage; exit 0 ;;
     *)              die "未知選項: $1（見 --help）" ;;
   esac
@@ -98,13 +101,21 @@ case "$mode" in
   region)
     spec="$target"
     if [ -z "$spec" ]; then
-      [ -t 0 ] || die "未指定座標且目前非互動終端；請提供 X,Y,W,H"
-      import "$out"    # ImageMagick 互動框選
-    else
-      [[ "$spec" =~ ^[0-9]+,[0-9]+,[0-9]+,[0-9]+$ ]] || die "區域格式須為 X,Y,W,H（例如 100,200,800,600）"
-      IFS=, read -r x y w h <<< "$spec"
-      import -window root -crop "${w}x${h}+${x}+${y}" "$out"
-    fi ;;
+      if [ ! -t 0 ] && [ "$mouse" != 1 ]; then
+        die "未指定座標且目前非互動終端；請提供 X,Y,W,H 或加 --mouse（WM 快捷鍵情境）"
+      fi
+      # 找一個能 import tkinter 的 python（WM 環境的 PATH 可能指向缺 Tk 的系統 python）
+      py=""
+      for cand in "${HOME}/.venv/bin/python3" "${HOME}/.local/bin/python3.14" python3; do
+        if "$cand" -c 'import tkinter' >/dev/null 2>&1; then py="$cand"; break; fi
+      done
+      [ -n "$py" ] || die "找不到支援 tkinter 的 python，無法框選"
+      spec="$("$py" "$SELF_DIR/select-region.py" 2>/dev/null)" || spec=""
+      [ -n "$spec" ] || die "已取消選取"
+    fi
+    [[ "$spec" =~ ^[0-9]+,[0-9]+,[0-9]+,[0-9]+$ ]] || die "區域格式須為 X,Y,W,H（例如 100,200,800,600）"
+    IFS=, read -r x y w h <<< "$spec"
+    import -window root -crop "${w}x${h}+${x}+${y}" "$out" ;;
 esac
 
 [ -s "$out" ] || die "擷取失敗（輸出為空）"
