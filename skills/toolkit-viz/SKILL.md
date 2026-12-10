@@ -152,6 +152,7 @@ json.dump(d, open('data/topics_index.json', 'w'), ensure_ascii=False, indent=2)
 2. **直接呈現（不折疊）**：可折疊/輔助區塊一律直接呈現，或改用 `st.container`／`st.tabs`；不另做折疊包裹。
 3. **`use_container_width` → `width`（強制）**：禁止 `use_container_width`。`True -> width='stretch'`，`False -> width='content'`。
 4. **搜尋列放 sidebar（強制）**：全文搜尋／關鍵字輸入一律用 `st.sidebar.text_input(...)`（附穩定 `key`），不放主內容區；搜尋結果呈現於內容區。理由：sidebar 是全域控制區（主題選擇、模式、搜尋），內容區只做呈現。
+5. **自製影片須以 `st.video` 在頁面內展示（強制，2026-12-10 使用者規則）**：本機 Streamlit 演示工具中，凡該主題已有自製影片（mp4），必須以 `st.video(本地 mp4 路徑)` 直接在畫面播放，**不得只放 YouTube 外部連結**（外連可作輔助 caption）。影片檔置 `demo/assets/`（相對路徑，`BASE = Path(__file__).resolve().parent` 解析）；缺檔顯示 `st.error` 並附路徑，不造假。驗證：AppTest 零例外＋health 回 `ok`。
 
 ### C. 版面慣例與數學符號呈現
 - 左右欄：`left, right = st.columns([3, 7])`（或依情境調整）；左欄 radio 選擇，右欄內容呈現。
