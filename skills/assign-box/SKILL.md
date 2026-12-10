@@ -1,6 +1,6 @@
 ---
 name: assign-box
-version: 1.1.0
+version: 1.2.0
 description: >
   Use when assigning coding / research / browser tasks to the Simular "box" — a
   cloud Linux desktop with Chrome and a shell that an agent drives over MCP — or
@@ -11,7 +11,8 @@ description: >
   back into the local repo, and verified file transfer (tunnel + curl preferred;
   base64 push only with md5 verification). Triggers on "assign task to box",
   "box", "simular", "offload task to box", "box 任務", "用 box 處理任務",
-  "上傳到 box", "box file transfer".
+  "上傳到 box", "box file transfer", "Version negotiation probe timed out",
+  "assign-box reboot recovery", "box MCP connected".
 ---
 
 # Assign Box — 把任務指派到 Simular box
@@ -31,7 +32,7 @@ description: >
 
 ## Prerequisites
 
-- box account + box 存在:`simular-box ls` 能看到 box
+- box account + box 存在:`simular-box ls`,或未安裝時 `npx -y @simular-ai/box ls`,能看到 box
 - 對應 agent 已連上 box MCP(server 名 `box`,OAuth)
 - OpenCode 環境:`opencode mcp list` 有 box;`opencode mcp auth box`(或 TUI `/mcps` → box → sign in)完成 OAuth
 
@@ -40,7 +41,7 @@ description: >
 1. 連線 / 註 MCP:`npx -y @simular-ai/box connect --client opencode`
    或等效指令:`opencode mcp add box --global --url https://mcp.box.simular.ai/mcp`
 2. 驗證:`opencode mcp list`、`npx -y @simular-ai/box doctor --client opencode`
-3. OAuth:以 browser 流程 sign in(每個 app 自己的登入;Linux token 存 `~/.simular-box/credentials.json`,0600;`BOX_TOKEN=cb_...` 個人金鑰優先)
+3. OAuth:在 app 自己的 browser 流程 sign in;OpenCode `box` MCP credentials 由 OpenCode 存在 project configuration 之外,不要把 secret 寫入 repo。若改用 `@simular-ai/box` CLI,另外執行 `npx -y @simular-ai/box login`;CLI token / 個人金鑰(`BOX_TOKEN=cb_...`,或 `login --token -`)不等於 OpenCode MCP OAuth。
 
 > ⚠️ 注意:`@simular-ai/opencode-box` npm package(0.1.1)的 plugin export 格式與 OpenCode 2.x 目前 schema(`Plugin.define({id, setup})`)不符,會載入失敗。目前採用 MCP server 直接註冊(`opencode mcp add ...`)的解法,`box` server 即可正常出現在 `opencode mcp list`。
 
@@ -121,6 +122,97 @@ box 的 egress 政策常封鎖你家裡/公司對外 IP(`egress denied: <你的I
 - box 有 `md5sum`、`od`,**沒有 `xxd`**(用 `od -An -tx1` 取代)。
 - 相對路徑解析在 `/workspace`;shell 是持續性的單一 bash session。
 
+## Reboot / `Version negotiation probe timed out after 5000ms`
+
+### 本機已驗證的症狀與原因
+
+Symptom:
+
+```text
+✗ box     failed: Version negotiation probe timed out after 5000ms
+✓ sculta  connected
+```
+
+- `sculta` 或其他 MCP server connected，不代表 `box` 已連線；也不能用其他 server 的狀態推斷 box OAuth。
+- 已核實 `mcp.servers.box` 存在,`type=remote`,URL=`https://mcp.box.simular.ai/mcp`,`disabled=false`;不是 `box` 設定被刪除。
+- **OAuth 未遺失**:`mcp oauth request started operation=refresh` 之後 `mcp oauth request succeeded status=200`,並出現 `mcp connected server=box tools=36`。OAuth credentials 由 app 保存在 project configuration 之外;不要先 `mcp logout`。
+- 重開機初始 log 可先出現 `getaddrinfo EAI_AGAIN mcp.box.simular.ai` 與 `ECONNRESET`,再出現 version negotiation timeout。它們是連線層線索,不能單獨證明 OAuth 過期或 Simular server 已停服。
+- `npx -y @simular-ai/box doctor --client opencode` 顯示 endpoint up、`401 + sign-in metadata`,authorization server=`https://mcp.box.simular.ai`,代表 endpoint / sign-in metadata 可取得;unauthenticated `401` probe 不代表已授權。Doctor 若印 `box is not configured`,要和 `opencode mcp list` 的實際狀態分開;其輸出也說明 app 自己的 OAuth sign-ins 對 doctor 不一定可見。
+- `box_status state=hibernated` 不是 MCP 未連線;`hibernated` 只是 cloud box 休眠。實際 `shell` / browser 工具會喚醒它。本機 reboot test 中 `state` 從 `hibernated` 變 `running` 也不代表先前 MCP 沒連上。
+
+### 即時恢復
+
+```bash
+opencode service restart
+opencode mcp list
+```
+
+成功輸出:
+
+```text
+✓ box     connected
+✓ sculta  connected
+```
+
+- `opencode service restart` 是已驗證的即時修復;若只是網路 / DNS 尚未就緒,等 network-online / DNS 可用後再試,不要無限 restart。
+- 只有 `mcp list` 真的顯示 `needs authentication`,或 OAuth `operation=refresh` 被 rejected / `status=401`,才重新 auth:OpenCode TUI `/mcps` → `box` → sign in,或在 OpenCode 對應版本支援時用 `opencode mcp auth box`;不要只因 version negotiation timeout 就重新登入。
+- 若 OpenCode 根本沒啟動,任何 MCP 都無法 connected;先確認 OpenCode process、Xorg / session 與 autostart。本機已檢查:沒有 OpenCode systemd-user service、XDG autostart、IceWM `startup`,或 `.bash_profile` / `.xinitrc` 中的 OpenCode autostart;`.bashrc` 只把 OpenCode 加入 `PATH`。這是獨立於 MCP protocol 的啟動層。
+
+### Verified persistent fix: `protocol: "legacy"`
+
+對**確定錯誤是 version negotiation probe timed out** 的 `mcp.servers.box`,在現有 `box` object 中加入 `"protocol": "legacy"`;不要覆蓋既有 URL / OAuth 等欄位:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "box": {
+        "type": "remote",
+        "url": "https://mcp.box.simular.ai/mcp",
+        "protocol": "legacy"
+      }
+    }
+  }
+}
+```
+
+Global config 位置:`~/.config/opencode/opencode.json`(或 `opencode.jsonc`);也可由 `npx -y @simular-ai/box connect --client opencode` 建立基本註冊,再手動加此欄位。
+
+OpenCode V2 `auto` 會先 probe `server/discover`(2026-07-28),再 fallback 到 legacy `initialize`;`protocol: "legacy"` **跳過 version discovery probe**,使用 legacy protocol revisions。它不是 OAuth bypass,不修 `EAI_AGAIN`,不修 `ECONNRESET`,也不把 remote server 變快;只針對已觀察到的 version negotiation failure。若 endpoint 根本不可達或登入失效,仍須處理 network / auth。
+
+### Actual reboot verification(2026-12-10)
+
+在本機 `mcp.servers.box.protocol="legacy"` 下實際 reboot;Xorg / IceWM 與 OpenCode session 已啟動;**第一個 OpenCode 操作**是 `opencode mcp list`,沒有先 `opencode service restart`:
+
+```text
+✓ box     connected
+✓ sculta  connected
+```
+
+- `mcp connected server=box tools=36`
+- `tools.box.box_status({})`:`name=main`;狀態可為 `hibernated`,使用後 `running`
+- `tools.box.shell({ command: "printf 'reboot_box_connection_ok\\n'", timeout_s: 30 })`:`reboot_box_connection_ok`,`exit status 0`
+- `tools.box.shell` 實際 output 驗證,不是只看 `mcp list`;`box_status` 另驗 `name=main`
+- reboot 後 `Version negotiation probe timed out after 5000ms` 計數=`0`
+- `mcp oauth request operation=refresh status=200`(若本次需要 refresh)
+- **不能把單次對照完全歸因於 `legacy` 一個變因**,因為兩次 reboot 之間網路時機不同;但 `legacy + reboot + first mcp list + actual box tool` 驗收已通過。未用 `protocol="2026-07-28"`,也未改 timeout。
+
+### Optional warning: `resources/templates/list`
+
+```text
+failed to list MCP resource templates server=box
+method not found: resources/templates/list
+```
+
+這表示 box 未實作 optional resource templates listing;**不阻斷 36 個 tools**,已用 `tools.box.box_status` 與 `tools.box.shell` 證明實際呼叫可通。不要把它誤判成 version negotiation / OAuth 失敗。
+
+### 另一層:OpenCode `box` MCP vs `@simular-ai/box` CLI
+
+- `opencode mcp list` + `tools.box.*` 驗證 OpenCode `box` MCP。
+- `simular-box offload/back/exec/wake/ls` 或 `npx -y @simular-ai/box ...` 是另一個 CLI;本機 `simular-box` binary 不在 `PATH`,用 `npx`。
+- OpenCode MCP connected **不保證** `@simular-ai/box` CLI 已登入。已驗證 `npx -y @simular-ai/box ls` 回 `not signed in`;此時另行 `npx -y @simular-ai/box login`,完成 browser / personal key sign-in 後再 `npx -y @simular-ai/box ls`。個人金鑰走 `BOX_TOKEN` / `--token`,不把 `cb_...` secret 寫進 repo / logs / notes。
+- `npx -y @simular-ai/box connect --client opencode` 是 MCP registration / setup;不要把 `npx @simular-ai/box doctor` 的 `box not configured` 當成 OpenCode `box` MCP 已失敗的唯一證據。
+
 ## Gotchas
 
 - **create_task / 指派 ≠ 觸發**:box agent 只在收到 hand-over / prompt 後才開始工作;`offload` 本身是搬移 + 觸發的 hand-over 機制。
@@ -152,8 +244,10 @@ simular-box back
 - box 官網 / docs:`https://box.simular.ai`、`https://box.simular.ai/docs/mcp`
 - box CLI(npm):`https://www.npmjs.com/package/@simular-ai/box`
 - box-plugin(repo):`https://github.com/simular-ai/box-plugin`
+- Logic check: 2026-12-10 — reboot diagnosis、`protocol="legacy"` verified scope、OAuth vs CLI auth、MCP vs CLI、optional warning、autostart 邊界由上至下檢查;修正舊 `Setup` 認證混淆、`Prerequisites` `npx` fallback 與 tool 名稱;no stale contradictions found after correction。
 
 ## 版本紀錄
 
+- 1.2.0(2026-12-10):沉澱 actual reboot 驗證的 `Version negotiation probe timed out after 5000ms` 根因分層、`opencode service restart`,OpenCode V2 `mcp.servers.box.protocol="legacy"`,OAuth `operation=refresh status=200`,`EAI_AGAIN` / `ECONNRESET`,`network-online`,autostart 邊界、`box_status` + `shell`,optional `resources/templates/list`,OpenCode MCP vs `@simular-ai/box` CLI 登入;修正 `Setup` OAuth 混淆。Reboot test `mcp list connected` + actual `tools.box.shell`,36 tools,no version-negotiation recurrence。
 - 1.1.0(2026-12-08):新增「檔案傳輸(本機 ↔ box)」:隧道 + curl 首選路徑(egress 封鎖本機 IP 時的解法)、base64 推送必須逐段 md5 驗證、box 無 `xxd`。
 - 1.0.0(2026-12-08):初版。
