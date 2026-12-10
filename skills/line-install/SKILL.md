@@ -54,3 +54,10 @@ prog LINE-install /usr/share/icons/hicolor/scalable/apps/wine.svg flatpak run co
 - 找不到酒瓶/程式名不符：以 Bottles GUI 的酒瓶名與程式名為準修訂 `-b/-p` 參數，勿改走 wine。
 - 中文方塊：缺 cjkfonts 或 Bottle 字型未裝。
 - 開啟即閃退：先確認 Bottles 執行器與 LINE 版本相容（9 系崩潰回報多），再談其他層。
+## 本機實測（2026-12-10）
+
+- Bottles 67.11 已裝；`Line` 酒瓶已建（application/win64，soda runner，預設依賴 arial32/times32/courie32/mono/gecko）。
+- installer 以 host 路徑直跑時無視窗（沙箱路徑問題）；**必須**先把 exe 複製進酒瓶 `drive_c/users/steamuser/Downloads/`，再用 Windows 路徑 `C:\users\steamuser\Downloads\<exe>` 啟動，語言對話框才會出現。
+- 已補：手動靜默安裝 vc_redist.x64、複製 uming/ukai 至 `windows/Fonts`；重跑後仍在語言選擇後跳 `Setup has detected configuration problems and must exit`。
+- 未解下一步：經 Bottles GUI 裝依賴 `cjkfonts`/`allfonts`、`d3dcompiler_47`（CLI 無 deps 子命令時以 GUI 為準），或換 caffe runner 後重試；9 系 installer 在部分環境已知登入後崩潰，必要時改用 8 系 installer 並於技能註明版本。
+- 停止酒瓶：`bottles-cli stop -b Line`（勿直接 kill wineserver 後遺留 LOCK）。
