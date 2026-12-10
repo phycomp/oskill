@@ -40,11 +40,15 @@ S=~/oskill/skills/scrn-shot/scripts/scrn-shot.sh
 "$S" list                     # 列出可擷取視窗（ID 標題）
 ```
 
-### 桌面快捷鍵（IceWM，Alt+Shift+S）
+### 桌面快捷鍵（IceWM，Alt+Shift+S 與 PrtSc 系列）
 `~/.icewm/keys`（修改後 `icesh keys` 即時重載，或 `icewm --restart`）：
 ```
 key "Alt+Shift+s" /home/josh/.local/bin/scrn-shot region --mouse -c
+key "Print"       /home/josh/.local/bin/scrn-shot region --mouse -c
+key "Shift+Print" /home/josh/.local/bin/scrn-shot region --mouse -c
+key "Ctrl+Print"  /home/josh/.local/bin/scrn-shot region --mouse -c
 ```
+- 同一功能可綁多個組合鍵（每行一個）；但**同一組合鍵只能出現一行**，重複會讓該鍵失效。
 - 按下後出現全螢幕十字準心 overlay，拖曳框選、放開即截圖；Esc 或右鍵取消。
 - 截圖存到 `~/Pictures/Screenshots/shot-<時間>.png`，同時複製到剪貼簿。
 - `--mouse`：WM 觸發時沒有終端，需此旗標才允許互動框選。
